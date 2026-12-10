@@ -42,7 +42,7 @@ from src.utils import haversine, rankine_vortex, vulnerability_curve
 from src.qkn import QuantumSpatiotemporalGNN
 from src.qkn_backend import create_qkn
 from src.qcp import QuantumConformalPredictor, conformal_quantile, binary_nonconformity
-from src.validation_audit import sample_snapshots, optimize_cgwo, binary_metrics
+from src.validation_audit import sample_snapshots, optimize_cgwo, binary_metrics, compare_island_partitions
 
 
 # Artifact persistence: every Plotly visualization is archived for reproducibility.
@@ -1625,7 +1625,7 @@ with tab5:
                             outputs = model(inputs, edge_index)
                             eps = 1e-7
                             raw = torch.clamp(outputs, eps, 1.0 - eps)
-                            raw_batches.append(raw.numpy())
+                            raw_batches.append(outputs.numpy())  # same unmodified stream as Phase 4
                             logits = torch.log(raw / (1.0 - raw))
                             calibrated = torch.sigmoid(logits / optimal_T)
                             calibrated_batches.append(calibrated.numpy())
@@ -1863,10 +1863,10 @@ with tab5:
                 st.metric(
                     "Empirical QCP Set Coverage",
                     f"{100 * st.session_state.get('qcp_empirical_coverage', 0.0):.2f}%",
-                    f"{st.session_state.get('qcp_covered_count', 0)} of {t_count} true labels included"
+                    f"{st.session_state.get('qcp_covered_count', 0)} of {t_count} true labels included before fail-safe expansion"
                 )
                 st.caption(
-                    "A well-calibrated model balances high reliability with a low ambiguity rate. Ambiguous sets trigger Phase 6 Islanding.")
+                    "Ambiguity includes operational expansion of empty sets; coverage is measured before expansion. Phase 6 uses a separate raw-risk threshold.")
 
             st.divider()
 
@@ -1879,7 +1879,7 @@ with tab5:
             )
 
             st.dataframe(
-                comparison_df.style.format("{:.2%}"),
+                comparison_df.style.format({**{k: "{:.2%}" for k in ("Acc", "Pre", "Rec", "F1")}, **{k: "{:d}" for k in ("TP", "TN", "FP", "FN")}}),
                 width="stretch"
             )
 
@@ -2093,7 +2093,24 @@ with tab6:
 
                     # --- 2. QUANTUM WALK ISLANDING (PennyLane Macro Map) ---
                     q_mapper = QuantumWalkIslandingMapper(post_disaster_grid)
+                    import time
+                    quantum_start = time.perf_counter()
                     islands = q_mapper.identify_islands()
+                    quantum_seconds = time.perf_counter() - quantum_start
+                    classical_start = time.perf_counter()
+                    reference = list(nx.connected_components(post_disaster_grid))
+                    classical_seconds = time.perf_counter() - classical_start
+                    island_audit = compare_island_partitions(
+                        post_disaster_grid.nodes, [zone['nodes'] for zone in islands.values()], reference)
+                    os.makedirs('artifacts/metrics', exist_ok=True)
+                    pd.DataFrame([{'snapshot_id': snapshot_idx, 'fracture_threshold': fail_threshold,
+                                   'failed_buses': str(failed_nodes), 'ctqw_seconds': quantum_seconds,
+                                   'classical_seconds': classical_seconds, **island_audit}]).to_csv(
+                        'artifacts/metrics/ctqw_connectivity_audit.csv', index=False)
+                    if island_audit['exact_match']:
+                        st.success('CTQW matches exact classical connected components for this snapshot.')
+                    else:
+                        st.warning('CTQW partition differs from classical connectivity. Treat the map as exploratory, not an operational island plan.')
 
                     # --- 3. VISUALIZATION (Macro Map) ---
                     fig = go.Figure()
@@ -2139,7 +2156,7 @@ with tab6:
 
                     island_plot.plotly_chart(fig, width="stretch")
                     metrics_display.success(
-                        f"**Disaster Summary:** {len(failed_nodes)} buses failed. The grid fractured into **{len(islands)}** autonomous microgrid(s).")
+                        f"**Disaster Summary:** {len(failed_nodes)} modeled failed buses; CTQW reports **{len(islands)}** candidate topological components. Electrical feasibility is not established.")
 
                     # --- 4. QUANTUM CASCADE ANALYSIS (Deep Dive) ---
                     if failed_nodes:

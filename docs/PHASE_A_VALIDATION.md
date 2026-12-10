@@ -16,3 +16,6 @@ Run:
 Start a fresh session. Extract, CGWO, lock, optional BO, train, calibrate, infer. Export artifacts/metrics before overwriting. Use identical frozen split for matched architectures. Keep the test partition for final comparisons.
 
 Remaining: validate chronological source ordering and synthetic labels; check QKN feature truncation when qubits < input features; BO tunes A-only proxy; no fitted temperature scaling confirmed; legacy ablation is not certified; CTQW classical comparison, electrical feasibility, storm-level conformal design and CUDA-Q fidelity migration are pending.
+
+## CTQW connectivity cross-check
+Phase 6 now compares the reported CTQW partition with exact NetworkX connected components for the selected snapshot and exports component counts, validity, exact-match status and observed execution times to artifacts/metrics/ctqw_connectivity_audit.csv. This is a topological check only, not a full timing benchmark or electrical feasibility test. Run multiple representative contingencies before drawing conclusions.

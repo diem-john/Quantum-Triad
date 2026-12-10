@@ -54,3 +54,12 @@ def test_metrics():
     m = binary_metrics([1,1,1,0,0],[1,0,1,1,0])
     assert (m["TP"],m["TN"],m["FP"],m["FN"]) == (2,1,1,1)
     assert m["F1"] == pytest.approx(2*m["Pre"]*m["Rec"]/(m["Pre"]+m["Rec"]))
+
+
+def test_ctqw_partition_audit():
+    from src.validation_audit import compare_island_partitions
+    reference = [{1,2}, {3}]
+    assert compare_island_partitions([1,2,3], [{3},{2,1}], reference)["exact_match"]
+    assert not compare_island_partitions([1,2,3], [{1},{2},{3}], reference)["exact_match"]
+    invalid = compare_island_partitions([1,2,3], [{1,2},{2,3}], reference)
+    assert not invalid["valid_partition"] and invalid["duplicate_assignments"] == 1

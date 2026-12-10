@@ -111,3 +111,19 @@ def binary_metrics(y, p):
         return a/b if b else 0.0
     return {"Acc": div(tp+tn,len(y)), "Pre": div(tp,tp+fp), "Rec": div(tp,tp+fn),
             "F1": div(2*tp,2*tp+fp+fn), "TP":tp,"TN":tn,"FP":fp,"FN":fn}
+
+
+def compare_island_partitions(nodes, quantum_groups, classical_groups):
+    """Check exact connectivity, including duplicate or omitted node assignments."""
+    nodes = set(nodes)
+    q = [frozenset(g) for g in quantum_groups]
+    c = [frozenset(g) for g in classical_groups]
+    assigned = set().union(*q) if q else set()
+    valid = (assigned == nodes and sum(map(len, q)) == len(nodes)
+             and all(q))
+    return {"exact_match": bool(valid and set(q) == set(c)),
+            "valid_partition": bool(valid),
+            "ctqw_components": len(q), "classical_components": len(c),
+            "missing_nodes": len(nodes - assigned),
+            "extra_nodes": len(assigned - nodes),
+            "duplicate_assignments": sum(map(len,q)) - len(assigned)}
