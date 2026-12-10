@@ -41,7 +41,8 @@ from src.mapping import ChiayiMicrogridMapper, QuantumWalkIslandingMapper
 from src.utils import haversine, rankine_vortex, vulnerability_curve
 from src.qkn import QuantumSpatiotemporalGNN
 from src.qkn_backend import create_qkn
-from src.qcp import QuantumConformalPredictor
+from src.qcp import QuantumConformalPredictor, conformal_quantile, binary_nonconformity
+from src.validation_audit import sample_snapshots, optimize_cgwo, binary_metrics
 
 
 # Artifact persistence: every Plotly visualization is archived for reproducibility.
@@ -346,8 +347,12 @@ with tab1:
         forecast_horizon = st.slider("Forecast Horizon (Lead-Time Steps):", 1, 6, 2)
         target_snapshots = st.slider("QPU Snapshot Budget:", 10, 1000, 700,
                                      help="How many full grid-states to extract. 25 snapshots = 825 individual bus evaluations.")
-        threshold_ = st.slider("Risk Trheshold", 0.1, 1.0, 0.38)
+        threshold_ = st.slider("Synthetic risk-label threshold", 0.1, 1.0, 0.38)
         if st.button("Extract Grid Snapshots", type="primary"):
+            for key in ("coresets_generated", "data_loaded", "model_trained", "qcp_calibrated", "inference_complete"):
+                st.session_state[key] = False
+            for key in ("cgwo_best_mask", "cgwo_best_score", "cgwo_manual_feature_selection", "bo_best_params", "q_hat", "architecture_benchmark", "final_model_config", "optimal_temperature", "frozen_partition_indices", "frozen_partition_storms"):
+                st.session_state.pop(key, None)
             with st.spinner("Applying Rankine Vortex, Fatigue Models, and Assembling Graph Tensors..."):
                 import pandas as pd
                 import numpy as np
@@ -371,6 +376,7 @@ with tab1:
 
                     bus_coords = st.session_state.mapper.bus_coords
 
+                    label_rng = np.random.default_rng(42)
                     grid_snapshots = []
                     grid_labels = []
                     time_steps = 4
@@ -428,7 +434,7 @@ with tab1:
                                     fatigue_trackers[bus_id] = max(0, fatigue_trackers[bus_id] - 1)
 
                                 fatigue_penalty = min(0.30, fatigue_trackers[bus_id] * 0.05)
-                                noisy_wind = future_wind + np.random.normal(0, 3.0)
+                                noisy_wind = future_wind + label_rng.normal(0, 3.0)
                                 base_fail_prob = vulnerability_curve(noisy_wind)
                                 surge_penalty = coastal_exposure * 0.40
 
@@ -460,66 +466,32 @@ with tab1:
                                 'has_stress': snapshot_has_stress
                             })
 
-                    # --- STRATIFIED SNAPSHOT SELECTION ---
-                    # Separate snapshots into stressful (contains at least one failure) and safe
                     df_snapshots = pd.DataFrame(grid_snapshots)
-
-                    # Audit all generated snapshots before budget selection or data splitting.
-                    all_generated_labels = np.concatenate(df_snapshots["labels"].to_list())
+                    if df_snapshots.empty:
+                        st.error("No eligible snapshots. Review input tracks.")
+                        st.stop()
                     render_label_distribution_audit(
-                        {"All generated bus labels (before snapshot selection/splitting)": all_generated_labels},
+                        {"All generated bus labels (before snapshot selection/splitting)": np.concatenate(df_snapshots["labels"].to_list())},
                         title="Pre-Split Label Distribution"
                     )
-
-                    df_stress = df_snapshots[df_snapshots['has_stress'] == True]
-                    df_safe = df_snapshots[df_snapshots['has_stress'] == False]
-
-                    # Do not fabricate labels if the risk rule produces no failures.
-                    # Artificially forcing labels here would contaminate evaluation and hide
-                    # a threshold/data-generation problem.
-                    if df_stress.empty:
-                        st.error(
-                            "The current Failure_Label rule produced no failure snapshots. "
-                            "Review vulnerability_curve(), the total_risk threshold (0.45), "
-                            "wind/risk scaling, and the selected storms. No labels were fabricated."
-                        )
-                        st.dataframe(
-                            label_distribution_frame({"All extracted bus labels": np.concatenate(df_snapshots["labels"].to_list())}),
-                            width="stretch",
-                            hide_index=True,
-                        )
-                        st.stop()
-
-                    # Preserve every failure-containing snapshot when the budget permits.
-                    # Then reserve one snapshot per storm, and fill the remaining budget.
-                    available_storms = df_snapshots['storm_id'].dropna().astype(str).unique().tolist()
-                    budget = min(int(target_snapshots), len(df_snapshots))
-                    rng = np.random.default_rng(42)
-                    stress_indices = df_snapshots.index[df_snapshots['has_stress'] == True].to_list()
-                    mandatory_indices = []
-                    for storm_id in available_storms:
-                        storm_rows = df_snapshots.index[df_snapshots['storm_id'].astype(str) == storm_id].to_numpy()
-                        if len(storm_rows):
-                            mandatory_indices.append(int(rng.choice(storm_rows)))
-                    # Prioritize positive snapshots so random selection cannot silently omit all failures.
-                    prioritized = list(dict.fromkeys(stress_indices + mandatory_indices))
-                    if len(prioritized) > budget:
-                        st.warning(
-                            "The snapshot budget is smaller than the number of failure-containing/mandatory snapshots. "
-                            "Some storms may be omitted; increase the snapshot budget for a reliable split."
-                        )
-                        prioritized = prioritized[:budget]
-                    remaining_budget = max(0, budget - len(prioritized))
-                    remaining_indices = df_snapshots.index.difference(prioritized).to_numpy()
-                    extra_indices = rng.choice(
-                        remaining_indices,
-                        size=min(remaining_budget, len(remaining_indices)),
-                        replace=False
-                    ).tolist() if remaining_budget else []
-                    selected_indices = list(dict.fromkeys(prioritized + extra_indices))
-                    final_snapshots = df_snapshots.loc[selected_indices].sample(frac=1, random_state=42).reset_index(drop=True)
-                    if final_snapshots['storm_id'].nunique() < 3:
-                        st.warning('Fewer than three storms are represented in the selected snapshots. Increase the snapshot budget or process more typhoons.')
+                    selected = sample_snapshots(df_snapshots["storm_id"].astype(str), target_snapshots)
+                    final_snapshots = df_snapshots.iloc[selected].reset_index(drop=True)
+                    partition_indices, partition_storms = stratified_storm_group_split(
+                        final_snapshots["storm_id"].astype(str).to_numpy(),
+                        np.stack(final_snapshots["labels"].values), random_state=42)
+                    st.session_state.frozen_partition_indices = partition_indices
+                    st.session_state.frozen_partition_storms = partition_storms
+                    os.makedirs("artifacts/metrics", exist_ok=True)
+                    pd.DataFrame({
+                        "snapshot_id": np.arange(len(final_snapshots)),
+                        "storm_id": final_snapshots["storm_id"].astype(str),
+                        "partition": [next(name for name, idx in partition_indices.items() if i in idx)
+                                      for i in range(len(final_snapshots))],
+                        "source_snapshot_index": selected,
+                        "label_threshold": float(threshold_),
+                        "seed": 42,
+                    }).to_csv("artifacts/metrics/frozen_storm_split.csv", index=False)
+                    st.info("Frozen storm split; label-independent snapshot sampling.")
 
                     # Store as numpy arrays.
                     # X_tensor shape: (Snapshots, 33 Nodes, 4 Timesteps, 4 Features)
@@ -627,98 +599,29 @@ with tab1:
 
         if st.button("Run Chaotic Grey Wolf Optimization"):
             with st.spinner("Wolves are evaluating graph feature topologies..."):
-                import numpy as np
-                from sklearn.linear_model import RidgeClassifier
-                from sklearn.model_selection import train_test_split
-                from sklearn.metrics import balanced_accuracy_score
-
-                X_raw = st.session_state.X_grid_tensor  # (N, 33, 4, 4)
-                Y_raw = st.session_state.Y_grid_tensor  # (N, 33)
-
-                # For the fast proxy evaluator, flatten the Nodes into the Batch dimension
-                # Proxy shape: (N*33, 4, 4) -> (N*33, 16)
-                X_proxy = X_raw.reshape(-1, X_raw.shape[2], X_raw.shape[3]).reshape(-1, 16)
-                Y_proxy = Y_raw.reshape(-1)
-
-                if len(np.unique(Y_proxy)) < 2:
-                    st.error(" Data Imbalance: No failures detected. Adjust sliders.")
-                    st.stop()
-
-                X_train, X_test, y_train, y_test = train_test_split(
-                    X_proxy, Y_proxy, test_size=0.3, random_state=42, stratify=Y_proxy
-                )
-
-                num_features = len(feature_cols_all)
-                num_wolves = 5
-                max_iter = 50
-
-                wolves = np.random.randint(2, size=(num_wolves, num_features))
-                for w in range(num_wolves):
-                    if np.sum(wolves[w]) == 0: wolves[w, np.random.randint(num_features)] = 1
-
-                alpha_pos, beta_pos, delta_pos = np.zeros(num_features), np.zeros(num_features), np.zeros(num_features)
-                alpha_score, beta_score, delta_score = -float("inf"), -float("inf"), -float("inf")
-                chaotic_map = 0.5
-
+                X_raw = st.session_state.X_grid_tensor
+                Y_raw = st.session_state.Y_grid_tensor
+                split = st.session_state.frozen_partition_indices
+                tr, va = split["train"], split["validation"]
                 progress_bar = st.progress(0)
-
-                for it in range(max_iter):
-                    chaotic_map = 4.0 * chaotic_map * (1.0 - chaotic_map)
-                    a = (2.0 - (it * (2.0 / max_iter))) * chaotic_map
-
-                    for i in range(num_wolves):
-                        mask_2d = np.repeat(wolves[i], 4)
-                        X_sub_train = X_train[:, mask_2d == 1]
-                        X_sub_test = X_test[:, mask_2d == 1]
-
-                        if X_sub_train.shape[1] > 0:
-                            try:
-                                clf = RidgeClassifier(class_weight='balanced')
-                                clf.fit(X_sub_train, y_train)
-                                preds = clf.predict(X_sub_test)
-                                score = balanced_accuracy_score(y_test, preds)
-                                if np.isnan(score): score = 0.0
-                            except:
-                                score = 0.0
-                        else:
-                            score = 0.0
-
-                        if score > alpha_score:
-                            delta_score, delta_pos = beta_score, beta_pos.copy()
-                            beta_score, beta_pos = alpha_score, alpha_pos.copy()
-                            alpha_score, alpha_pos = score, wolves[i].copy()
-                        elif score > beta_score:
-                            delta_score, delta_pos = beta_score, beta_pos.copy()
-                            beta_score, beta_pos = score, wolves[i].copy()
-                        elif score > delta_score:
-                            delta_score, delta_pos = score, wolves[i].copy()
-
-                    for i in range(num_wolves):
-                        for j in range(num_features):
-                            r1, r2 = np.random.random(), np.random.random()
-                            A1, C1 = 2 * a * r1 - a, 2 * r2
-                            X1 = alpha_pos[j] - A1 * abs(C1 * alpha_pos[j] - wolves[i, j])
-
-                            r1, r2 = np.random.random(), np.random.random()
-                            A2, C2 = 2 * a * r1 - a, 2 * r2
-                            X2 = beta_pos[j] - A2 * abs(C2 * beta_pos[j] - wolves[i, j])
-
-                            r1, r2 = np.random.random(), np.random.random()
-                            A3, C3 = 2 * a * r1 - a, 2 * r2
-                            X3 = delta_pos[j] - A3 * abs(C3 * delta_pos[j] - wolves[i, j])
-
-                            X_new = (X1 + X2 + X3) / 3.0
-                            prob = 1 / (1 + np.exp(-10 * (X_new - 0.5)))
-                            wolves[i, j] = 1 if np.random.random() < prob else 0
-
-                        if np.sum(wolves[i]) < 2:
-                            wolves[i, np.random.choice(num_features, 2, replace=False)] = 1
-
-                    progress_bar.progress((it + 1) / max_iter)
-
-                st.session_state.cgwo_best_mask = alpha_pos
-                st.session_state.cgwo_best_score = alpha_score
-                st.success(f"Optimization Complete! Peak Balanced Accuracy: {alpha_score:.4f}")
+                try:
+                    result = optimize_cgwo(X_raw[tr], Y_raw[tr], X_raw[va], Y_raw[va],
+                                           progress=progress_bar.progress)
+                except ValueError as error:
+                    st.error(str(error))
+                    st.stop()
+                st.session_state.cgwo_best_mask = result["mask"]
+                st.session_state.cgwo_best_score = result["score"]
+                st.session_state.pop("cgwo_manual_feature_selection", None)
+                os.makedirs("artifacts/metrics", exist_ok=True)
+                pd.DataFrame(result["history"]).to_csv("artifacts/metrics/cgwo_history.csv", index=False)
+                import json
+                with open("artifacts/metrics/cgwo_selection.json", "w", encoding="utf-8") as output:
+                    json.dump({**result, "mask": result["mask"].tolist(),
+                               "feature_names": feature_cols_all}, output, indent=2)
+                st.success(f"CGWO validation balanced accuracy: {result['score']:.4f}")
+                if result["exact_score"] is not None:
+                    st.caption(f"Exact subset reference (validation only): {result['exact_score']:.4f}")
 
         if 'cgwo_best_mask' in st.session_state:
             active_mask = st.session_state.cgwo_best_mask
@@ -819,24 +722,12 @@ with tab1:
 
                 n_samples = len(X_tensor)
                 storm_ids = np.asarray(st.session_state.storm_ids).astype(str)
-                unique_storms = np.unique(storm_ids)
-
-                # Hold out complete typhoon events; never split snapshots from one storm across partitions.
-                if len(unique_storms) < 4:
-                    st.error(
-                        f"Only {len(unique_storms)} distinct storm event(s) are available. "
-                        "Extract at least 4 distinct storms to create independent train, validation, "
-                        "calibration, and test partitions."
-                    )
-                    st.stop()
-
-                try:
-                    partition_indices, partition_storms = stratified_storm_group_split(
-                        storm_ids, Y_tensor, fractions=(0.60, 0.15, 0.10, 0.15), random_state=42
-                    )
-                except ValueError as split_error:
-                    st.error(f"Class-aware storm split could not be created: {split_error}")
-                    st.stop()
+                partition_indices = st.session_state.frozen_partition_indices
+                partition_storms = st.session_state.frozen_partition_storms
+                for key in ("model_trained", "qcp_calibrated", "inference_complete"):
+                    st.session_state[key] = False
+                for key in ("q_hat", "bo_best_params", "architecture_benchmark", "final_model_config", "optimal_temperature"):
+                    st.session_state.pop(key, None)
 
                 train_idx = partition_indices["train"]
                 val_idx = partition_indices["validation"]
@@ -1190,7 +1081,13 @@ with tab3:
                 acc_chart = st.empty()
 
         if train_btn:
+            for key in ("model_trained", "qcp_calibrated", "inference_complete"):
+                st.session_state[key] = False
+            for key in ("q_hat", "optimal_temperature"):
+                st.session_state.pop(key, None)
             import torch
+            torch.manual_seed(42)
+            np.random.seed(42)
             import torch.nn as nn
             import torch.optim as optim
             from torch.utils.data import DataLoader, TensorDataset
@@ -1539,7 +1436,7 @@ with tab4:
         with col1:
             st.markdown("#### Conformal Parameters")
             alpha = st.slider("Target Error Rate (α):", min_value=0.01, max_value=0.20, value=0.10, step=0.01,
-                              help="An α of 0.10 guarantees that the true grid state will be contained in the prediction set 90% of the time.")
+                              help="Nominal node-level target under exchangeability; storm dependence requires empirical validation.")
 
             calibrate_btn = st.button("Calculate Threshold & Calibrate", type="primary", width="stretch")
 
@@ -1573,23 +1470,12 @@ with tab4:
                 cal_probs = st.session_state.cal_probs
                 y_cal = st.session_state.y_cal
 
-                # Flatten arrays to treat each node's state as an exchangeable calibration point
-                probs_flat = cal_probs.flatten()
-                y_cal_flat = y_cal.flatten()
-
-                # Calculate non-conformity scores (1 - predicted probability of the TRUE class)
-                prob_true_class = probs_flat * y_cal_flat + (1 - probs_flat) * (1 - y_cal_flat)
-                scores = 1.0 - prob_true_class
-
-                # Calculate the rigorous quantile threshold (q_hat)
-                n = len(scores)
-                q_level = np.ceil((n + 1) * (1 - alpha)) / n
-                q_level = min(q_level, 1.0)
-                q_hat = np.quantile(scores, q_level)
-
-                # Explicitly save variables for Tab 5 to consume
+                scores = binary_nonconformity(cal_probs, y_cal)
+                q_hat = conformal_quantile(scores, alpha)
                 st.session_state.q_hat = q_hat
+                st.session_state.qcp_alpha = float(alpha)
                 st.session_state.qcp_calibrated = True
+                st.session_state.inference_complete = False
 
                 # Update UI Metrics
                 q_hat_metric.metric("Calibrated Threshold (q_hat)", f"{q_hat:.4f}")
@@ -1624,14 +1510,9 @@ with tab5:
 
     if not st.session_state.get('model_trained', False):
         st.error(" Model not found. Please complete Phase 3 first.")
+    elif not st.session_state.get("qcp_calibrated", False):
+        st.warning("Complete Phase 4 for the currently trained model before inference.")
     else:
-        # Fallback to calculate q_hat if it wasn't saved in Tab 4
-        if 'q_hat' not in st.session_state:
-            cal_probs = st.session_state.cal_probs.flatten()
-            y_cal_flat = st.session_state.y_cal.flatten()
-            scores = 1.0 - (cal_probs * y_cal_flat + (1 - cal_probs) * (1 - y_cal_flat))
-            st.session_state.q_hat = np.quantile(scores, 0.90)  # Default alpha = 0.10
-
         st.markdown("###  Phase 5: Out-of-Sample Inference Testing")
         st.warning(
             "Use the untouched held-out test partition for primary reported metrics. Do not remove Safe "
@@ -1812,15 +1693,17 @@ with tab5:
                 prediction_sets = []
                 results = []
                 ambiguous_count = 0
+                raw_prediction_sets = []
 
-                for i, p in enumerate(probs_flat):
+                for i, p in enumerate(raw_probs_flat):
                     bus_id = (i % 33) + 1
                     snap_id = i // 33
                     s = []
 
                     if p <= q_hat: s.append("Safe")
-                    if p >= (1 - q_hat): s.append("Failure")
-                    if len(s) == 0: s = ["Safe", "Failure"]  # Safety Fallback for empty sets
+                    if 1.0 - p <= q_hat: s.append("Failure")
+                    raw_prediction_sets.append(s.copy())
+                    if len(s) == 0: s = ["Safe", "Failure"]  # Operational fail-safe only
 
                     prediction_sets.append(s)
                     if len(s) > 1: ambiguous_count += 1
@@ -1829,7 +1712,8 @@ with tab5:
                         "Snapshot_ID": snap_id,
                         "Bus_ID": bus_id,
                         "Truth": y_test_flat[i],
-                        "Prob_Fail": p,
+                        "Prob_Fail": probs_flat[i],
+                        "QCP_Raw_Prob_Fail": p,
                         "Raw_Prob_Fail": raw_probs_flat[i],  # NEW: Save raw outputs for Tab 6 physical slider
                         "Alert_Level": "High" if "Failure" in s and "Safe" not in s else (
                             "Uncertain" if len(s) > 1 else "Low")
@@ -1842,7 +1726,7 @@ with tab5:
                 # it checks whether each true label is included in its conformal set.
                 qcp_covered_count = sum(
                     (("Safe" if int(y) == 0 else "Failure") in pred_set)
-                    for y, pred_set in zip(y_test_flat, prediction_sets)
+                    for y, pred_set in zip(y_test_flat, raw_prediction_sets)
                 )
                 qcp_coverage = (
                     qcp_covered_count / total_samples if total_samples else float("nan")
@@ -1861,6 +1745,17 @@ with tab5:
                 st.session_state.total_test_samples = total_samples
                 st.session_state.qcp_covered_count = qcp_covered_count
                 st.session_state.qcp_empirical_coverage = qcp_coverage
+                test_ids = np.asarray(st.session_state.storm_ids)[st.session_state.frozen_partition_indices['test']]
+                qcp_audit = pd.DataFrame({
+                    'storm_id': np.repeat(test_ids, st.session_state.y_test.shape[1]),
+                    'covered': [int(('Safe' if int(y) == 0 else 'Failure') in s) for y, s in zip(y_test_flat, raw_prediction_sets)],
+                    'set_size': [len(s) for s in raw_prediction_sets],
+                    'empty': [int(not s) for s in raw_prediction_sets],
+                    'failure': y_test_flat,
+                })
+                os.makedirs('artifacts/metrics', exist_ok=True)
+                qcp_audit.to_csv('artifacts/metrics/qcp_node_coverage.csv', index=False)
+                qcp_audit.groupby('storm_id').agg(coverage=('covered','mean'), mean_set_size=('set_size','mean'), empty_rate=('empty','mean'), nodes=('covered','size')).to_csv('artifacts/metrics/qcp_storm_coverage.csv')
                 st.session_state.inference_complete = True
                 st.rerun()
 
@@ -1878,14 +1773,7 @@ with tab5:
             y_qcp = np.asarray(st.session_state.y_pred_qcp).flatten()
 
 
-            def get_metrics(y_true, y_pred):
-                return {
-                    "Acc": accuracy_score(y_true, y_pred),
-                    "Pre": precision_score(y_true, y_pred, zero_division=0),
-                    "Rec": recall_score(y_true, y_pred, zero_division=0),
-                    "F1": f1_score(y_true, y_pred, zero_division=0)
-                }
-
+            get_metrics = binary_metrics
 
             m_raw = get_metrics(y_test, y_raw)
             m_calibrated = get_metrics(y_test, y_calibrated)
