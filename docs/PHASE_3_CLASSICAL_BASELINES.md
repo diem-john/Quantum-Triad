@@ -171,3 +171,20 @@ all model metrics computed from actual validation predictions, and
 explicit researcher approval before quantum-method development.
 Do not evaluate held-out test/calibration/Danas or claim quantum
 advantage in Phase 3. Phase 8 noise experiments remain future work.
+
+## Recorded CI integration — 2026-12-21
+
+[Workflow 50762199939](https://github.com/diem-john/Quantum-Triad/actions/runs/50762199939) ran on implementation commit `83b754a5d3b88fe8dd7f7505e53b2d81dea493b8`. All three jobs passed: core (21 tests), reference (65 tests, including the Phase 3 graph CPU tests), and Phase 2 (15 tests). The CI Phase 2 job regenerated the exact approved candidate and executed all eight Phase 3 tabular models (seed 42; CPU, two threads). These are actual validation results, not fixture results. No held-out predictions were generated.
+
+| Model | AP | Default accuracy | Default F1 | Validation-selected F2 |
+|---|---:|---:|---:|---:|
+| majority | 0.1426 | 0.8574 | 0.0000 | 0.4541 |
+| coastal_logistic | 0.2382 | 0.5931 | 0.3187 | 0.4849 |
+| risk_persistence | 0.6340 | 0.8932 | 0.5902 | 0.6441 |
+| logistic_raw | 0.6732 | 0.7968 | 0.5595 | 0.7294 |
+| random_forest_raw | 0.6290 | 0.8873 | 0.6082 | 0.7320 |
+| hist_gb_raw | 0.5999 | 0.8661 | 0.5885 | 0.7086 |
+| rbf_svc_raw | 0.6468 | 0.8428 | 0.6082 | 0.7432 |
+| rbf_svc_angle | 0.6469 | 0.8428 | 0.6086 | 0.7420 |
+
+The [CI run manifest](validation/phase3/ci-tabular-s42/run_manifest.json), [validation metrics](validation/phase3/ci-tabular-s42/validation_metrics.csv) and [per-storm metrics](validation/phase3/ci-tabular-s42/validation_storm_metrics.csv) are archived unchanged from the CI artifact; both CSV SHA-256 hashes match the manifest. The run manifest references full-run files that are not included in this compact evidence archive (including predictions and checkpoints); do not treat the archive as a complete resumable model run or mix it into the workstation summarizer. Accuracy alone is misleading under imbalance: the majority classifier has 85.74% accuracy but zero positive-class F1. Logistic regression ranks first by AP and the two RBF-SVC variants are close. All selected-threshold metrics are validation selection diagnostics. No seed variability or full-dataset graph training results are established by this single CI run. The full 30 model-seed workstation runs and Gate 4 review remain pending.
