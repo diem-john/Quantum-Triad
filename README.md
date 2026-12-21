@@ -12,8 +12,9 @@ observed utility outage labels. See [Phase 0 audit](docs/PHASE_0_REPOSITORY_AUDI
 
 ## Phase 1: Ubuntu workstation setup
 
-Target candidate: Ubuntu 20.04, 3 RTX 2080 Ti, driver 550.54.14,
-CUDA Toolkit 12.4 (reported by researcher), Python 3.11. Keep other
+Validated workstation: Ubuntu 20.04, 3 RTX 2080 Ti inventoried (GPU 2
+runtime-validated), driver 550.54.14, CUDA Toolkit 12.4 (reported by
+researcher), Python 3.11.18. Keep other
 Conda environments, including lastq and quantum_triad, untouched.
 
 From the repository root, after pulling this branch:
@@ -81,7 +82,7 @@ python -m scripts.preflight --profile core
 - src/: maintained data/validation, graph, quantum, QCP and topology modules.
 - experiments/: existing headless row-wise kernel benchmarks.
 - scripts/: standalone environment/runtime preflight.
-- configs/: candidate workstation configuration.
+- configs/: workstation configuration (GPU 2 validated; not a complete lock).
 - data/raw/: preserve historical tracks and Danas case study unchanged.
 - data/legacy/: historical processed dataset and checkpoint; never final model.
 - legacy/: retired originals and CI files preserved from the audit.
@@ -101,8 +102,10 @@ data/processed/ with complete storm/snapshot/bus IDs and frozen partitions.
 
 ## Research gates
 
-Phase 0 completed; Phase 1 implementation and workstation validation in
-progress. No final training before the dataset/split approval. Phase 8 is
+Phase 0 and Phase 1 technical validation completed (48/48 workstation
+tests passed, both dependency checks and GPU preflights passed). See
+[Phase 1 report](docs/PHASE_1_FOUNDATION.md). Phase 2 awaits researcher
+approval. No final training before the dataset/split approval. Phase 8 is
 reserved for noise-channel, shot, noisy-kernel and noise-aware training
 experiments. Refer to the audit for the approved study scope.
 

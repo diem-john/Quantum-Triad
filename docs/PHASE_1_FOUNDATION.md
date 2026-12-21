@@ -1,10 +1,10 @@
 # Phase 1 — Foundation implementation and workstation validation
 
-Status: both corrected GPU preflight profiles passed on physical GPU 2;
-CUDA-Q CPU-target parity suite passed 8/8. GitHub core and reference jobs
-passed. Workstation reference pytest and final pip-check transcripts remain
-outstanding; Phase 1 acceptance is pending that evidence. Approval Gate 2
-was granted on 2026-12-21.
+Status: Phase 1 technical acceptance passed on 2026-12-21. Both GPU
+preflight profiles and both dependency checks passed on the workstation;
+reference tests 40/40 and CUDA-Q parity tests 8/8 passed. GitHub core and
+reference jobs passed. Approval Gate 2 was granted on 2026-12-21.
+Phase 2 implementation awaits researcher approval.
 
 ## Verified user preflight
 
@@ -130,11 +130,27 @@ including pip check, non-CUDA-Q pytest and two legacy-fixture smoke
 benchmarks). This does not substitute for the user workstation's own
 reference pytest or dependency checks.
 
-Remaining workstation evidence: `python -m pip check` in both
-environments and the reference non-CUDA-Q pytest result. Only GPU 2
-was exercised; GPUs 0 and 1 are inventoried, not runtime-validated.
-No model training, final dataset construction or simulated-noise
-experiments have been conducted in this phase.
+## Final workstation acceptance (2026-12-21)
+
+The researcher subsequently supplied the remaining terminal output. Both
+environments returned "No broken requirements found." The reference suite
+collected 40 tests and passed all 40 in 22.08 s (CUDA-Q parity module
+excluded); the separately reported CUDA-Q suite passed all 8 in 4.98 s.
+The two non-overlapping suites therefore passed 48/48 tests in total,
+with no failures or skips reported. The 27.06 s sum is test execution
+time across separate sessions, not an end-to-end benchmark.
+
+[Structured test evidence](validation/phase1/workstation_test_results.json)
+records the extracted test IDs, counts and dependency checks without
+personal shell paths. The pytest output itself does not print a Git SHA;
+the preflight reports establish the corrected code SHA in this validation
+sequence. All defined Phase 1 technical criteria are satisfied.
+
+Only physical GPU 2 was exercised; GPUs 0 and 1 are inventoried, not
+runtime-validated. No model training, final dataset construction or
+simulated-noise experiments have been conducted in this phase. Passing
+unit tests do not establish final predictive accuracy or quantum advantage.
+Phase 2 data reconstruction awaits researcher approval.
 
 ## Workstation acceptance criteria
 
@@ -148,5 +164,5 @@ The current app retains legacy stateful orchestration; headless data
 extraction, immutable run manifests/checkpoint scheduling, actual model
 optimization, fidelity CUDA-Q migration and all simulated noise channels
 remain planned work, not completed functionality. No actual quantum-noise
-training or test has been run yet. Phase 2 starts only after environment
-acceptance; final experiments require the frozen dataset approval.
+training or test has been run yet. Phase 2 starts only with researcher approval after environment acceptance;
+final experiments require the frozen dataset approval.

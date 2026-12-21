@@ -1,9 +1,9 @@
 {
-  "purpose": "candidate Phase 1 configuration; not a validated lock",
+  "purpose": "Phase 1 validated workstation configuration (GPU 2 only); not a complete dependency lock",
   "operating_system": "Ubuntu 20.04.6 LTS",
   "driver_reported": "550.54.14",
   "cuda_toolkit_reported": "12.4",
-  "python": "3.11",
+  "python": "3.11.18",
   "physical_gpu_ids": [
     0,
     1,
@@ -16,13 +16,18 @@
   "reference_environment": {
     "name": "barbeq_final",
     "torch": "2.6.0+cu124",
-    "quantum_backend": "pennylane"
+    "quantum_backend": "pennylane",
+    "status": "GPU 2 preflight, 40 reference tests and pip check passed"
   },
   "cudaq_environment": {
     "name": "barbeq_cudaq",
     "torch": "2.6.0+cpu",
     "cudaq": "0.16.0",
     "quantum_backend": "cudaq",
-    "status": "candidate; GPU validation pending"
-  }
+    "status": "GPU 2 preflight, 8 CPU-target parity tests and pip check passed"
+  },
+  "runtime_validated_gpu_ids": [
+    2
+  ],
+  "phase1_acceptance": "passed"
 }
