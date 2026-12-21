@@ -1,0 +1,29 @@
+{
+  "phase": "5C",
+  "identity": {
+    "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+    "gate4_sha256": "a868e7bf41db37485737810b36c802037c549face0dc67930e60092b27c67242",
+    "dataset_approval_sha256": "a227d1b7bbf14d726ef135a0f4dedee5ee543a0dc29555f581cc56e0e2adebe3",
+    "phase4_config_sha256": "3ae4321f728ac5a0e4fe9ffecc09ccb22fe25a3b98d050a15934b1f520b4f2c9",
+    "phase3_config_sha256": "e3222b713f058072863bb06414c7a193aed1aa9bd26a6020a93d190564a1fc4f",
+    "gate5a_sha256": "911c83b4ccb25a3dc1005cbea72cf420554e8c912a61d259f5be7714e3d638c5",
+    "phase5a_config_sha256": "2cc3cd2294c497a4d2e9c4c6f517c6c8b1095cffd2ee2a2cf0fd0643e55aeaae",
+    "phase5a_manifest_sha256": "4adf54ad56a291dc3e84beacf37732e428c8b0b632e37f52e6d7fda58f29af7d",
+    "gate5b_sha256": "9252b1e3f60af0be04f7c814decde748f8ce2e1fc9ea1c0618ffe93cc42fa306",
+    "phase5b_config_sha256": "a0c827df4b07c1ad16b45474432ffddc1136370c1c7b2afe326d83599e4e4941",
+    "gate5c_sha256": "e8402281fed78b0541722130abf0f4d56ea0ca8f3d2aca2bdf678d19de9eb9ec",
+    "phase5c_config_sha256": "deb6f6e6223c80dd5d8eb382fba3c61d15f6bed2503a92a940e4c3d3a71fdbd8",
+    "phase5b_screen_manifest_sha256": "7edda0fa03bb1097f4462971493078324878579ca46e23f4d882ddb6098cd764",
+    "phase5b_parity_manifest_sha256": "9f9100884d00208e41f83b0bdc7cc11df68fdbef6b29cacf6e9bcc5f6e864455"
+  },
+  "complete": true,
+  "file_sha256": {
+    "cache_manifest.json": "56c34597fa6b4d23bbb51665c5fbe1d0ae426720ac5a7f6e07985ef5bc3f0aa5",
+    "paired_deltas.csv": "a27d4ed2823c14e1bcbc368b3730c369cfa1187d93ebdc0acfd801030a2d81c0",
+    "paired_summary.csv": "849e6f12afa945c3e0895010bc9cd87ed2541a837939edf9a970a8e9dae24c51",
+    "per_seed_validation_metrics.csv": "a439c6b37d8037fb2086cf6012f8c737d6e8e384ce9b85774b28c89c199cda7d",
+    "summary.json": "52eb6ae37e3cb13a9ae6171bdbda27895cd2bbe212412682276e9cbf3a38c465",
+    "validation_storm_metrics.csv": "2f4f41f74d75e40b6bc3be30ded75cfaf859ed57ab2d4e3e5b07b3b5c75a1aa6",
+    "validation_summary.csv": "97ff00ac56bc6205a102f079cdf9e09e516ee373ec0ef0d43d4a6083eabc936a"
+  }
+}

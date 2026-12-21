@@ -1,0 +1,149 @@
+{
+  "phase": "5C",
+  "stage": "ideal_feature_cache",
+  "identity": {
+    "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+    "gate4_sha256": "a868e7bf41db37485737810b36c802037c549face0dc67930e60092b27c67242",
+    "dataset_approval_sha256": "a227d1b7bbf14d726ef135a0f4dedee5ee543a0dc29555f581cc56e0e2adebe3",
+    "phase4_config_sha256": "3ae4321f728ac5a0e4fe9ffecc09ccb22fe25a3b98d050a15934b1f520b4f2c9",
+    "phase3_config_sha256": "e3222b713f058072863bb06414c7a193aed1aa9bd26a6020a93d190564a1fc4f",
+    "gate5a_sha256": "911c83b4ccb25a3dc1005cbea72cf420554e8c912a61d259f5be7714e3d638c5",
+    "phase5a_config_sha256": "2cc3cd2294c497a4d2e9c4c6f517c6c8b1095cffd2ee2a2cf0fd0643e55aeaae",
+    "phase5a_manifest_sha256": "4adf54ad56a291dc3e84beacf37732e428c8b0b632e37f52e6d7fda58f29af7d",
+    "gate5b_sha256": "9252b1e3f60af0be04f7c814decde748f8ce2e1fc9ea1c0618ffe93cc42fa306",
+    "phase5b_config_sha256": "a0c827df4b07c1ad16b45474432ffddc1136370c1c7b2afe326d83599e4e4941",
+    "gate5c_sha256": "e8402281fed78b0541722130abf0f4d56ea0ca8f3d2aca2bdf678d19de9eb9ec",
+    "phase5c_config_sha256": "deb6f6e6223c80dd5d8eb382fba3c61d15f6bed2503a92a940e4c3d3a71fdbd8",
+    "phase5b_screen_manifest_sha256": "7edda0fa03bb1097f4462971493078324878579ca46e23f4d882ddb6098cd764",
+    "phase5b_parity_manifest_sha256": "9f9100884d00208e41f83b0bdc7cc11df68fdbef6b29cacf6e9bcc5f6e864455"
+  },
+  "git": {
+    "commit": "4041128784a6e10e391ce9a733eaa776a364227b",
+    "tracked_worktree_dirty": false
+  },
+  "created_utc": "2026-12-21T15:11:08.375446+00:00",
+  "packages": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "pennylane": "0.42.3",
+    "pennylane-lightning": "0.42.0",
+    "cudaq": "0.16.0",
+    "torch": "2.6.0+cpu",
+    "torch-geometric": "2.8.0.post1"
+  },
+  "feature_engine": "independent_exact_numpy",
+  "parity_backend": "cudaq",
+  "parity_target": "nvidia",
+  "cuda_visible_devices": "2",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "feature_partitions": [
+    "train",
+    "validation"
+  ],
+  "landmarks_train_only": true,
+  "landmark_indices": [
+    69947,
+    45360,
+    44967,
+    57949,
+    4151,
+    45026,
+    44889,
+    61317,
+    80591,
+    4544,
+    84351,
+    0,
+    34916,
+    68,
+    44887,
+    53462,
+    58151,
+    35642,
+    45284,
+    45098,
+    35973,
+    4469,
+    83822,
+    35676,
+    44617,
+    38722,
+    44934,
+    44389,
+    45398,
+    61242,
+    48974,
+    81776
+  ],
+  "rbf_mean": [
+    -2.0430870773035084,
+    0.037237102196829436,
+    -0.15991788699628193,
+    0.11045490611683238
+  ],
+  "rbf_scale": [
+    0.4236539203066354,
+    0.6863127659531292,
+    1.17706104640979,
+    1.5982283947479456
+  ],
+  "noise": "none",
+  "shots": null,
+  "heldout_model_predictions_generated": false,
+  "all_parity_passed": true,
+  "full_cache_reconstruction_max_abs_error": {
+    "landmarks": 0.0,
+    "rbf_mean": 0.0,
+    "rbf_scale": 0.0,
+    "train_b32": 0.0,
+    "train_product32": 0.0,
+    "train_rbf32": 0.0,
+    "train_sine": 0.0,
+    "train_a_42": 0.0,
+    "train_a_43": 0.0,
+    "train_a_44": 0.0,
+    "validation_b32": 0.0,
+    "validation_product32": 0.0,
+    "validation_rbf32": 0.0,
+    "validation_sine": 0.0,
+    "validation_a_42": 0.0,
+    "validation_a_43": 0.0,
+    "validation_a_44": 0.0
+  },
+  "feature_seconds": 1.2858014879748225,
+  "parity_seconds": 2.2889898917637765,
+  "reconstruction_seconds": 1.290899776853621,
+  "feature_timing": {
+    "bank_seconds": 0.1305820969864726,
+    "partitions": {
+      "train": {
+        "b32": 0.13144066091626883,
+        "product32": 0.17176679521799088,
+        "rbf32": 0.02829979406669736,
+        "sine": 0.005633577238768339,
+        "a_42": 0.22006089659407735,
+        "a_43": 0.21964448923245072,
+        "a_44": 0.21817002492025495
+      },
+      "validation": {
+        "b32": 0.021187808830291033,
+        "product32": 0.03256389079615474,
+        "rbf32": 0.006086386274546385,
+        "sine": 0.0010220319963991642,
+        "a_42": 0.0308451890014112,
+        "a_43": 0.02975920122116804,
+        "a_44": 0.02926491992548108
+      }
+    }
+  },
+  "file_sha256": {
+    "features.npz": "450b9388c8d7ee201634c4b943b8c54a0d811b4b3686a6ab46e8f601c2d686b3",
+    "landmarks.csv": "431dad91b93ab5a545532f3d7fb5b4ddd81fdcc45a697a4b388489ecf3dda8e5",
+    "parity.json": "3cb29fb4209c65180b72e7297198752bbc3a5f6c90112fd740f975875fa1ec81",
+    "phase5c_config.json": "deb6f6e6223c80dd5d8eb382fba3c61d15f6bed2503a92a940e4c3d3a71fdbd8"
+  }
+}
