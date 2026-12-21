@@ -175,3 +175,13 @@ See [execution and review instructions](docs/PHASE_5C_GRAPH_AUGMENTATION.md).
 Use the frozen 0.43 dataset. Calibration, test, Danas, noise, CGWO/BO and
 CTQW are not authorized in this stage. Do not claim quantum advantage from
 training-only screening or validation model-selection metrics.
+
+## Phase 5D: controlled feature and graph optimization (current stage)
+
+Phase 5C completed 39/39 workstation runs and selected angle+A as the leading
+validation candidate, with all matched controls retained. Gate 5D was approved
+2026-12-22. Use the [controlled CGWO and Bayesian optimization protocol](docs/PHASE_5D_CONTROLLED_OPTIMIZATION.md).
+The fixed original training storm folds are used for exact/CGWO mask audit and
+equal 12-trial TPE budgets for four graph architectures. Freeze before validation
+refits. No noise, calibration/test/Danas predictions, or final quantum advantage
+claim at this stage.

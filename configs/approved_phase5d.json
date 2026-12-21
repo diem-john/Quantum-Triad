@@ -1,0 +1,11 @@
+{
+  "gate": "5D",
+  "status": "approved",
+  "approved_date_taipei": "2026-12-22",
+  "approval_evidence": "Researcher replied Proceed with 5D to controlled CGWO and Bayesian optimization proposal.",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "phase5c_report_commit": "5274a1b9d7448bac0735400325cd99d45796a487",
+  "phase5c_summary_manifest_sha256": "51a91debfef3f6dd6639c2a54dd866a4a55586b61198c0b477b425ae42781cae",
+  "phase5c_cache_manifest_sha256": "56c34597fa6b4d23bbb51665c5fbe1d0ae426720ac5a7f6e07985ef5bc3f0aa5",
+  "scope": "Common mask via exact reference and audited legacy-style CGWO on original four training storm folds; equal 12-trial TPE graph optimization per architecture/distinct mask regime; freeze before validation refits. No held-out calibration/test/Danas predictions, noise, circuit redesign or label change."
+}

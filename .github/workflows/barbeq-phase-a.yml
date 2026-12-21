@@ -16,7 +16,7 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install -r requirements-core.txt
       - run: python -m compileall -q src scripts experiments main.py generalization_app.py
-      - run: python -m pytest tests/test_validation_audit.py tests/test_phase1_foundation.py tests/test_phase3_classical.py tests/test_phase4_features.py tests/test_phase5_diagnostics.py tests/test_phase5b_screen.py tests/test_phase5c_graph.py -v -rs
+      - run: python -m pytest tests/test_validation_audit.py tests/test_phase1_foundation.py tests/test_phase3_classical.py tests/test_phase4_features.py tests/test_phase5_diagnostics.py tests/test_phase5b_screen.py tests/test_phase5c_graph.py tests/test_phase5d_optimization.py -v -rs
       - run: python -m scripts.preflight --profile core
   reference:
     runs-on: ubuntu-latest
@@ -53,22 +53,16 @@ jobs:
       - run: python -m pytest tests/test_phase2_data.py -v -rs
       - run: python -m scripts.prepare_phase2 --output-dir artifacts/phase2/ci-candidate
       - run: python -m scripts.prepare_phase2 --verify artifacts/phase2/ci-candidate
-      - name: Install independent ideal parity reference
-        run: python -m pip install pennylane==0.42.3 pennylane-lightning==0.42.0
-      - name: Phase 5C final-bank feature and parity integration (no graph fits)
+      - name: Phase 5D training-only exact/CGWO integration
         run: |
-          CUDA_VISIBLE_DEVICES="" python -m scripts.run_phase5c_graph prepare --dataset artifacts/phase2/ci-candidate --backend pennylane --threads 2 --output-dir artifacts/phase5c/ci-cache
-      - name: Retain Phase 5C compact cache evidence (not feature tensors)
+          CUDA_VISIBLE_DEVICES="" python -m scripts.run_phase5d mask --dataset artifacts/phase2/ci-candidate --threads 2 --output-dir artifacts/phase5d/ci-mask
+      - name: Retain full Phase 5D mask audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: phase5c-ci-cache-audit
+          name: phase5d-ci-mask-audit
           if-no-files-found: warn
-          path: |
-            artifacts/phase5c/ci-cache/cache_manifest.json
-            artifacts/phase5c/ci-cache/phase5c_config.json
-            artifacts/phase5c/ci-cache/landmarks.csv
-            artifacts/phase5c/ci-cache/parity.json
+          path: artifacts/phase5d/ci-mask/
       - name: Retain compact audit evidence (not training tensors)
         if: always()
         uses: actions/upload-artifact@v4

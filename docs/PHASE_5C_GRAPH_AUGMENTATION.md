@@ -304,3 +304,7 @@ depolarization, relaxation, dephasing, readout and finite shots), conformal
 calibration, and CTQW. The repeated validation partition remains
 model-selection evidence, not an independent test. Exact noise parameter
 grid and readout protocol remain a later preregistered gate.
+
+### Gate 5D authorization recorded
+
+The researcher approved Phase 5D on 2026-12-22. See the [fixed gate](../configs/approved_phase5d.json) and [development protocol](PHASE_5D_CONTROLLED_OPTIMIZATION.md). This approval does not unlock held-out partitions or the noise stage.
