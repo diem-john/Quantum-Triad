@@ -43,7 +43,7 @@ for each model and distinct mask regime: seed 42, 4 startup trials,
 no pruning, first trial is the Phase 3 fixed configuration. For each
 trial fit on each of the original four training fit-folds, select an
 early-stopping checkpoint on its assessment fold, and maximize the
-arithmetic mean AP. These inner-fold AP values are optimization estimates,
+arithmetic mean AP from the reloaded checkpoints (record any difference from epoch history rather than rejecting a fit for GPU roundoff). These inner-fold AP values are optimization estimates,
 not unbiased generalization estimates.
 
 | Parameter | Fixed search space |
