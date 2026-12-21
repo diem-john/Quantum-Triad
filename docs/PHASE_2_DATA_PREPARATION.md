@@ -155,7 +155,82 @@ source contains 39 valid three-hour observations (38 intervals), with
 11 eligible snapshots, 363 modeled bus labels (136 positive, 227 negative)
 under this candidate rule. Delta wind clips 216 of its 1452 temporal
 feature values; this is reported rather than silently hidden. Do not infer
-classification performance from generated labels. Complete historical
-counts and target-environment regression results are pending CI/workstation.
+classification performance from generated labels. The complete historical CI run has now passed; see the recorded results
+below. Target workstation regeneration still needs to be checked.
 
 Gate 3 requires the generated audit and the researcher's explicit approval.
+
+
+## Full historical CI validation (2026-12-21)
+
+[BarbeQ Validation run 50757043131](https://github.com/diem-john/Quantum-Triad/actions/runs/50757043131)
+on implementation commit `32cdff7ee622258355869c5a64ee66b6ddbec8f8`
+succeeded in all three jobs: core, reference (53/53 tests), and Phase 2
+(13/13 data tests, complete historical build and checksum verification).
+The reference job also ran the existing small legacy-fixture smoke tests;
+no final model was trained on the candidate. The compact CI audit
+[artifact](https://github.com/diem-john/Quantum-Triad/actions/runs/50757043131/artifacts/17419470154)
+was downloaded and its seven non-manifest files matched the manifest's
+checksums. Exact original audit files (not model tensors) are preserved
+under [ci-candidate-v1](validation/phase2/ci-candidate-v1/manifest.json).
+
+Candidate ID: `4bde977a44cf326bc98d9fb2f7773527db9179c2d1bc122fb4749179b60e696a`.
+
+### Source and exclusion audit
+
+| Metric | Historical | Danas |
+|---|---:|---:|
+| Raw observations | 222,547 | 39 |
+| Distinct raw event IDs | 1,099 | 1 |
+| Invalid/ambiguous records rejected | 84,844 | 0 |
+| Exact/conflicting duplicates | 0 | 0 |
+| Valid but off three-hour grid | 91,798 | 0 |
+| Aligned observations | 45,905 | 39 |
+| Events with in-region origin candidates | 145 | 1 |
+| Eligible event IDs | 137 | 1 |
+| In-region origins | 1,138 | 11 |
+| Boundary-window exclusions | 86 | 0 |
+| Non-contiguous-window exclusions | 5 | 0 |
+| Accepted complete snapshots | 1,047 | 11 |
+
+Historical valid native observations span 1978-11-28 through 2022-12-12;
+Danas observations span 2025-07-04 through 2025-07-08, with no overlapping
+historical event. Nonexclusive rejection reasons include 84,758 nonpositive
+wind records and 707 out-of-range longitudes. The wind-zero policy removes
+a substantial fraction of the source, and possible alternate longitude
+encoding should be reviewed with source provenance rather than silently
+corrected. The original interpolation flag counts are 181,879 (flag 1)
+and 40,668 (flag 0), so the historical series includes source-supplied
+interpolation; no interpolation was introduced by our candidate generator.
+
+### Storm-disjoint counts (threshold 0.45)
+
+| Partition | Storms | Snapshots | Bus labels | Positive | Negative | Positive rate |
+|---|---:|---:|---:|---:|---:|---:|
+| Train | 82 | 665 | 21,945 | 3,207 | 18,738 | 14.61% |
+| Validation | 21 | 143 | 4,719 | 615 | 4,104 | 13.03% |
+| Calibration | 14 | 83 | 2,739 | 181 | 2,558 | 6.61% |
+| Test | 20 | 156 | 5,148 | 658 | 4,490 | 12.78% |
+| Total historical | 137 | 1,047 | 34,551 | 4,661 | 29,890 | 13.49% |
+| Independent Danas | 1 | 11 | 363 | 136 | 227 | 37.47% |
+
+All four partitions contain both modeled classes. Actual snapshot fractions
+and class balance are unequal because partitioning is whole-event and
+label-blind. The calibration set has fewer independent storms and a lower
+positive rate; future conformal experiments must disclose this and account
+for within-storm dependence. No test/calibration resampling or selection
+of a more favorable seed is permitted.
+
+Historical tensor shape is (1047,33,4,4); Danas shape is (11,33,4,4).
+Historical feature clipping counts: delta wind 152 below and 112 above
+bounds; distance 1,180 above bounds; no wind-speed or exposure clipping.
+Danas delta wind clips 132 below and 84 above bounds. The physical tensors
+preserve unclipped values. Bounds remain predeclared pending Gate 3 review.
+
+Candidate structural and integrity checks passed with no acceptance issues.
+The workstation must regenerate the candidate and verify the hashes and
+partition identities before final training. The researcher must explicitly
+approve the historical timezone/wind conventions, exclusion rules, six-hour
+forecast target, synthetic label threshold, and frozen split. Source
+provenance remains an assumption until confirmed. No predictive accuracy,
+quantum robustness, or quantum speedup is established by this dataset audit.

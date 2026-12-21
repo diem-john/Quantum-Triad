@@ -1,0 +1,138 @@
+{
+  "historical": {
+    "source": "historical",
+    "filename": "typhoon_data.csv",
+    "sha256": "474de78fac274e0786e80d3ec2d1703b7f6aca3278aab853d2b932ba412f9589",
+    "raw_rows": 222547,
+    "columns": [
+      "Date",
+      "grade",
+      "lat",
+      "lng",
+      "pressure",
+      "wind",
+      "dir50",
+      "long50",
+      "short50",
+      "dir30",
+      "long30",
+      "short30",
+      "intp",
+      "seq_id"
+    ],
+    "unused_source_columns": [
+      "dir30",
+      "dir50",
+      "grade",
+      "intp",
+      "long30",
+      "long50",
+      "pressure",
+      "short30",
+      "short50"
+    ],
+    "raw_storm_ids": 1099,
+    "rejected_rows": 84844,
+    "rejection_reasons_nonexclusive": {
+      "missing_storm_id": 0,
+      "invalid_timestamp": 0,
+      "invalid_latitude": 0,
+      "invalid_longitude": 707,
+      "missing_or_nonfinite_wind": 0,
+      "nonpositive_wind": 84758,
+      "wind_above_quality_limit_250_knots": 0
+    },
+    "exact_duplicate_rows_removed": 0,
+    "conflicting_timestamp_groups_removed": 0,
+    "conflicting_timestamp_rows_removed": 0,
+    "off_cadence_rows_removed": 91798,
+    "aligned_rows": 45905,
+    "aligned_storms": 1099,
+    "native_interval_hours_counts": {
+      "1.0": 136582,
+      "13.0": 4,
+      "25.0": 6,
+      "31.0": 3,
+      "37.0": 2,
+      "43.0": 1,
+      "46.0": 1,
+      "61.0": 2,
+      "67.0": 1,
+      "85.0": 1,
+      "91.0": 1
+    },
+    "date_min_utc": "1978-11-28T00:00:00+00:00",
+    "date_max_utc": "2022-12-12T09:00:00+00:00",
+    "source_interpolation_flag_counts": {
+      "1": 181879,
+      "0": 40668
+    },
+    "first_valid_native_timestamp": "1978-11-28T00:00:00+00:00",
+    "last_valid_native_timestamp": "2022-12-12T11:00:00+00:00"
+  },
+  "danas": {
+    "source": "danas",
+    "filename": "typhoon_danas.csv",
+    "sha256": "1e5856fa246ad28175eda4d21c199da668cccfe091f8d5521cbec39f5405bee8",
+    "raw_rows": 39,
+    "columns": [
+      "Season",
+      "Basin",
+      "Date & Time (UTC)",
+      "Nature",
+      "Lat (\u00b0N)",
+      "Lon (\u00b0E)",
+      "Distance to Land (km)",
+      "Landfall (km)",
+      "Agency",
+      "USA Wind (kts)",
+      "USA Pres (mb)",
+      "Storm Speed (kts)",
+      "Storm Dir (\u00b0)"
+    ],
+    "unused_source_columns": [
+      "Agency",
+      "Basin",
+      "Distance to Land (km)",
+      "Landfall (km)",
+      "Nature",
+      "Season",
+      "Storm Dir (\u00b0)",
+      "Storm Speed (kts)",
+      "USA Pres (mb)"
+    ],
+    "raw_storm_ids": 1,
+    "rejected_rows": 0,
+    "rejection_reasons_nonexclusive": {
+      "missing_storm_id": 0,
+      "invalid_timestamp": 0,
+      "invalid_latitude": 0,
+      "invalid_longitude": 0,
+      "missing_or_nonfinite_wind": 0,
+      "nonpositive_wind": 0,
+      "wind_above_quality_limit_250_knots": 0
+    },
+    "exact_duplicate_rows_removed": 0,
+    "conflicting_timestamp_groups_removed": 0,
+    "conflicting_timestamp_rows_removed": 0,
+    "off_cadence_rows_removed": 0,
+    "aligned_rows": 39,
+    "aligned_storms": 1,
+    "native_interval_hours_counts": {
+      "3.0": 38
+    },
+    "date_min_utc": "2025-07-04T00:00:00+00:00",
+    "date_max_utc": "2025-07-08T18:00:00+00:00",
+    "source_interpolation_flag_counts": null,
+    "first_valid_native_timestamp": "2025-07-04T00:00:00+00:00",
+    "last_valid_native_timestamp": "2025-07-08T18:00:00+00:00"
+  },
+  "excluded_historical_overlap": {
+    "danas_lifetime_utc": [
+      "2025-07-04T00:00:00+00:00",
+      "2025-07-08T18:00:00+00:00"
+    ],
+    "excluded_historical_storm_ids": [],
+    "excluded_aligned_rows": 0
+  }
+}

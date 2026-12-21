@@ -89,6 +89,9 @@ python -m scripts.prepare_phase2 --output-dir artifacts/phase2/candidate-v1
 python -m scripts.prepare_phase2 --verify artifacts/phase2/candidate-v1
 ```
 
+The CI candidate (1,047 historical and 11 independent Danas snapshots)
+passed full checksum verification. Its exact audit is retained in
+[Phase 2 CI evidence](docs/validation/phase2/ci-candidate-v1/manifest.json).
 The candidate includes four physical and radian features, four consecutive
 three-hour observations, a six-hour synthetic vulnerability target, immutable
 whole-storm train/validation/calibration/test assignments, and separately
@@ -126,7 +129,7 @@ IDs and frozen partitions; data/processed/ remains reserved for later use.
 
 Phase 0 and Phase 1 technical validation completed (48/48 workstation
 tests passed, both dependency checks and GPU preflights passed). See
-[Phase 1 report](docs/PHASE_1_FOUNDATION.md). Phase 2 implementation approved on 2026-12-21; candidate data validation
+[Phase 1 report](docs/PHASE_1_FOUNDATION.md). Phase 2 implementation approved on 2026-12-21; complete historical CI build and validation passed; workstation regeneration
 and Gate 3 dataset/split approval remain pending. No final training before
 that approval. Phase 8 is
 reserved for noise-channel, shot, noisy-kernel and noise-aware training
