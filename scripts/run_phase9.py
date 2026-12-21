@@ -75,8 +75,14 @@ def scope(dataset,phase8c=None):
 
 def feature_map(angles,meta,seed,case,partition="calibration",joint=None):
     """Apply original feature transformation, never fit on calibration."""
+    if partition not in ("validation_replay","calibration"):
+        raise ValueError("Unauthorized Phase 9 feature scope")
+    return _frozen_feature_map(angles,meta,seed,case,partition,joint)
+
+def _frozen_feature_map(angles,meta,seed,case,partition,joint=None):
+    """Internal transform; callers must enforce their approved partition scope."""
     base=meta["model"]
-    if partition not in ("validation_replay","calibration") or (base!="qstgnn_angle_a" and case!=CASES[0]):
+    if partition not in ("validation_replay",*DOMAINS) or (base!="qstgnn_angle_a" and case!=CASES[0]):
         raise ValueError("Unauthorized feature scope")
     if meta["mask"]!=[1,1,1,1] or meta["seed"]!=seed:raise ValueError("Unsupported frozen representation")
     x=np.asarray(angles).copy();r=rows_of(x)
@@ -95,7 +101,7 @@ def feature_map(angles,meta,seed,case,partition="calibration",joint=None):
         if partition=="validation_replay":
             if case!=CASES[0]:raise ValueError("Replay is ideal only")
             z=a_exact(r,A,seed)
-        elif partition=="calibration":
+        elif partition in DOMAINS:
             if joint is None:
                 unique,inv=np.unique(r,axis=0,return_inverse=True);inv=inv.reshape(-1)
                 joint=probabilities(unique,seed,profiles()[case["profile"]])[inv]

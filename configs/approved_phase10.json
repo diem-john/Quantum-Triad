@@ -1,0 +1,21 @@
+{
+  "gate": "10",
+  "status": "approved",
+  "approved_date_taipei": "2026-12-22",
+  "approval_evidence": "Researcher explicitly replied Proceed with phase10 after the verified Phase 9 report and proposed final test protocol.",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "risk_threshold": 0.43,
+  "alpha": 0.1,
+  "phase9_manifest_sha256": "208c87d9ebcba07e08ae54d8031e24df7ef2b3369f8cfcde106f5d4778115831",
+  "phase9_review_sha256": "97979b83d2f7b5b123dd0d3833ef9f2c46f8a942d610ff4415c45196b8caeb0b",
+  "phase9_commit": "4184cb716edcda288d3c078a9322c87c83a32088",
+  "partitions": {
+    "test": {"storms": 20, "snapshots": 156, "labels": 5148, "positives": 732, "shot_domain": 9002},
+    "danas": {"storms": 1, "snapshots": 11, "labels": 363, "positives": 144, "shot_domain": 9003}
+  },
+  "score_runs_per_partition": 48,
+  "calibrators_per_partition": 96,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 10003,
+  "scope": "Held-out test and single Danas case study only, all frozen models and calibration conditions, no tuning or selection. Paired whole-storm descriptive bootstrap on historical test only."
+}

@@ -185,3 +185,11 @@ The fixed original training storm folds are used for exact/CGWO mask audit and
 equal 12-trial TPE budgets for four graph architectures. Freeze before validation
 refits. No noise, calibration/test/Danas predictions, or final quantum advantage
 claim at this stage.
+
+## Phase 10 — frozen held-out evaluation
+
+After Gate 10 approval and accepted Phase 9 calibration, follow
+[the Phase 10 independent evaluation protocol](docs/PHASE_10_INDEPENDENT_EVALUATION.md)
+for historical-test and Danas inference, cluster-bootstrap comparisons, and
+uncertainty diagnostics. Do not rerun model selection or conformal calibration
+using held-out observations.
