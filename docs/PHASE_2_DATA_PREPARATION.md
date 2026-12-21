@@ -316,5 +316,41 @@ candidate's perturbation model.
 Local dependency-light regression tests: 15/15 passed. The real Danas
 source at 0.43 produces 144 positive labels of 363 (39.67%); Bus 18 is
 positive at 8 of 11 origins, rather than always positive. This does not
-establish real-world outage prediction. Full historical CI v3 regeneration
-and workstation replication are required before freezing the new candidate.
+establish real-world outage prediction. Full historical CI v3 regeneration has passed (see below). Workstation
+replication remains required before freezing the new candidate.
+
+
+## Candidate v3 CI validation (threshold 0.43)
+
+[BarbeQ Validation run 50759578323](https://github.com/diem-john/Quantum-Triad/actions/runs/50759578323)
+on code commit `7ab280c077824248a51a3a4d1acf4bcb18c45bf4`.
+Reference, core, and Phase 2 jobs all passed. The Phase 2 job completed the 15-test suite, full historical
+build and checksum verification, with no candidate acceptance issues.
+The reviewed exact audit is [ci-candidate-v3](validation/phase2/ci-candidate-v3/manifest.json).
+
+Candidate v3 ID:
+`16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f`.
+
+| Partition | Storms | Snapshots | Labels | Positives (0.45) | Positives (0.40) | Positives (0.43) | v3 rate |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Train | 82 | 665 | 21,945 | 3,207 | 4,310 | 3,450 | 15.72% |
+| Validation | 21 | 143 | 4,719 | 615 | 875 | 673 | 14.26% |
+| Calibration | 14 | 83 | 2,739 | 181 | 322 | 207 | 7.56% |
+| Test | 20 | 156 | 5,148 | 658 | 966 | 732 | 14.22% |
+| Total historical | 137 | 1,047 | 34,551 | 4,661 | 6,473 | 5,062 | 14.65% |
+| Independent Danas | 1 | 11 | 363 | 136 | 159 | 144 | 39.67% |
+
+All historical partitions retain both modeled classes. Across v1/v2/v3,
+the source file hashes, exact event partition manifest, tensor shapes,
+and feature clipping counts agree. The config differs only in
+risk_threshold. Additionally, the entire historical and Danas label-audit
+NPZ checksums are identical between v2 and v3, verifying unchanged
+archived risk scores for that comparison. The prior v1 risk-audit byte
+hash mismatch remains documented. All seven downloaded non-manifest
+audit files match the v3 manifest checksums.
+
+Candidate v3 is the current proposal for Gate 3. Workstation
+regeneration/verification, source and split manifest review, and researcher
+approval remain required. Do not infer observed failure prevalence or
+predictive performance from these synthetic labels; no final training
+has started.

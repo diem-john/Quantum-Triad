@@ -95,8 +95,9 @@ Danas snapshots) passed full checksum verification. Its exact audit is retained 
 Candidate v2 used threshold 0.40; its CI passed with the exact same event
 split ([v2 audit](docs/validation/phase2/ci-candidate-v2/manifest.json)).
 At researcher request candidate v3 uses threshold 0.43, above Bus 18's
-static calm-risk floor of 0.42. Regenerate in a new workstation directory
-before Gate 3. The candidate includes four physical and radian features, four consecutive
+static calm-risk floor of 0.42. Full Phase 2 CI regeneration passed; see
+[v3 audit](docs/validation/phase2/ci-candidate-v3/manifest.json).
+Regenerate in a new workstation directory before Gate 3. The candidate includes four physical and radian features, four consecutive
 three-hour observations, a six-hour synthetic vulnerability target, immutable
 whole-storm train/validation/calibration/test assignments, and separately
 stored Danas case-study data. The raw files are never changed. A candidate
