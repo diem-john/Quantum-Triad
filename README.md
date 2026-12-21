@@ -95,9 +95,9 @@ Danas snapshots) passed full checksum verification. Its exact audit is retained 
 Candidate v2 used threshold 0.40; its CI passed with the exact same event
 split ([v2 audit](docs/validation/phase2/ci-candidate-v2/manifest.json)).
 At researcher request candidate v3 uses threshold 0.43, above Bus 18's
-static calm-risk floor of 0.42. Full Phase 2 CI regeneration passed; see
+static calm-risk floor of 0.42. Full Phase 2 CI and workstation regeneration passed with identical dataset identity; see
 [v3 audit](docs/validation/phase2/ci-candidate-v3/manifest.json).
-Regenerate in a new workstation directory before Gate 3. The candidate includes four physical and radian features, four consecutive
+The workstation candidate-v3 has already been reproduced and verified; Gate 3 researcher approval is pending. The candidate includes four physical and radian features, four consecutive
 three-hour observations, a six-hour synthetic vulnerability target, immutable
 whole-storm train/validation/calibration/test assignments, and separately
 stored Danas case-study data. The raw files are never changed. A candidate
@@ -134,8 +134,8 @@ IDs and frozen partitions; data/processed/ remains reserved for later use.
 
 Phase 0 and Phase 1 technical validation completed (48/48 workstation
 tests passed, both dependency checks and GPU preflights passed). See
-[Phase 1 report](docs/PHASE_1_FOUNDATION.md). Phase 2 implementation approved on 2026-12-21; complete historical CI build and validation passed; workstation regeneration
-and Gate 3 dataset/split approval remain pending. No final training before
+[Phase 1 report](docs/PHASE_1_FOUNDATION.md). Phase 2 implementation approved on 2026-12-21; complete historical CI and workstation build/verification passed with the same
+candidate-v3 dataset identity. Gate 3 dataset/split approval remains pending. No final training before
 that approval. Phase 8 is
 reserved for noise-channel, shot, noisy-kernel and noise-aware training
 experiments. Refer to the audit for the approved study scope.

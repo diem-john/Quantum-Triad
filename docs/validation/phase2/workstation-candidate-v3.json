@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-21",
+  "source": "User-reported terminal output, personal shell paths omitted",
+  "threshold": 0.43,
+  "candidate_build_and_verify_report": {
+    "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+    "historical_shape": [
+      1047,
+      33,
+      4,
+      4
+    ],
+    "danas_shape": [
+      11,
+      33,
+      4,
+      4
+    ],
+    "partition_counts": [
+      {
+        "partition": "calibration",
+        "storms": 14,
+        "snapshots": 83,
+        "bus_labels": 2739,
+        "positive_labels": 207,
+        "negative_labels": 2532,
+        "positive_fraction": 0.0755750273822563,
+        "risk_min": 0.02,
+        "risk_max": 0.9837638180381457,
+        "positive_fraction_threshold_0_38": 0.15224534501642936,
+        "positive_fraction_threshold_0_45": 0.0660825118656444
+      },
+      {
+        "partition": "test",
+        "storms": 20,
+        "snapshots": 156,
+        "bus_labels": 5148,
+        "positive_labels": 732,
+        "negative_labels": 4416,
+        "positive_fraction": 0.14219114219114218,
+        "risk_min": 0.02,
+        "risk_max": 1.5460457871164002,
+        "positive_fraction_threshold_0_38": 0.22397047397047398,
+        "positive_fraction_threshold_0_45": 0.1278166278166278
+      },
+      {
+        "partition": "train",
+        "storms": 82,
+        "snapshots": 665,
+        "bus_labels": 21945,
+        "positive_labels": 3450,
+        "negative_labels": 18495,
+        "positive_fraction": 0.1572112098427888,
+        "risk_min": 0.02,
+        "risk_max": 1.5650342727791828,
+        "positive_fraction_threshold_0_38": 0.22939166097060834,
+        "positive_fraction_threshold_0_45": 0.14613807245386193
+      },
+      {
+        "partition": "validation",
+        "storms": 21,
+        "snapshots": 143,
+        "bus_labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "positive_fraction": 0.142614960796779,
+        "risk_min": 0.02,
+        "risk_max": 1.3436335288185133,
+        "positive_fraction_threshold_0_38": 0.2199618563254927,
+        "positive_fraction_threshold_0_45": 0.13032422123331214
+      }
+    ],
+    "case_study_counts": [
+      {
+        "partition": "case_study",
+        "storms": 1,
+        "snapshots": 11,
+        "bus_labels": 363,
+        "positive_labels": 144,
+        "negative_labels": 219,
+        "positive_fraction": 0.39669421487603307,
+        "risk_min": 0.02,
+        "risk_max": 1.4058823529411812,
+        "positive_fraction_threshold_0_38": 0.465564738292011,
+        "positive_fraction_threshold_0_45": 0.3746556473829201
+      }
+    ],
+    "grid": {
+      "bus_count": 33,
+      "fixed_branch_count": 32,
+      "normally_open_documented_ties": 3,
+      "radial_connected": true,
+      "crs": "EPSG:4326"
+    },
+    "candidate_checks_passed": true,
+    "acceptance_issues": [],
+    "requires_researcher_approval": true
+  },
+  "phase2_tests": {
+    "passed": 15,
+    "failed": 0,
+    "seconds": 0.73
+  },
+  "build_verify_summary_identical": true,
+  "reported_git_pull_head": "7ab280c",
+  "ci_run_id": 50759578323,
+  "ci_dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "all_printed_candidate_fields_match_ci": true,
+  "dataset_identity_matches_ci": true,
+  "technical_acceptance": "passed",
+  "researcher_gate_3_approval": "pending",
+  "note": "Build and local verification reports match CI exactly, including the dataset identity derived from source, config and generated file hashes. Technical validation does not establish observed failures or confirm ambiguous historical source units."
+}

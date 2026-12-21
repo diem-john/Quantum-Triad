@@ -316,8 +316,7 @@ candidate's perturbation model.
 Local dependency-light regression tests: 15/15 passed. The real Danas
 source at 0.43 produces 144 positive labels of 363 (39.67%); Bus 18 is
 positive at 8 of 11 origins, rather than always positive. This does not
-establish real-world outage prediction. Full historical CI v3 regeneration has passed (see below). Workstation
-replication remains required before freezing the new candidate.
+establish real-world outage prediction. Full historical CI v3 regeneration has passed (see below). Workstation replication has since passed; Gate 3 approval remains pending.
 
 
 ## Candidate v3 CI validation (threshold 0.43)
@@ -350,7 +349,32 @@ hash mismatch remains documented. All seven downloaded non-manifest
 audit files match the v3 manifest checksums.
 
 Candidate v3 is the current proposal for Gate 3. Workstation
-regeneration/verification, source and split manifest review, and researcher
-approval remain required. Do not infer observed failure prevalence or
+regeneration/verification has since passed; researcher approval remains required. Do not infer observed failure prevalence or
 predictive performance from these synthetic labels; no final training
 has started.
+
+
+## Candidate v3 workstation technical acceptance (2026-12-21)
+
+The [workstation terminal evidence](validation/phase2/workstation-candidate-v3.json)
+reports a fast-forward to implementation commit `7ab280c`, all 15 data
+pytest cases passed in 0.73 seconds, and successful candidate generation
+and manifest verification. Both printed reports match one another and
+every printed CI candidate-v3 field, including the exact identity:
+
+`16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f`
+
+The identity binds the SHA-256 hashes of the source inputs, configuration
+and generated candidate files. This resolves the previously documented
+cross-environment identity discrepancy for the selected v3 candidate.
+The original v1/v2 candidates remain unselected historical evidence.
+
+Phase 2 technical acceptance: **passed**. CI core/reference/Phase 2 jobs
+also passed (reference 55/55, Phase 2 15/15). The v3 dataset has 137
+historical storms, 1,047 snapshots and 34,551 modeled bus labels,
+of which 5,062 are positive at the 0.43 threshold; Danas is an isolated
+11-snapshot case study. No acceptance issues were reported.
+Gate 3 **awaits researcher approval** of the exact v3 identity, source
+assumptions (historical UTC and knots), documented record-exclusion policy,
+six-hour forecast lead time, synthetic proxy labels, and frozen event split.
+No final training or simulated quantum-noise experiments have started.
