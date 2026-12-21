@@ -19,7 +19,7 @@ class QKNBackend(Protocol):
     def extract_quantum_features(self, inputs: Any) -> np.ndarray:
         """Return one Pauli-Z expectation value per configured qubit."""
 
-    def extract_temporal_quantum_features(self, X_seq: Any) -> torch.Tensor:
+    def extract_temporal_quantum_features(self, X_seq: Any, progress_callback=None) -> torch.Tensor:
         """Map 3-D/4-D temporal inputs to the common tensor contract."""
 
     def draw_circuit(self, sample_features: Any = None) -> str:

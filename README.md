@@ -1,0 +1,92 @@
+# Quantum-Triad / BarbeQ
+
+Bus–Grid Adaptive Resilience Benchmark through Enhanced Quantum Learning.
+A research prototype for synthetic bus-level typhoon vulnerability forecasting
+on the IEEE 33-bus benchmark, using expectation and fidelity quantum features,
+spatiotemporal graph learning, conformal prediction and CTQW analysis.
+
+**Active development:** feature/barbeq-final-development. This is a staged
+reproducibility rebuild. Existing performance figures are historical, not
+results of the corrected pipeline. Data labels are modeled proxies, not
+observed utility outage labels. See [Phase 0 audit](docs/PHASE_0_REPOSITORY_AUDIT.md).
+
+## Phase 1: Ubuntu workstation setup
+
+Target candidate: Ubuntu 20.04, 3 RTX 2080 Ti, driver 550.54.14,
+CUDA Toolkit 12.4 (reported by researcher), Python 3.11. Keep other
+Conda environments, including lastq and quantum_triad, untouched.
+
+From the repository root, after pulling this branch:
+
+```bash
+conda create -n barbeq_final python=3.11 pip -y
+conda activate barbeq_final
+python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+python -m pip install -r requirements.txt
+python -m pip check
+CUDA_VISIBLE_DEVICES=2 python -m scripts.preflight --profile reference --require-gpu
+```
+
+If that succeeds, install and separately validate the optional CUDA-Q candidate
+(reported installed in lastq; actual compatibility must be tested):
+
+```bash
+python -m pip install -r requirements-cudaq.txt
+python -m pip check
+CUDA_VISIBLE_DEVICES=2 python -m scripts.preflight --profile cudaq --require-gpu
+CUDA_VISIBLE_DEVICES=2 python -m pytest tests/ -v -rs
+```
+
+Run commands sequentially; stop and retain the error if any install, pip
+check, runtime probe, or mandatory test fails. Do not upgrade system drivers
+or change the existing LAST environment to force compatibility.
+
+The JSON reports are written under artifacts/preflight/ with unique names;
+exit status is nonzero on missing packages, failing probes or timeouts.
+GPU 2 is a physical device index from nvidia-smi. In a process restricted to
+that device, CUDA usually exposes it as logical index 0. Other independent
+workers can use CUDA_VISIBLE_DEVICES=0 or 1 after validation. A CPU-only
+CUDA-Q parity probe can use --profile cudaq without --require-gpu.
+
+CPU validation profile:
+
+```bash
+python -m pip install -r requirements-core.txt
+python -m pytest tests/test_validation_audit.py tests/test_phase1_foundation.py -v
+python -m scripts.preflight --profile core
+```
+
+## Repository organization
+
+- src/: maintained data/validation, graph, quantum, QCP and topology modules.
+- experiments/: existing headless row-wise kernel benchmarks.
+- scripts/: standalone environment/runtime preflight.
+- configs/: candidate workstation configuration.
+- data/raw/: preserve historical tracks and Danas case study unchanged.
+- data/legacy/: historical processed dataset and checkpoint; never final model.
+- legacy/: retired originals and CI files preserved from the audit.
+- tests/: core and reference tests; CUDA-Q parity requires optional backend.
+- artifacts/: ignored local outputs; share only reviewed run reports.
+- main.py: maintained Streamlit entry point, pending Phase 2 validation.
+- generalization_app.py: event-aware exploratory UI, pending regenerated data.
+
+The explicit exploratory smoke fixture has no event ID:
+
+```bash
+python -m experiments.compare_qkn_kernel --data data/legacy/final_quantum_dataset.csv --output /tmp/qkn-kernel-smoke.json --n-qubits 3 --max-samples 30
+```
+
+Do not interpret this as an unseen-typhoon experiment. Phase 2 will regenerate
+data/processed/ with complete storm/snapshot/bus IDs and frozen partitions.
+
+## Research gates
+
+Phase 0 completed; Phase 1 implementation and workstation validation in
+progress. No final training before the dataset/split approval. Phase 8 is
+reserved for noise-channel, shot, noisy-kernel and noise-aware training
+experiments. Refer to the audit for the approved study scope.
+
+The former root ablation.py and orig_app.py entries deliberately stop rather
+than load unsupported legacy code or create dummy metrics. Their exact
+original source remains in legacy/. The app and core code will be further
+split into independently testable modules in later phases.

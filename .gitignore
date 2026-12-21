@@ -34,3 +34,9 @@ data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+
+# Generated experiment outputs are local, never source inputs.
+artifacts/
+outputs/
+reports/runs/
+*.egg-info/

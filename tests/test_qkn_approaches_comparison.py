@@ -13,7 +13,7 @@ def test_expectation_features_shape_and_range():
     assert np.all(out >= -1.000001) and np.all(out <= 1.000001)
 
 
-def test_approach_comparison_writes_three_models(tmp_path):
+def test_approach_comparison_writes_four_models(tmp_path):
     rng = np.random.RandomState(2)
     X = rng.normal(size=(48, 3))
     y = np.array([0, 1] * 24)
@@ -29,6 +29,7 @@ def test_approach_comparison_writes_three_models(tmp_path):
         "approach_a_expectation_features_rbf_svc",
         "approach_b_fidelity_kernel_svc",
         "classical_rbf_svc",
+        "hybrid_qkn_a_plus_b",
     }
     assert output_path.exists()
     assert output_path.with_suffix(".csv").exists()

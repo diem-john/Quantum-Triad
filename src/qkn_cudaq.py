@@ -22,6 +22,7 @@ EntanglingType = Literal["StronglyEntangling", "BasicEntangler"]
 
 
 from src.qkn_interface import QKNBackend
+from src.quantum_inputs import prepare_angle_vector
 
 
 class CudaQQuantumKernelNetwork(QKNBackend):
@@ -112,17 +113,16 @@ class CudaQQuantumKernelNetwork(QKNBackend):
                     for i in range(n_qubits):
                         rx(weights[base + i], q[i])
 
-                    if n_qubits > 1:
+                    if n_qubits == 2:
+                        x.ctrl(q[0], q[1])
+                    elif n_qubits > 2:
                         for i in range(n_qubits):
                             x.ctrl(q[i], q[(i + 1) % n_qubits])
 
         return kernel
 
     def _prepare_features(self, inputs) -> list[float]:
-        values = np.asarray(inputs, dtype=np.float64).reshape(-1)
-        padded = np.zeros(self.n_qubits, dtype=np.float64)
-        padded[: min(values.size, self.n_qubits)] = values[: self.n_qubits]
-        return padded.tolist()
+        return prepare_angle_vector(inputs, self.n_qubits).tolist()
 
     def _flat_weights(self) -> list[float]:
         return np.asarray(self.weights, dtype=np.float64).reshape(-1).tolist()
@@ -143,10 +143,20 @@ class CudaQQuantumKernelNetwork(QKNBackend):
 
         return np.asarray(values, dtype=np.float64)
 
-    def extract_temporal_quantum_features(self, X_seq) -> torch.Tensor:
+    def extract_temporal_quantum_features(self, X_seq, progress_callback=None) -> torch.Tensor:
         """Match the PennyLane QKN output contract for 3-D/4-D inputs."""
 
         values = np.asarray(X_seq)
+        if values.ndim not in (3, 4) or not all(values.shape):
+            raise ValueError("Expected nonempty 3-D or 4-D input tensor.")
+        total = int(np.prod(values.shape[:-1]))
+        completed = 0
+
+        def report():
+            nonlocal completed
+            completed += 1
+            if progress_callback is not None and (completed == total or completed % max(1, total // 100) == 0):
+                progress_callback(completed / total)
 
         if values.ndim == 4:
             n_samples, n_nodes, n_steps, _ = values.shape
@@ -161,6 +171,7 @@ class CudaQQuantumKernelNetwork(QKNBackend):
                         output[i, node, :, t] = self.extract_quantum_features(
                             values[i, node, t, :]
                         )
+                        report()
 
             return torch.from_numpy(output)
 
@@ -176,6 +187,7 @@ class CudaQQuantumKernelNetwork(QKNBackend):
                     output[i, :, t] = self.extract_quantum_features(
                         values[i, t, :]
                     )
+                    report()
 
             return torch.from_numpy(output)
 

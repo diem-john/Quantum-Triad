@@ -13,20 +13,21 @@ from src.qkn_interface import QKNBackend
 
 
 @pytest.mark.parametrize("entangling_type", ["StronglyEntangling", "BasicEntangler"])
-def test_single_vector_matches_pennylane(entangling_type):
+@pytest.mark.parametrize("n_qubits", [2, 3])
+def test_single_vector_matches_pennylane(entangling_type, n_qubits):
     pennylane_qkn = QuantumKernelNetwork(
-        n_qubits=3,
+        n_qubits=n_qubits,
         layers=2,
         entangling_type=entangling_type,
     )
     cudaq_qkn = CudaQQuantumKernelNetwork(
-        n_qubits=3,
+        n_qubits=n_qubits,
         layers=2,
         entangling_type=entangling_type,
         target="qpp-cpu",
     )
 
-    features = np.array([0.37, -1.12, 2.21], dtype=np.float64)
+    features = np.array([0.37, -1.12, 2.21], dtype=np.float64)[:n_qubits]
 
     expected = np.asarray(
         pennylane_qkn.qnode(features, pennylane_qkn.weights),
@@ -54,7 +55,9 @@ def test_temporal_output_contract():
         dtype=np.float64,
     )
 
-    output = cudaq_qkn.extract_temporal_quantum_features(x)
+    progress = []
+    output = cudaq_qkn.extract_temporal_quantum_features(x, progress_callback=progress.append)
+    assert progress[-1] == 1.0
 
     assert isinstance(output, torch.Tensor)
     assert output.shape == (1, 2, 3, 2)

@@ -22,7 +22,7 @@ From the repository root:
 
 ```bash
 python -m experiments.compare_qkn_kernel \
-  --data data/processed/final_quantum_dataset.csv \
+  --data data/legacy/final_quantum_dataset.csv \
   --output outputs/qkn_kernel_comparison.json \
   --n-qubits 3 --C 1.0 --max-samples 250
 ```
@@ -33,7 +33,7 @@ For an initial full-dataset run, use `--max-samples 0`. This may be slow because
 
 ### Important split limitation
 
-The checked-in `data/processed/final_quantum_dataset.csv` has three feature columns and `Failure_Label`, but no storm/event identifier. By default, the runner uses a reproducible stratified random split and labels it `stratified_random_exploratory`. This split can mix correlated snapshots from the same storm and **must not be reported as unseen-storm generalization**.
+The checked-in `data/legacy/final_quantum_dataset.csv` has three feature columns and `Failure_Label`, but no storm/event identifier. By default, the runner uses a reproducible stratified random split and labels it `stratified_random_exploratory`. This split can mix correlated snapshots from the same storm and **must not be reported as unseen-storm generalization**.
 
 When a reliable event identifier is available, include it in the dataset and run:
 
@@ -64,7 +64,7 @@ Run the three-way comparison:
 
 ```bash
 python -m experiments.compare_qkn_approaches \
-  --data data/processed/final_quantum_dataset.csv \
+  --data data/legacy/final_quantum_dataset.csv \
   --output outputs/qkn_approach_comparison.json \
   --n-qubits 3 --layers 2 --C 1.0 --max-samples 250
 ```
@@ -96,3 +96,7 @@ The comparison now reports A, B, Hybrid A+B, and classical RBF-SVC metrics on th
 **Architecture scope:** this is a concrete feature-level hybrid for the current row-wise, event-aware CSV benchmark. It combines A's expectation values and B's fidelity similarities, but it is **not yet a fusion into the full** `QuantumSpatiotemporalGNN` (temporal CNN + GAT + BiLSTM + attention). The row-wise CSV does not carry the full sequence tensor and graph structure required to train and evaluate that end-to-end hybrid. Do not describe this benchmark as the full hybrid GNN or claim predictive superiority before running and validating the experiment.
 
 The fidelity branch produces an n_train-length similarity vector per sample, so the fused dimensionality grows with the number of training samples. The dense kernel computation is quadratic in training-set size; keep the sample budget modest for simulator-based exploration.
+
+## Phase 1 update
+
+The checked-in CSV has been archived to data/legacy/ for exploratory smoke tests only. The final event-aware data/processed/ export must be regenerated in Phase 2. The row-wise hybrid now fits separate training-only scalers and applies complementary squared-distance weights after scaling, normalized by branch width. This differs from the graph-model latent fusion. Historical benchmark values must be rerun.

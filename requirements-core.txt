@@ -1,0 +1,7 @@
+# Portable scientific/validation core (Python 3.11 workstation candidate).
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+networkx==3.4.2
+pytest==8.3.5

@@ -9,23 +9,11 @@ from shapely.geometry import LineString
 from sklearn.decomposition import KernelPCA
 import matplotlib.pyplot as plt
 import pennylane as qml
-import streamlit as st
-import streamlit.components.v1 as components
-import pandas as pd
-import numpy as np
-import copy
-import plotly.graph_objects as go
-import plotly.express as px
-from shapely.geometry import LineString
-from sklearn.decomposition import KernelPCA
-import matplotlib.pyplot as plt
-import pennylane as qml
 import os
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader, TensorDataset
-import warnings
 from sklearn.metrics import (
     accuracy_score,
     precision_score,
@@ -34,7 +22,7 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
-warnings.filterwarnings('ignore')
+import optuna  # Required by either Phase 2 or Phase 3 BO entry point.
 
 # Custom Modules
 from src.mapping import ChiayiMicrogridMapper, QuantumWalkIslandingMapper
@@ -929,7 +917,7 @@ with tab2:
 
 
                 def objective(trial):
-                    n_qubits = trial.suggest_int("n_qubits", 2, 4)
+                    n_qubits = trial.suggest_int("n_qubits", max(2, X_seq_raw.shape[-1]), max(4, X_seq_raw.shape[-1]))
                     q_layers = trial.suggest_int("q_layers", 1, 3)
                     entangling_type = trial.suggest_categorical("entangling_type",
                                                                 ["StronglyEntangling", "BasicEntangler"])
@@ -1041,7 +1029,8 @@ with tab3:
 
             st.markdown("#### Step 3: Architecture Parameters")
             if config_mode == "Manual Configuration":
-                q_qubits = st.number_input("Qubits:", 2, 6, 3)
+                min_qubits = max(2, int(st.session_state.X_seq_train.shape[-1]))
+                q_qubits = st.number_input("Qubits:", min_qubits, max(6, min_qubits), max(3, min_qubits))
                 q_layers = st.number_input("Quantum Layers:", 1, 4, 2)
                 q_entangle = st.selectbox("Entanglement:", ["StronglyEntangling", "BasicEntangler"])
                 c_conv = st.number_input("GNN Conv Channels:", 8, 64, 16, step=8)
@@ -1103,7 +1092,7 @@ with tab3:
 
 
                 def objective(trial):
-                    nq = trial.suggest_int("n_qubits", 2, 4)
+                    nq = trial.suggest_int("n_qubits", max(2, st.session_state.X_seq_train.shape[-1]), max(4, st.session_state.X_seq_train.shape[-1]))
                     ql = trial.suggest_int("q_layers", 1, 3)
                     qe = trial.suggest_categorical("entangling_type", ["StronglyEntangling", "BasicEntangler"])
                     cc = trial.suggest_int("conv_out", 8, 32, step=8)
@@ -1158,8 +1147,13 @@ with tab3:
                         'lstm_hidden'], params['lr'], params['dropout']
                 else:
                     # Fallback defaults
-                    q_qubits, q_layers, q_entangle = 3, 2, "StronglyEntangling"
+                    q_qubits, q_layers, q_entangle = max(3, st.session_state.X_seq_train.shape[-1]), 2, "StronglyEntangling"
                     c_conv, c_gat, c_lstm, c_lr, c_drop = 16, 2, 32, 0.005, 0.3
+
+            if q_qubits < st.session_state.X_seq_train.shape[-1]:
+                st.error("The selected/cached circuit has fewer qubits than input features. "
+                         "Choose a valid configuration and rerun training.")
+                st.stop()
 
             # --- TRAINING BLOCK ---
             telemetry_status.info("🔬 Extracting quantum representations...")
@@ -1520,7 +1514,7 @@ with tab5:
             "as a secondary evaluation and retain the original test results."
         )
         st.write(
-            f"Evaluating model reliability on unseen test data using the established conformal threshold $q_{{\hat{{h}}}}$ = **{st.session_state.q_hat:.4f}**.")
+            f"Evaluating model reliability on unseen test data using the established conformal threshold $q_{{\\hat{{h}}}}$ = **{st.session_state.q_hat:.4f}**.")
 
         # 1. EXECUTE INFERENCE
         if st.button("Execute Inference & Generate Metrics", type="primary"):
@@ -2177,7 +2171,7 @@ with tab6:
                             st.metric("Primary Epicenter", f"Bus {target_bus}",
                                       f"Raw Fail Prob: {worst_bus_row['Raw_Prob_Fail']:.3f}", delta_color="inverse")
                             st.info(
-                                f"The quantum state $|\psi(0)\\rangle$ is initialized at Bus {target_bus}. Evolving for $t={time_evolution}$...")
+                                f"The quantum state $|\\psi(0)\\rangle$ is initialized at Bus {target_bus}. Evolving for $t={time_evolution}$...")
 
                             adj_matrix = nx.to_numpy_array(mapper.graph)
                             nodes_list = list(mapper.graph.nodes())

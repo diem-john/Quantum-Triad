@@ -6,7 +6,6 @@ from typing import Any
 
 from src.qkn_interface import QKNBackend
 
-from src.qkn import QuantumKernelNetwork
 
 
 def create_qkn(backend: str = "pennylane", **kwargs: Any) -> QKNBackend:
@@ -24,6 +23,7 @@ def create_qkn(backend: str = "pennylane", **kwargs: Any) -> QKNBackend:
         raise ValueError("QKN backend must be 'pennylane' or 'cudaq'.")
 
     if normalized in {"pennylane", "pl"}:
+        from src.qkn import QuantumKernelNetwork
         return QuantumKernelNetwork(**kwargs)
 
     if normalized in {"cudaq", "cuda-q", "nvidia"}:

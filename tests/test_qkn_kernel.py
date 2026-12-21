@@ -67,3 +67,9 @@ def test_precomputed_svc_fit_predict():
     assert model.predict(X).shape == y.shape
     assert model.K_train_.shape == (len(X), len(X))
     assert np.allclose(model.K_train_, model.K_train_.T, atol=1e-8)
+
+
+def test_matrix_rejects_oversized_features_even_single_row():
+    kernel = QuantumFidelityKernel(n_qubits=2)
+    with pytest.raises(ValueError, match="truncation"):
+        kernel.matrix([[0.1, 0.2, 0.3]])

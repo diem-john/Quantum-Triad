@@ -1,4 +1,4 @@
-# Optional CUDA-Q backend dependencies for Quantum-Triad.
-# CUDA-Q currently supports Python 3.11+ and Linux/macOS ARM64;
-# Windows users should use WSL2 for CUDA-Q GPU workflows.
-cudaq==0.16.0.post1
+# Optional candidate imported from the user's lastq environment.
+# Install after the reference stack only on the target workstation.
+# Validate pip check and actual CPU/GPU kernel execution before experiments.
+cudaq==0.16.0

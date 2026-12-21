@@ -4,6 +4,7 @@ from typing import Any
 import numpy as np
 import pennylane as qml
 from sklearn.svm import SVC
+from src.quantum_inputs import prepare_angle_vector
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
 class QuantumFidelityKernel:
@@ -29,12 +30,7 @@ class QuantumFidelityKernel:
         self._state_circuit = state_circuit
 
     def _prepare(self, x: Any) -> np.ndarray:
-        x = np.asarray(x, dtype=np.float64).reshape(-1)
-        if not np.all(np.isfinite(x)):
-            raise ValueError("Kernel inputs must be finite.")
-        out = np.zeros(self.n_qubits, dtype=np.float64)
-        out[:min(len(x), self.n_qubits)] = x[:self.n_qubits]
-        return out
+        return prepare_angle_vector(x, self.n_qubits)
 
     def state(self, x: Any) -> np.ndarray:
         return np.asarray(self._state_circuit(self._prepare(x)), dtype=np.complex128)
@@ -52,6 +48,11 @@ class QuantumFidelityKernel:
         Y = X if same else np.asarray(Y, dtype=np.float64)
         if Y.ndim != 2:
             raise ValueError("Y must have shape (samples, features)")
+        for name, values in (("X", X), ("Y", Y)):
+            if not len(values) or not values.shape[1] or not np.isfinite(values).all():
+                raise ValueError(f"{name} must contain nonempty finite feature rows.")
+            if values.shape[1] > self.n_qubits:
+                raise ValueError(f"{name} features exceed {self.n_qubits} qubits; truncation is prohibited.")
         K = np.empty((len(X), len(Y)), dtype=np.float64)
         total_rows = max(1, len(X))
         report_every = max(1, total_rows // 100)

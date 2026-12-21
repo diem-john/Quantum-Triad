@@ -21,6 +21,7 @@ from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from sklearn.svm import SVC
 
 from src.qkn_kernel import QuantumFidelityKernel, QuantumKernelSVC
+from src.representation_fusion import fuse_weighted_features
 from experiments.compare_qkn_kernel import DEFAULT_FEATURES, DEFAULT_LABEL, split_data, evaluate
 
 
@@ -168,14 +169,9 @@ def run_comparison(data_path, output_path, features=None, label=DEFAULT_LABEL,
     fidelity = QuantumFidelityKernel(n_qubits=n_qubits)
     B_fusion_train = fidelity.matrix(X_train_q, X_train_q)
     B_fusion_test = fidelity.matrix(X_test_q, X_train_q)
-    # Keep A as the primary signal by scaling B before concatenation.
-    B_fusion_train = float(b_weight) * B_fusion_train
-    B_fusion_test = float(b_weight) * B_fusion_test
-    hybrid_train = np.concatenate([A_train, B_fusion_train], axis=1)
-    hybrid_test = np.concatenate([A_test, B_fusion_test], axis=1)
-    hybrid_scaler = StandardScaler()
-    hybrid_train = hybrid_scaler.fit_transform(hybrid_train)
-    hybrid_test = hybrid_scaler.transform(hybrid_test)
+    hybrid_train, hybrid_test = fuse_weighted_features(
+        A_train, A_test, B_fusion_train, B_fusion_test, b_weight
+    )
     hybrid_model = SVC(kernel="rbf", C=C, class_weight="balanced", random_state=random_state)
     hybrid_model.fit(hybrid_train, y_train)
     hybrid_pred = hybrid_model.predict(hybrid_test)
@@ -183,7 +179,7 @@ def run_comparison(data_path, output_path, features=None, label=DEFAULT_LABEL,
         **evaluate(y_test, hybrid_pred),
         "per_storm_metrics": per_group_metrics(y_test, hybrid_pred, test_groups),
         "fit_transform_and_predict_seconds": float(time.perf_counter() - start),
-        "fusion": "A Pauli-Z expectation features concatenated with weighted B fidelity similarities to training samples",
+        "fusion": "Train-standardized, width-normalized A/B features with complementary squared-distance weights",
         "b_fusion_weight": float(b_weight),
         "expectation_feature_shape": list(A_train.shape),
         "fidelity_similarity_shape": list(B_fusion_train.shape),
@@ -224,7 +220,7 @@ def main():
     parser.add_argument("--C", type=float, default=1.0)
     parser.add_argument("--group-column", default=None)
     parser.add_argument("--max-samples", type=int, default=250, help="Set 0 to use all rows.")
-    parser.add_argument("--b-weight", type=float, default=0.25, help="Scale B fidelity features before A+B concatenation (0 disables B).")
+    parser.add_argument("--b-weight", type=float, default=0.25, help="Weight B after train-only standardization; 0 disables B, 1 disables A.")
     args = parser.parse_args()
     result = run_comparison(args.data, args.output, args.features, args.label, args.test_size,
                             args.random_state, args.n_qubits, args.C, args.group_column,
