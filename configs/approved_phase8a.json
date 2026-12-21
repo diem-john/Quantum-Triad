@@ -1,0 +1,18 @@
+{
+  "gate": "8A",
+  "status": "approved",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "phase5d_summary_manifest_sha256": "f17f6aba40433244c6010578d3d1c5961ed4356e3f6a435ed49f468a02178ab2",
+  "phase5d_selection_manifest_sha256": "fe9d0ccacd94bfb041a0ef408beba81f37862c32ad37e525613a83b3e6b5d786",
+  "phase5d_run_manifest_sha256": {
+    "42": "22405f7768874615f5c7cc256b89c637ac7f83fc08fb281516fc1c57805cd5f1",
+    "43": "e61baed0934a6bfcf6ac5e658489adbd69360febb69624a8b9dcff1a37a26b6a",
+    "44": "a19c558cc14e96f27a2d0dff3a8b791a7ff40c0cb6eb4c87890e46b4e17959f6"
+  },
+  "max_projected_serial_seconds": 3600,
+  "exact_conditions": 28,
+  "shot_conditions": 24,
+  "expected_model_condition_seed_runs": 312,
+  "risk_threshold": 0.43,
+  "scope": "frozen A fixed and BO, validation only; no retraining, recalibration, threshold selection or heldout predictions"
+}
