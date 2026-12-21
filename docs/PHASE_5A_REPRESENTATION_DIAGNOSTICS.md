@@ -122,3 +122,23 @@ generated and checksummed for audit. Do not upload binary checkpoints or
 caches. Review findings before prescribing Phase 5B circuit search, 5C
 information-preserving hybrid or 5D CGWO/BO. Preserve held-out calibration,
 test and Danas; simulated-noise characterization remains pending.
+
+## Recorded CI training preview (2026-12-21)
+
+[BarbeQ Validation workflow 50804600366](https://github.com/diem-john/Quantum-Triad/actions/runs/50804600366), implementation commit `bc5b94cbe4e2c2d74e74442f36015009daa5b6b6`, regenerated the exact approved dataset. The Phase 2 job passed and produced the [training geometry preview](validation/phase5a/ci-training-preview.json), extracted from the original CI JSON log; CI also uploaded the preview artifact. It evaluated physical/angle endpoint counts on all 87,780 training node/time rows (87,582 distinct angle vectors) and geometry using 2,048 sampled distinct rows and 8,192 sampled pairs per seed. It used the independent ideal maps, not the original CUDA-Q caches, and did not fit classifiers or make outer predictions.
+
+| Feature | Fraction at -pi | Fraction at +pi |
+|---|---:|---:|
+| Wind_Speed | 0.00000 | 0.00000 |
+| Delta_Wind | 0.00173 | 0.00128 |
+| Distance_to_Eye | 0.00000 | 0.00661 |
+| Coastal_Exposure | 0.03030 | 0.03030 |
+
+| Representation | Three-seed mean distance Spearman | Mean five-neighbor overlap | Mean participation effective rank |
+|---|---:|---:|---:|
+| angle | 1.0000 | 1.0000 | 3.2891 |
+| rbf | 0.5829 | 0.4759 | 2.9069 |
+| a | 0.2554 | 0.2431 | 3.1480 |
+| b | -0.0381 | 0.0234 | 7.5353 |
+
+Coastal exposure reaches both RX endpoints; this demonstrates the structural alias risk occurs on the actual input domain, not that it causes the full AP gap. Branch B has weak standardized geometric agreement with the original angle representation across the three seeds. Neither geometry nor rank establishes predictive causality. Full independent cache verification, grouped probes and review remain required on the workstation before circuit optimization.
