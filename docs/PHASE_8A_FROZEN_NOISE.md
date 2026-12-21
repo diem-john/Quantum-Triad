@@ -50,15 +50,18 @@ Use a fresh output suffix if a run directory already exists; do not erase it.
 ```bash
 conda activate barbeq_cudaq
 CUDA_VISIBLE_DEVICES=2 python -m scripts.check_phase8a_cudaq --target density-matrix-cpu \
-  --output artifacts/phase8a/cudaq-cpu-v1.json
+  --output artifacts/phase8a/cudaq-cpu-v2.json
 CUDA_VISIBLE_DEVICES=2 python -m scripts.check_phase8a_cudaq --target nvidia \
-  --output artifacts/phase8a/cudaq-gpu-v1.json
+  --output artifacts/phase8a/cudaq-gpu-v2.json
 conda activate barbeq_final
 CUDA_VISIBLE_DEVICES="" python -m scripts.run_phase8a pilot \
   --dataset artifacts/phase2/candidate-v3 --threads 2 \
   --output-dir artifacts/phase8a/pilot-v1
 ```
 
+The CUDA-Q 0.16 CNOT probe registers two-qubit depolarization on the base X
+operation with one control via `add_all_qubit_channel`. The first workstation
+probe rejected `cx`; retain that v1 report and use v2 for the corrected probe.
 CUDA-Q target probes are optional capability evidence, and failures must
 be reported rather than silently substituted. Primary sweep requires a
 successful 84-profile/seed PennyLane parity pilot and a conservative

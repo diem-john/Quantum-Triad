@@ -58,3 +58,18 @@ def test_pennylane_reference(profile):
     p=probabilities(ROWS[:2],43,profiles()[profile])
     q=reference_probs(ROWS[:2],43,profiles()[profile])
     np.testing.assert_allclose(p,q,rtol=0,atol=1e-8)
+
+
+def test_cudaq_probe_controlled_gate_registration():
+    # Mock the runtime to check the v0.16 registration contract without CUDA-Q.
+    from unittest.mock import Mock
+    from scripts.check_phase8a_cudaq import register_channel
+    noise = Mock()
+    channel = object()
+    register_channel(noise,"x",[0,1],channel,1)
+    noise.add_all_qubit_channel.assert_called_once_with("x",channel,1)
+    noise.add_channel.assert_not_called()
+    noise.reset_mock()
+    register_channel(noise,"x",[0],channel)
+    noise.add_channel.assert_called_once_with("x",[0],channel)
+    noise.add_all_qubit_channel.assert_not_called()
