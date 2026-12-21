@@ -137,3 +137,53 @@ tar -czf artifacts/phase5b/screen-parity-v1.tar.gz \
 
 Stop for review after 5B. 5C graph residual architecture, CGWO, BO,
 uncertainty calibration, CTQW and simulated noise remain separate stages.
+
+## Recorded approved-training CI screen (2026-12-21)
+
+[CI workflow 50809361282](https://github.com/diem-john/Quantum-Triad/actions/runs/50809361282)
+on implementation commit `39b8911ce47d723ecf02102531affff9ae15e947` passed all three jobs.
+Core: 35 passed, 3 expected dependency-related skips; reference: 83
+passed including PennyLane parity for 22 distinct circuits.
+The Phase 2 job independently regenerated the exact approved dataset
+and completed the Phase 5B screen (840/840 fits, zero failures), with the
+original 5A fold/report hashes verified. The [entire CI artifact](validation/phase5b/ci-screen/run_manifest.json)
+is archived byte-for-byte in that directory. Source artifact ID 17440158862,
+ZIP SHA-256 `a3603897a9ca0a61ebca94b36bb745a284111b5dc6f373f3675e28ce284d6363`.
+All original manifest hashes match; 840 unique trial keys and ranking AP/AUROC
+were independently recomputed.
+
+| Candidate | Mean fold AP | Mean fold AUROC |
+|---|---:|---:|
+| aq_full_ry_d0 (classically equivalent cosine) | 0.691630 | 0.934154 |
+| aq_half_rx_d2_reupload (best entangling A) | 0.647842 | 0.903923 |
+| ac_half_sin (best A control) | 0.726551 | 0.937083 |
+| bq_half_zz0.25_coverage_l32 (best B) | 0.783922 | 0.949084 |
+| bc_gamma0.03125_coverage_l16 (best RBF control) | 0.789472 | 0.946589 |
+| bc_gamma0.03125_coverage_l32 (same-width RBF control) | 0.784462 | 0.945252 |
+
+Original Phase 5A B mean AP 0.165539; redesigned B improves by 0.618384
+on the same training folds (adaptive search, different landmark count).
+Best B remains 0.005549 below best RBF in AP; at 32 coverage landmarks
+it is 0.000540 below matched RBF in AP and 0.003832 above in AUROC.
+The same 8-landmark coverage B variant has AP 0.756940 at lambda=.25
+versus 0.745438 at lambda=0; this is a descriptive matched comparison,
+not an entanglement-causality test, and zero interaction was not
+among the two B parents refined to 32 landmarks. The 32-landmark B
+improvement cannot be attributed solely to interactions.
+
+Shortlisted B's mean training-assessment geometry distance Spearman 0.792608,
+five-neighbor overlap 0.435327, linear angle reconstruction mean R2
+by input 0.996824, 0.998298, 0.998833, 0.997900. The matched RBF winner
+has Spearman 0.928539 and overlap 0.722998. These geometry measurements
+use *inner assessment folds* and are not exactly the same sampling
+protocol as the Phase 5A full-training geometry. The screen is promising,
+but still requires original workstation repetition and actual CUDA-Q
+NVIDIA shortlist parity before graph evaluation. Equal scores across
+seeds for deterministic coverage banks reflect the fixed circuit and
+deterministic selection; they are not evidence of zero uncertainty.
+No Phase 5B outer validation/test predictions, GPU simulator speedup,
+noise robustness, or quantum predictive advantage established.
+The workflow also ran its inherited fixed Phase 3 regression integration
+before this independent screen; its validation outputs did not enter
+the 5B selection. That redundant outer-validation regression is removed
+from subsequent CI to keep the new screening stage clean.

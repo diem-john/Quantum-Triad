@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "phase": "5B",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "spans": [
+    "half",
+    "full"
+  ],
+  "axes": [
+    "RX",
+    "RY"
+  ],
+  "a_variants": [
+    "d1",
+    "d2",
+    "d2_reupload"
+  ],
+  "a_controls": [
+    "cos",
+    "sin",
+    "shift_cos",
+    "tanh",
+    "mix_cos",
+    "mix_sin",
+    "mix_tanh"
+  ],
+  "zz_scales": [
+    0.0,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "landmark_strategies": [
+    "random",
+    "coverage"
+  ],
+  "initial_landmarks": 8,
+  "refined_landmarks": [
+    16,
+    32
+  ],
+  "rbf_gammas": [
+    0.03125,
+    0.0625,
+    0.125,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "refine_top_per_b_family": 2,
+  "probe_C": 1.0,
+  "max_iter": 1000,
+  "ridge_alpha": 1.0,
+  "parity_rows": 12,
+  "parity_atol": 1e-05,
+  "noise": "none"
+}

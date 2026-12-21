@@ -1,0 +1,48 @@
+{
+  "phase": "5B",
+  "stage": "training_fold_ideal_screen",
+  "identity": {
+    "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+    "gate4_sha256": "a868e7bf41db37485737810b36c802037c549face0dc67930e60092b27c67242",
+    "dataset_approval_sha256": "a227d1b7bbf14d726ef135a0f4dedee5ee543a0dc29555f581cc56e0e2adebe3",
+    "phase4_config_sha256": "3ae4321f728ac5a0e4fe9ffecc09ccb22fe25a3b98d050a15934b1f520b4f2c9",
+    "phase3_config_sha256": "e3222b713f058072863bb06414c7a193aed1aa9bd26a6020a93d190564a1fc4f",
+    "gate5a_sha256": "911c83b4ccb25a3dc1005cbea72cf420554e8c912a61d259f5be7714e3d638c5",
+    "phase5a_config_sha256": "2cc3cd2294c497a4d2e9c4c6f517c6c8b1095cffd2ee2a2cf0fd0643e55aeaae",
+    "phase5a_manifest_sha256": "4adf54ad56a291dc3e84beacf37732e428c8b0b632e37f52e6d7fda58f29af7d",
+    "gate5b_sha256": "9252b1e3f60af0be04f7c814decde748f8ce2e1fc9ea1c0618ffe93cc42fa306",
+    "phase5b_config_sha256": "a0c827df4b07c1ad16b45474432ffddc1136370c1c7b2afe326d83599e4e4941"
+  },
+  "git": {
+    "commit": "39b8911ce47d723ecf02102531affff9ae15e947",
+    "tracked_worktree_dirty": false
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "pennylane": null,
+    "pennylane-lightning": null,
+    "cudaq": null,
+    "torch": null,
+    "torch-geometric": null
+  },
+  "created_utc": "2026-12-21T13:20:10.756144+00:00",
+  "screen_complete": true,
+  "data_partitions_for_screen": [
+    "train"
+  ],
+  "new_outer_validation_predictions": false,
+  "calibration_test_danas_predictions": false,
+  "file_sha256": {
+    "candidate_inventory.json": "63e1b41a489b5ad4ff0770025a746e9cf52f16bb6bf2a2059ffc834a56d7cf28",
+    "fold_landmark_evidence.json": "4e0445687109ec091a5f5c870c3af732446517f4233e126a33a94e89e6feed35",
+    "paired_best_family_AP_deltas.csv": "41e2ad6c4c952d70061836179e3ee2e695bb83054a45a5a123d6f115315283c5",
+    "ranked_candidates.csv": "41e205c7064634b6943ca225bfb247619034ff5497303bd1957dc1115db47b26",
+    "screen_config.json": "22a298ae5b3f9b6bf877154be9ef4b2e6a5a49280b629788f5c6e3744ffcd9cc",
+    "shortlist.json": "f884be0789064ec1fe14496f4aea5df5e5ca906b2f0a18f7199ef1554c843557",
+    "shortlist_geometry.csv": "ef0fa5c80f5d261b9628d413bfe3048657b40587200e8eff14504dc0a6d5e8b7",
+    "shortlist_reconstruction.csv": "0e19f254293fb3b7095455e891cff0bf111a5d0e53db611f1e00ff34a79dc479",
+    "summary.json": "a0e33209608711d62e7c95b8cc70a9b5dcd85774807e1e4b0e8bcc5740c41017",
+    "trial_metrics.csv": "eb43786f59098c2d177c9e54a3e601d35dbd70ead6a6080931554c5a2bd59919"
+  }
+}

@@ -1,0 +1,3 @@
+quantum_candidate,control_candidate,mean_AP_delta,seed_sd_AP_delta
+aq_full_ry_d0,ac_half_sin,-0.03492037281546406,0.0
+bq_half_zz0.25_coverage_l32,bc_gamma0.03125_coverage_l16,-0.005549296888058636,0.0
