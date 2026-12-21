@@ -187,3 +187,87 @@ The workflow also ran its inherited fixed Phase 3 regression integration
 before this independent screen; its validation outputs did not enter
 the 5B selection. That redundant outer-validation regression is removed
 from subsequent CI to keep the new screening stage clean.
+
+## Accepted workstation screen and CUDA-Q parity (2026-12-21)
+
+The submitted workstation archive `screen-parity-v1.tar.gz` has SHA-256
+`cfbcf60d5b805203a05ef2b43b918102de8564870d1e185e2a99d802f3084321`.
+All 13 original files are preserved without modification in
+[workstation-screen-parity-v1](validation/phase5b/workstation-screen-parity-v1/screen-v1/run_manifest.json).
+Both manifests report clean tracked worktrees at commit
+`fe266b45483b2a24ba987c9389dd2917a0610ba7`. The dataset and approval identity
+are identical in both manifests; all 11 referenced file hashes match.
+Screen manifest SHA-256:
+`7edda0fa03bb1097f4462971493078324878579ca46e23f4d882ddb6098cd764`.
+Parity manifest SHA-256:
+`9f9100884d00208e41f83b0bdc7cc11df68fdbef6b29cacf6e9bcc5f6e864455`.
+The parity summary links to this exact screen manifest.
+
+The 840 distinct candidate/seed/fold fits are all successful. Ranking
+AP/AUROC were independently recomputed to floating-point precision.
+Shortlisted configurations and full fold-local landmark evidence are
+identical to CI. The workstation scores reproduce the CI result closely
+(e.g., best B AP differs by -0.00038023); scores need not agree bitwise
+across software and hardware environments.
+
+| Candidate | Workstation mean fold AP | Mean fold AUROC |
+|---|---:|---:|
+| aq_full_ry_d0 (classically equivalent cosine) | 0.691630 | 0.934154 |
+| aq_half_rx_d2_reupload (interacting A) | 0.647842 | 0.903923 |
+| ac_half_sin (A control) | 0.726551 | 0.937083 |
+| bq_half_zz0.25_coverage_l32 (interacting B) | 0.783542 | 0.949039 |
+| bc_gamma0.03125_coverage_l16 (best RBF) | 0.789414 | 0.946651 |
+| bc_gamma0.03125_coverage_l32 (matched-width RBF) | 0.784285 | 0.945175 |
+
+Redesigned B improves over original 5A B (AP 0.165539) by 0.618003,
+but this is adaptive within-training screening and also changes
+landmark count. Best B trails best RBF by 0.005872 AP; relative to
+matched-width RBF it trails by approximately 0.000743 AP and leads by
+0.003864 AUROC. These are descriptive differences, not significant
+advantages. A's best circuit is analytically equivalent to classical cosine
+and its screened entangling alternative trails the classical sine control.
+At eight coverage landmarks, B coupling 0.25 scores 0.757149 versus
+0.745457 for coupling zero; a matched 32-landmark zero-interaction
+ablation is still needed.
+
+GPU 2 (CUDA_VISIBLE_DEVICES=2, CUDA-Q 0.16.0, nvidia target) independently
+passed all 9 sampled shortlist parity checks at tolerance 1e-5:
+12 training rows per A candidate/seed; 12 sampled rows plus 32 fold-0
+training landmarks for B. Maximum CUDA-Q versus analytic errors across
+the three seeds were 2.081e-7, 3.435e-7 and 1.299e-7, respectively.
+Maximum analytic versus PennyLane error was 1.111e-15.
+See [parity evidence](validation/phase5b/workstation-screen-parity-v1/parity-v1/parity_summary.json).
+The screen elapsed about 140 seconds; that is not a GPU speedup
+measurement. Parity on sampled ideal circuits is not proof of full-cache
+agreement, actual quantum hardware performance, or noisy robustness.
+
+**Decision: Phase 5B evidence accepted; Phase 5C awaits human approval.**
+No held-out test/calibration/Danas predictions have been generated in 5B.
+The threshold remains 0.43 and labels are synthetic vulnerability proxies.
+
+## Proposed Gate 5C — fixed graph feature augmentation (not yet approved)
+
+Carry the selected interacting A and B into graph experiments, retaining
+the original angle inputs through direct concatenation rather than forcing
+a lossy replacement. Build the full-training coverage bank once on the
+approved training partition only, store exact row indices, ordering and
+hashes; standardize RBF inputs with training data only. Use the identical
+32-landmark bank for interacting B, the zero-interaction product kernel,
+and matched RBF, with the 16-landmark RBF using its prefix. No new circuit
+screen, risk label change, CGWO or Bayesian optimization at this gate.
+
+Proposed 13 fixed graph conditions (seeds 42, 43, 44; 39 fits):
+angle-only, B32, RBF32, product32, RBF16, angle+B32, angle+RBF32,
+angle+product32, angle+RBF16, angle+interacting A, angle+sine-A-control,
+angle+interacting A+B32, angle+sine-A-control+RBF32.
+Keep the same graph backbone and training/early-stopping policy,
+with equal feature widths and parameter counts for matched comparisons;
+report count changes relative to angle-only. Audit features and manifests,
+including numerical parity/cache checks, before training and use the
+approved validation partition for checkpoint/threshold selection as in
+Phase 3. Report mean/SD AP, AUROC, F1/F2 and recall, paired seed deltas,
+per-storm performance and separately timed feature generation and model
+training. Do not treat the already-used validation partition as an
+independent final test. Retain all positive and negative results and
+stop for review. Calibration and held-out predictions, noise/shot
+robustness, CGWO/BO and CTQW are later separately approved work.

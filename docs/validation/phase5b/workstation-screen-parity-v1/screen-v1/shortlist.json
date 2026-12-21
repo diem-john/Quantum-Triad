@@ -1,0 +1,47 @@
+{
+  "a_quantum": {
+    "family": "a_quantum",
+    "span": "full",
+    "axis": "RY",
+    "depth": 0,
+    "reupload": false,
+    "id": "aq_full_ry_d0"
+  },
+  "a_quantum_interaction": {
+    "family": "a_quantum",
+    "span": "half",
+    "axis": "RX",
+    "depth": 2,
+    "reupload": true,
+    "id": "aq_half_rx_d2_reupload"
+  },
+  "a_control": {
+    "family": "a_control",
+    "span": "half",
+    "kind": "sin",
+    "id": "ac_half_sin"
+  },
+  "b_quantum": {
+    "family": "b_quantum",
+    "strategy": "coverage",
+    "span": "half",
+    "coupling": 0.25,
+    "landmarks": 32,
+    "id": "bq_half_zz0.25_coverage_l32"
+  },
+  "b_quantum_interaction": {
+    "family": "b_quantum",
+    "strategy": "coverage",
+    "span": "half",
+    "coupling": 0.25,
+    "landmarks": 32,
+    "id": "bq_half_zz0.25_coverage_l32"
+  },
+  "b_control": {
+    "family": "b_control",
+    "strategy": "coverage",
+    "gamma": 0.03125,
+    "landmarks": 16,
+    "id": "bc_gamma0.03125_coverage_l16"
+  }
+}

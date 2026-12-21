@@ -1,0 +1,48 @@
+{
+  "phase": "5B",
+  "stage": "training_fold_ideal_screen",
+  "identity": {
+    "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+    "gate4_sha256": "a868e7bf41db37485737810b36c802037c549face0dc67930e60092b27c67242",
+    "dataset_approval_sha256": "a227d1b7bbf14d726ef135a0f4dedee5ee543a0dc29555f581cc56e0e2adebe3",
+    "phase4_config_sha256": "3ae4321f728ac5a0e4fe9ffecc09ccb22fe25a3b98d050a15934b1f520b4f2c9",
+    "phase3_config_sha256": "e3222b713f058072863bb06414c7a193aed1aa9bd26a6020a93d190564a1fc4f",
+    "gate5a_sha256": "911c83b4ccb25a3dc1005cbea72cf420554e8c912a61d259f5be7714e3d638c5",
+    "phase5a_config_sha256": "2cc3cd2294c497a4d2e9c4c6f517c6c8b1095cffd2ee2a2cf0fd0643e55aeaae",
+    "phase5a_manifest_sha256": "4adf54ad56a291dc3e84beacf37732e428c8b0b632e37f52e6d7fda58f29af7d",
+    "gate5b_sha256": "9252b1e3f60af0be04f7c814decde748f8ce2e1fc9ea1c0618ffe93cc42fa306",
+    "phase5b_config_sha256": "a0c827df4b07c1ad16b45474432ffddc1136370c1c7b2afe326d83599e4e4941"
+  },
+  "git": {
+    "commit": "fe266b45483b2a24ba987c9389dd2917a0610ba7",
+    "tracked_worktree_dirty": false
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "pennylane": "0.42.3",
+    "pennylane-lightning": "0.42.0",
+    "cudaq": null,
+    "torch": "2.6.0+cu124",
+    "torch-geometric": "2.8.0.post1"
+  },
+  "created_utc": "2026-12-21T13:33:53.275488+00:00",
+  "screen_complete": true,
+  "data_partitions_for_screen": [
+    "train"
+  ],
+  "new_outer_validation_predictions": false,
+  "calibration_test_danas_predictions": false,
+  "file_sha256": {
+    "candidate_inventory.json": "2657a6805bd4f87aa465c69800c515e6d353b0714bd3f9d30d8262e28f992d70",
+    "fold_landmark_evidence.json": "4e0445687109ec091a5f5c870c3af732446517f4233e126a33a94e89e6feed35",
+    "paired_best_family_AP_deltas.csv": "76d4d6bbeb53745ffe1e87916bb48c1c3f01913aee91e543a61c2807e6d226e0",
+    "ranked_candidates.csv": "b321a2bcf792f2fbdf453b5cd151ef40e5815b7fd6a2086c33cfa362d10540d2",
+    "screen_config.json": "22a298ae5b3f9b6bf877154be9ef4b2e6a5a49280b629788f5c6e3744ffcd9cc",
+    "shortlist.json": "f884be0789064ec1fe14496f4aea5df5e5ca906b2f0a18f7199ef1554c843557",
+    "shortlist_geometry.csv": "f64239da389bf3d864302814141e302ef74663d6a09cc7977109939ee18d337e",
+    "shortlist_reconstruction.csv": "0aa083517057806290110dcc6f12864c7f427d053857cb78461951028a17d16f",
+    "summary.json": "136def8e6d6aa46cb0339020cdcc940b3ea138b307589883b53c9420905fdd82",
+    "trial_metrics.csv": "3e1b5806cc17b228a8deb2d33b2e34ba5dfd49fb61d2f3fb0da0fd593ceb3c67"
+  }
+}
