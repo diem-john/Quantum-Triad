@@ -88,16 +88,17 @@ wind is at least 17 m/s, resets after gaps, and contributes 0.05 per step up
 to 0.30. Target noise is deterministic by storm ID, UTC time, and seed 42.
 It is **not quantum noise**. This additive score can exceed 1 and is not a
 calibrated probability. At the researcher's explicit request on 2026-12-21,
-**candidate v2 uses score >= 0.40**. Candidate v1 used 0.45; the legacy GUI
-had defaulted to 0.38. Only the label threshold changes: retain the original
-risk scores, input features, temporal settings and seed-based event split.
-The GUI default reads the candidate configuration (its extraction remains
-exploratory). A consequence of the unchanged additive coastal term is
-that Bus 18 has a calm-wind, no-fatigue risk floor of 0.42 (0.02 + 0.40 × 1),
-so its synthetic label is always positive at threshold 0.40. This is a
-modeled propensity, not an observed outage or evidence of predicted failure;
-review label validity at Gate 3. The audit also reports the historical 0.38
-and 0.45 threshold prevalences without changing the candidate labels.
+**candidate v3 uses score >= 0.43**. V1 used 0.45, v2 used 0.40; the legacy
+GUI had defaulted to 0.38. Only the label threshold changes: retain the
+original risk scores, input features, temporal settings and seed-based
+event split. The GUI default reads the candidate configuration; its
+extraction remains exploratory. Bus 18's unchanged calm-wind, no-fatigue
+risk floor is 0.42 (0.02 + 0.40 × 1). At 0.40 this alone labels Bus 18
+positive; at 0.43 the static floor alone is insufficient. Wind and fatigue
+can still produce positive labels. This remains a modeled propensity,
+not an observed outage or evidence of predicted failure; review label
+validity at Gate 3. The audit also reports historical 0.38 and 0.45
+threshold prevalences without changing candidate labels.
 No real observed bus failures are available in these source tracks.
 
 ## F. Frozen event partitions
@@ -120,8 +121,8 @@ From the updated repo root in `barbeq_final` (CPU workload; no GPU needed):
 
 ```bash
 python -m pytest tests/test_phase2_data.py -v -rs
-python -m scripts.prepare_phase2 --output-dir artifacts/phase2/candidate-v2
-python -m scripts.prepare_phase2 --verify artifacts/phase2/candidate-v2
+python -m scripts.prepare_phase2 --output-dir artifacts/phase2/candidate-v3
+python -m scripts.prepare_phase2 --verify artifacts/phase2/candidate-v3
 ```
 
 Use a new output-directory name for a new run. Existing candidates are
@@ -258,9 +259,7 @@ training. Candidate v2 changes only the label threshold, with a regression
 asserting equal features, risk scores, split mapping and monotone label
 changes. The real Danas source check yields 159 positives of 363 (43.80%)
 with v2, versus 136 (37.47%) previously. Bus 18's always-positive static
-floor is disclosed above. Full historical v2 CI regeneration has now passed (see below). Workstation
-v2 replication and inspection of manifests remain required before Gate 3;
-no final training permitted.
+floor is disclosed above. Full historical v2 CI regeneration has now passed (see below). V2 was subsequently superseded by v3 before Gate 3; no final training permitted.
 
 
 ## Revised candidate v2 full historical CI validation (threshold 0.40)
@@ -297,6 +296,25 @@ the v2 labels equal score >= 0.40 before freezing v2. Do not infer a model
 performance benefit merely from higher positive prevalence.
 
 Both classes remain present in each historical partition. The original
-v1 and revised v2 candidates are separate; only v2 is proposed for Gate 3.
+v1 and revised v2 candidates are separate historical candidates, superseded by v3 before Gate 3.
 Source documentation assumptions and the Bus 18 static risk floor require
 researcher acknowledgment. No final models have been trained.
+
+
+## Candidate v3 threshold revision (2026-12-21)
+
+The researcher explicitly chose 0.43 after reviewing the Bus 18 static
+risk floor of 0.42. V1 (0.45) and v2 (0.40) remain immutable historical
+audit evidence. V3 retains the 0.40 coastal coefficient and all other
+methodological parameters; only the decision threshold changes. The
+new regression verifies unchanged risk/feature arrays and whole-event
+assignments against both previous thresholds, with monotone label changes.
+A dedicated calm-wind, zero-fatigue, zero-perturbation fixture proves that
+Bus 18 is positive at 0.40 and negative at 0.43 without modifying the
+candidate's perturbation model.
+
+Local dependency-light regression tests: 15/15 passed. The real Danas
+source at 0.43 produces 144 positive labels of 363 (39.67%); Bus 18 is
+positive at 8 of 11 origins, rather than always positive. This does not
+establish real-world outage prediction. Full historical CI v3 regeneration
+and workstation replication are required before freezing the new candidate.

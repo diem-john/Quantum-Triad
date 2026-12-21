@@ -85,17 +85,18 @@ against the candidate until Gate 3 approval.
 ```bash
 conda activate barbeq_final
 python -m pytest tests/test_phase2_data.py -v -rs
-python -m scripts.prepare_phase2 --output-dir artifacts/phase2/candidate-v2
-python -m scripts.prepare_phase2 --verify artifacts/phase2/candidate-v2
+python -m scripts.prepare_phase2 --output-dir artifacts/phase2/candidate-v3
+python -m scripts.prepare_phase2 --verify artifacts/phase2/candidate-v3
 ```
 
 The original CI candidate v1 (threshold 0.45; 1,047 historical and 11 independent
 Danas snapshots) passed full checksum verification. Its exact audit is retained in
 [Phase 2 CI evidence](docs/validation/phase2/ci-candidate-v1/manifest.json).
-At researcher request candidate v2 uses threshold 0.40; CI generation and
-verification passed with the exact same whole-event split. See the
-[v2 candidate audit](docs/validation/phase2/ci-candidate-v2/manifest.json).
-Regenerate in a new workstation directory before Gate 3. The candidate includes four physical and radian features, four consecutive
+Candidate v2 used threshold 0.40; its CI passed with the exact same event
+split ([v2 audit](docs/validation/phase2/ci-candidate-v2/manifest.json)).
+At researcher request candidate v3 uses threshold 0.43, above Bus 18's
+static calm-risk floor of 0.42. Regenerate in a new workstation directory
+before Gate 3. The candidate includes four physical and radian features, four consecutive
 three-hour observations, a six-hour synthetic vulnerability target, immutable
 whole-storm train/validation/calibration/test assignments, and separately
 stored Danas case-study data. The raw files are never changed. A candidate
