@@ -1,0 +1,139 @@
+{
+  "complete": true,
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "expected_noise_evaluations": 465,
+  "macro_comparisons": 180,
+  "pooled_comparisons": 120,
+  "bootstrap_draws": 2000,
+  "elapsed_seconds": 26.942564819939435,
+  "selection": {
+    "primary_pooled_AP_candidate": "qstgnn_angle_a__all__bo",
+    "secondary_lower_capacity_candidate": "qstgnn_angle_a__all__fixed",
+    "classical_controls": [
+      "stgnn_angle__all__fixed",
+      "stgnn_angle__all__bo",
+      "stgnn_angle_sine__all__fixed",
+      "stgnn_angle_sine__all__bo",
+      "stgnn_rbf32__all__fixed",
+      "stgnn_rbf32__all__bo"
+    ],
+    "retained_candidates": [
+      "qstgnn_angle_a__all__fixed",
+      "qstgnn_angle_a__all__bo",
+      "stgnn_angle__all__fixed",
+      "stgnn_angle__all__bo",
+      "stgnn_angle_sine__all__fixed",
+      "stgnn_angle_sine__all__bo",
+      "stgnn_rbf32__all__fixed",
+      "stgnn_rbf32__all__bo"
+    ],
+    "reason": "approved validation-only roster; pooled and equal-storm endpoints both retained; no threshold or architecture retuning",
+    "sources": {
+      "42": {
+        "qstgnn_angle_a__all__fixed": {
+          "checkpoint_sha256": "c0a8d27202ce74b14d8c09720711bced99706f1972d127a6ae69dcfb141ee462",
+          "threshold": 0.7399891018867493
+        },
+        "qstgnn_angle_a__all__bo": {
+          "checkpoint_sha256": "7a3cebbc07fee4354f33b200f35b97541f4885fb9442cd438539b4dbe8ee476d",
+          "threshold": 0.7648380994796753
+        },
+        "stgnn_angle__all__fixed": {
+          "checkpoint_sha256": "6e8b28394e911af6145c23ffa177792ce284a8956dab5e074869f6f58ce57d7e",
+          "threshold": 0.7487437129020691
+        },
+        "stgnn_angle__all__bo": {
+          "checkpoint_sha256": "98b9f2041a812017d63b1a2f4df7080ecfbe0214008eba93b1a68e1ee84cbfe5",
+          "threshold": 0.7440412044525146
+        },
+        "stgnn_angle_sine__all__fixed": {
+          "checkpoint_sha256": "4b368b9d2f689a76c378395b2202b4f9085e0aa6250e2e9d71d4e7eac24bdbda",
+          "threshold": 0.7133128643035889
+        },
+        "stgnn_angle_sine__all__bo": {
+          "checkpoint_sha256": "ed72aa09084c73bd7de9df7b3a905f6713af898d59d34fe3bac80e923656d4a5",
+          "threshold": 0.7312283515930176
+        },
+        "stgnn_rbf32__all__fixed": {
+          "checkpoint_sha256": "55d5fde22b113bf5f41100d99db95f59daf63024e19bfbad7aafee39dbdbde09",
+          "threshold": 0.6941222548484802
+        },
+        "stgnn_rbf32__all__bo": {
+          "checkpoint_sha256": "d634718d2914bb75602fec8f0595843003102509ac7591eb7339e0510048a42e",
+          "threshold": 0.5937895774841309
+        }
+      },
+      "43": {
+        "qstgnn_angle_a__all__fixed": {
+          "checkpoint_sha256": "f1919c86679db3155847441a9069d47a8b1c7ee2681c81f40c6627fd6d240a0c",
+          "threshold": 0.7592067718505859
+        },
+        "qstgnn_angle_a__all__bo": {
+          "checkpoint_sha256": "5d93d724b291a97b182a4d19cb985ed20a960b330544b3ab53f5fd823e92f9af",
+          "threshold": 0.7505219578742981
+        },
+        "stgnn_angle__all__fixed": {
+          "checkpoint_sha256": "c16b10b9cf01953af2f56126a342df1d3a8da883723fe664b35001508deeb098",
+          "threshold": 0.7418887615203857
+        },
+        "stgnn_angle__all__bo": {
+          "checkpoint_sha256": "c9593c3b2cb11b546b93271be853204fd08b9f165ba919669d06f77b91ed0db2",
+          "threshold": 0.6947599649429321
+        },
+        "stgnn_angle_sine__all__fixed": {
+          "checkpoint_sha256": "f1d3b78eeee1183f0f19af34d42cb8cd3e0d152b4d343b5e81590939e84c2cd7",
+          "threshold": 0.7550174593925476
+        },
+        "stgnn_angle_sine__all__bo": {
+          "checkpoint_sha256": "08222b4b2916061aeb9200832c227d00bd26cdbdd20d3d4af14521accd197459",
+          "threshold": 0.8321772813796997
+        },
+        "stgnn_rbf32__all__fixed": {
+          "checkpoint_sha256": "662a2883fdd67c9ebfca407b633efb005ab5f6b172596ea45f44cfb20afbc012",
+          "threshold": 0.7228149175643921
+        },
+        "stgnn_rbf32__all__bo": {
+          "checkpoint_sha256": "2a4e91bde3853e574e5bb75cf7ed59d29100eca3af7511a987d6caa392c15494",
+          "threshold": 0.739413321018219
+        }
+      },
+      "44": {
+        "qstgnn_angle_a__all__fixed": {
+          "checkpoint_sha256": "6d58a7d5e425936f3611b3decfd38f12488bfb8ffece45be06834004f5fdf31f",
+          "threshold": 0.7803627848625183
+        },
+        "qstgnn_angle_a__all__bo": {
+          "checkpoint_sha256": "6d2a805becfbe85817f1a4cfda4e4be9f2d52eb8c9ff21d07cc697322c974ccb",
+          "threshold": 0.7156167030334473
+        },
+        "stgnn_angle__all__fixed": {
+          "checkpoint_sha256": "13c5d045301ed2342e2c757f369d30bb78830771d8eeee3e585db12446f45d91",
+          "threshold": 0.773163378238678
+        },
+        "stgnn_angle__all__bo": {
+          "checkpoint_sha256": "dcdb425745b3d6c11d704f49e1fd2c5e47561c3ec8dd630ee13d4fa2823bfdc6",
+          "threshold": 0.8010473847389221
+        },
+        "stgnn_angle_sine__all__fixed": {
+          "checkpoint_sha256": "f862e273abaedf0542f43adc0d4c4ec185267a2a61dc469ab530d92af3c8cc95",
+          "threshold": 0.7648754119873047
+        },
+        "stgnn_angle_sine__all__bo": {
+          "checkpoint_sha256": "4e38cc393de435633da8caa636a85b24b5180d80c88912bd300fd5aa99836ca3",
+          "threshold": 0.664849579334259
+        },
+        "stgnn_rbf32__all__fixed": {
+          "checkpoint_sha256": "15e91bd5a0c24082d3810600a623d663174958f524d0d5df565cc856300f6605",
+          "threshold": 0.7426022887229919
+        },
+        "stgnn_rbf32__all__bo": {
+          "checkpoint_sha256": "12ffdf1197b09be5d928fa8ea47dc00f563601f0c4f495fda8d9c3c034c0d29a",
+          "threshold": 0.7326766848564148
+        }
+      }
+    },
+    "calibration_authorized": false,
+    "heldout_authorized": false
+  },
+  "heldout_model_predictions_generated": false
+}

@@ -1,0 +1,17 @@
+{
+  "gate": "9",
+  "status": "approved",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "risk_threshold": 0.43,
+  "phase8c_archive_index_sha256": "daab850177b29cc5c72661f4ca6b90af96ae9b040e05d80789dc3834249b3330",
+  "phase8c_summary_manifest_sha256": "f41bd23a759c9e21081844968d4735a67bf4fd9faaf0a516fb81a4cd89c35250",
+  "phase8c_selection_sha256": "f7203f839cb20d02706e08fb9f7d3963e5c4c4dee858edc9b47cb85d7f84b3f1",
+  "alpha": 0.1,
+  "calibration_storms": 14,
+  "calibration_snapshots": 83,
+  "calibration_labels": 2739,
+  "calibration_positive_labels": 207,
+  "expected_score_runs": 48,
+  "expected_calibrators": 96,
+  "scope": "calibration split only; bus pooled descriptive and storm max conformal; ideal, moderate and moderate 8192 x3; model and original thresholds frozen, no held-out predictions"
+}

@@ -1,0 +1,68 @@
+{
+  "phase": "8C",
+  "stage": "consolidation",
+  "identity": {
+    "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+    "gate4_sha256": "a868e7bf41db37485737810b36c802037c549face0dc67930e60092b27c67242",
+    "dataset_approval_sha256": "a227d1b7bbf14d726ef135a0f4dedee5ee543a0dc29555f581cc56e0e2adebe3",
+    "phase4_config_sha256": "3ae4321f728ac5a0e4fe9ffecc09ccb22fe25a3b98d050a15934b1f520b4f2c9",
+    "phase3_config_sha256": "e3222b713f058072863bb06414c7a193aed1aa9bd26a6020a93d190564a1fc4f",
+    "gate5a_sha256": "911c83b4ccb25a3dc1005cbea72cf420554e8c912a61d259f5be7714e3d638c5",
+    "phase5a_config_sha256": "2cc3cd2294c497a4d2e9c4c6f517c6c8b1095cffd2ee2a2cf0fd0643e55aeaae",
+    "phase5a_manifest_sha256": "4adf54ad56a291dc3e84beacf37732e428c8b0b632e37f52e6d7fda58f29af7d",
+    "gate5b_sha256": "9252b1e3f60af0be04f7c814decde748f8ce2e1fc9ea1c0618ffe93cc42fa306",
+    "phase5b_config_sha256": "a0c827df4b07c1ad16b45474432ffddc1136370c1c7b2afe326d83599e4e4941",
+    "gate5c_sha256": "e8402281fed78b0541722130abf0f4d56ea0ca8f3d2aca2bdf678d19de9eb9ec",
+    "phase5c_config_sha256": "deb6f6e6223c80dd5d8eb382fba3c61d15f6bed2503a92a940e4c3d3a71fdbd8",
+    "phase5b_screen_manifest_sha256": "7edda0fa03bb1097f4462971493078324878579ca46e23f4d882ddb6098cd764",
+    "phase5b_parity_manifest_sha256": "9f9100884d00208e41f83b0bdc7cc11df68fdbef6b29cacf6e9bcc5f6e864455",
+    "gate5d_sha256": "79ea095a738aeae8db3792ae478dfc33e8a311b488ee9ea70239e7064aa13dd9",
+    "phase5d_config_sha256": "3655beff53c759a905173d8c1195d9c1ec865212d57f9afd536036db161350ee",
+    "phase5c_summary_manifest_sha256": "51a91debfef3f6dd6639c2a54dd866a4a55586b61198c0b477b425ae42781cae",
+    "gate8a_sha256": "c72f5e7dd97951a1c8524d506f00e9ab945aa85993ae3f5e5c8771ae21525ff5",
+    "phase5d_summary_manifest_sha256": "f17f6aba40433244c6010578d3d1c5961ed4356e3f6a435ed49f468a02178ab2",
+    "phase5d_selection_manifest_sha256": "fe9d0ccacd94bfb041a0ef408beba81f37862c32ad37e525613a83b3e6b5d786",
+    "gate8b_sha256": "dccc546b230350fe7d519f5f9ef8df6e2319fdecb336eaeea450f445873e0e37",
+    "phase8a_summary_manifest_sha256": "53533b3e91741ad0c5c4d727c6ab4ff8f419851b3d0524e1dff26fd69e9d5c5c",
+    "phase5c_cache_manifest_sha256": "56c34597fa6b4d23bbb51665c5fbe1d0ae426720ac5a7f6e07985ef5bc3f0aa5",
+    "gate8c_sha256": "7dfc1da176db6a47203ead66cdcd0aa0c8013ca4943bb4ba2ac2cb47090b9979"
+  },
+  "git": {
+    "commit": "5f535a09cd8fef06cc057b3c64ea690404ecf01f",
+    "tracked_worktree_dirty": false
+  },
+  "created_utc": "2026-12-21T18:59:57.294287+00:00",
+  "packages": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "pennylane": "0.42.3",
+    "pennylane-lightning": "0.42.0",
+    "cudaq": null,
+    "torch": "2.6.0+cu124",
+    "torch-geometric": "2.8.0.post1"
+  },
+  "cuda_visible_devices": "",
+  "model_fit_performed": false,
+  "threshold_selection_performed": false,
+  "heldout_model_predictions_generated": false,
+  "complete": true,
+  "prediction_partitions": [
+    "validation"
+  ],
+  "raw_score_bootstrap_verified": true,
+  "calibration_performed": false,
+  "phase8a_summary_sha256": "53533b3e91741ad0c5c4d727c6ab4ff8f419851b3d0524e1dff26fd69e9d5c5c",
+  "phase8b_summary_sha256": "81b8fc51caa3f626fe672197a1850806c51c50ee0e9aa1449a6af66cc6ed35a9",
+  "file_sha256": {
+    "condition_summary.csv": "d709929b57b728d8346f44b518ea3de20255e90f35b83d132ef9a73bf948fe5d",
+    "logical_resources.csv": "5290e3218a64feda04cf9e9a3ae6704b0064a2811b2559ad9c758802708f979d",
+    "macro_storm_paired.csv": "8db05af49f61412f8154f1dab2f4348d654ec75432ed7ba0f429556830f27550",
+    "per_seed_metrics.csv": "dd05da8c759115ecce294cc72ec8c74ffb6e443da3a18dbf790a6b2a8a814679",
+    "pooled_storm_bootstrap.csv": "30ab2fba7535700f6fc7361697566c9b0463347401cd35e8f465e8ca7eb644eb",
+    "reported_feature_resources.csv": "3f4aebe6d02be4fe149daac6a045032b832e69f335f5656807bf9d31d1124ca9",
+    "reported_inference_seconds.csv": "18261fb701d92250246203910e4690563871ec2661172736dcf77433b63164bb",
+    "reported_phase5d_fit_resources.csv": "12d0d541908d421bf0d27d10fbc92a234eb7c40102f5d3bb88f7913eadc2dece",
+    "selection.json": "f7203f839cb20d02706e08fb9f7d3963e5c4c4dee858edc9b47cb85d7f84b3f1",
+    "summary.json": "a10fbcf8980dd4d8d83a22b68b14698cddbfd3e75b3dd0e268a2f3c39257a413"
+  }
+}

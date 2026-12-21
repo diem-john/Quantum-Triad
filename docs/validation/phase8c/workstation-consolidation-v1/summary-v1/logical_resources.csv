@@ -1,0 +1,3 @@
+branch,qubits,logical_1q,logical_2q,settings_per_occurrence,convention,validation_occurrences,logical_circuit_executions_at_8192_shots
+A,4,16,8,1,Rot counted as one logical 1q gate; shared Z bitstrings,18876,154632192
+B32,4,8,8,32,per compute-uncompute pair; one setting per landmark,18876,4948230144

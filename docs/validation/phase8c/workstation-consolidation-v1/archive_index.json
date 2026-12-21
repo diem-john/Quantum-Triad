@@ -1,0 +1,16 @@
+{
+  "full_review_bundle_sha256": "4e8154bc7b154f04803c4cfdc6fc9bfea5c7616e3f5e004f59b6010f4007353c",
+  "archive_scope": "compact verified evidence; full summary remains on workstation",
+  "supplied_summary_hashes_verified": true,
+  "macro_intervals_and_pooled_point_deltas_recomputed": true,
+  "pooled_raw_bootstrap_intervals_independently_rerun": false,
+  "file_sha256": {
+    "summary-v1/logical_resources.csv": "5290e3218a64feda04cf9e9a3ae6704b0064a2811b2559ad9c758802708f979d",
+    "summary-v1/macro_storm_paired.csv": "8db05af49f61412f8154f1dab2f4348d654ec75432ed7ba0f429556830f27550",
+    "summary-v1/pooled_storm_bootstrap.csv": "30ab2fba7535700f6fc7361697566c9b0463347401cd35e8f465e8ca7eb644eb",
+    "summary-v1/reported_phase5d_fit_resources.csv": "12d0d541908d421bf0d27d10fbc92a234eb7c40102f5d3bb88f7913eadc2dece",
+    "summary-v1/run_manifest.json": "f41bd23a759c9e21081844968d4735a67bf4fd9faaf0a516fb81a4cd89c35250",
+    "summary-v1/selection.json": "f7203f839cb20d02706e08fb9f7d3963e5c4c4dee858edc9b47cb85d7f84b3f1",
+    "summary-v1/summary.json": "a10fbcf8980dd4d8d83a22b68b14698cddbfd3e75b3dd0e268a2f3c39257a413"
+  }
+}
