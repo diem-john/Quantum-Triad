@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "phase": 4,
+  "seeds": [42, 43, 44],
+  "n_qubits": 4,
+  "layers": 2,
+  "entangling_type": "StronglyEntangling",
+  "n_landmarks": 8,
+  "fusion_b_weight": 0.5,
+  "fusion_width": 4,
+  "parity_atol": 0.00001,
+  "shots": null,
+  "noise": "none",
+  "models": ["qstgnn_a", "qstgnn_b", "qstgnn_ab", "stgnn_rbf_landmarks", "stgnn_angle_rbf"]
+}

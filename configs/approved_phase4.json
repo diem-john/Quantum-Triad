@@ -1,0 +1,11 @@
+{
+  "gate": 4,
+  "status": "approved",
+  "approved_date_taipei": "2026-12-21",
+  "approval_evidence": "Researcher explicitly stated Proceed with Gate 4 after workstation summarizer reported 30 of 30 model-seed runs, no missing combinations, and the exact approved dataset identity.",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "phase3_observed_model_seeds": 30,
+  "phase3_expected_model_seeds": 30,
+  "scope": "Ideal quantum representations and matched controls; train/validation only. Model selection and all predictions restricted to validation. Noise, optimization and held-out evaluation remain future phases.",
+  "note": "Workstation summary success reported by researcher; raw summary and six full manifests not yet supplied. Phase 4 runner independently rechecks the local Phase 3 inventory before producing features."
+}

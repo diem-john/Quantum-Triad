@@ -1,0 +1,21 @@
+{
+  "date_taipei": "2026-12-21",
+  "source": "Researcher-provided terminal output, not direct access to workstation or original files",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "summarizer": {"all_expected_model_seeds_complete": true, "observed_model_seed_runs": 30, "expected_model_seed_runs": 30, "missing_model_seeds": []},
+  "reference_gpu_preflight": [
+    {"physical_gpu": 0, "status": "PASS core, reference, torch_gpu", "report": "20261221T084715-53017fba.json"},
+    {"physical_gpu": 1, "status": "PASS core, reference, torch_gpu", "report": "20261221T084722-8e7ec184.json"},
+    {"physical_gpu": 2, "status": "PASS previously verified, Phase 3 graph run completed"}
+  ],
+  "graph_validation": [
+    {"seed":42,"physical_gpu":2,"model":"stgnn_raw","AP":0.7393561061187693,"F1_default":0.48509996227838553,"F2_validation_selected":0.7660377358490567},
+    {"seed":42,"physical_gpu":2,"model":"stgnn_angle","AP":0.7420959428946917,"F1_default":0.4860166288737717,"F2_validation_selected":0.7665990876837303},
+    {"seed":43,"physical_gpu":0,"model":"stgnn_raw","AP":0.7627608320941216,"F1_default":0.5299288405190457,"F2_validation_selected":0.7664233576642335},
+    {"seed":43,"physical_gpu":0,"model":"stgnn_angle","AP":0.7635411435857264,"F1_default":0.5323801513877208,"F2_validation_selected":0.7668312971146348},
+    {"seed":44,"physical_gpu":1,"model":"stgnn_raw","AP":0.7670219037759274,"F1_default":0.5063694267515924,"F2_validation_selected":0.767706131078224},
+    {"seed":44,"physical_gpu":1,"model":"stgnn_angle","AP":0.7670181224558162,"F1_default":0.5069748903945795,"F2_validation_selected":0.7683276806678841}
+  ],
+  "limitations": "Full original run manifests and summary CSVs have not been supplied in chat; Phase 4 cache preparation independently reruns Phase 3 aggregate verification locally. Validation only, not test results. CUDA-Q NVIDIA target still needs separate four-qubit parity on each intended GPU.",
+  "approval": "Proceed with Gate 4"
+}

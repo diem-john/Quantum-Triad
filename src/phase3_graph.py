@@ -61,13 +61,22 @@ def fit_graph(model_name, train, val, edge_index, cfg, seed, threads, device_nam
     """Fit the same architecture for raw and angle inputs on frozen train/val."""
     if model_name not in ("stgnn_raw", "stgnn_angle"):
         raise ValueError("Unknown STGNN representation.")
+    tr = train.X_angle if model_name.endswith("_angle") else train.X_raw
+    va = val.X_angle if model_name.endswith("_angle") else val.X_raw
+    return fit_graph_representation(model_name, train, val, tr, va, edge_index, cfg, seed, threads, device_name, progress)
+
+
+def fit_graph_representation(model_name, train, val, tr, va, edge_index, cfg, seed, threads, device_name, progress=None, fusion=None):
+    """Train the exact shared backbone on a supplied aligned representation."""
+    if (tr.ndim != 4 or va.ndim != 4 or tr.shape[:2] != train.y.shape or
+        va.shape[:2] != val.y.shape or tr.shape[2:] != va.shape[2:] or
+        not min(tr.shape) or not min(va.shape) or not np.isfinite(tr).all() or not np.isfinite(va).all()):
+        raise ValueError("Invalid aligned graph representation.")
     if device_name == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA requested but no visible GPU is available. Do not silently fall back.")
     device = torch.device("cuda:0" if device_name == "cuda" else "cpu")
     _seed(seed, threads)
     g = cfg["stgnn"]
-    tr = train.X_angle if model_name.endswith("_angle") else train.X_raw
-    va = val.X_angle if model_name.endswith("_angle") else val.X_raw
     train_x, val_x, scaler = normalize_train_validation(tr, va)
     xtr, xva = torch.from_numpy(train_x), torch.from_numpy(val_x)
     ytr = torch.tensor(train.y, dtype=torch.float32)
@@ -81,6 +90,8 @@ def fit_graph(model_name, train, val, edge_index, cfg, seed, threads, device_nam
     architecture = {"in_channels": tr.shape[-1], "seq_len": tr.shape[-2],
                     "conv_out": g["conv_out"], "gat_heads": g["gat_heads"],
                     "lstm_hidden": g["lstm_hidden"], "dropout": g["dropout"]}
+    if fusion is not None:
+        architecture.update(fusion)
     net = SpatiotemporalGNN(**architecture).to(device)
     optimizer = torch.optim.Adam(net.parameters(), lr=g["learning_rate"], weight_decay=g["weight_decay"])
     batch_size = g["batch_size"]
@@ -135,7 +146,7 @@ def fit_graph(model_name, train, val, edge_index, cfg, seed, threads, device_nam
                 "architecture": architecture,
                 "scaler_mean": torch.tensor(scaler.mean_),
                 "scaler_scale": torch.tensor(scaler.scale_),
-                "representation": "angle" if model_name.endswith("_angle") else "raw",
+                "representation": {"stgnn_angle":"angle", "stgnn_raw":"raw"}.get(model_name, model_name),
                 "seed": seed, "best_epoch": best_epoch, "pos_weight": pos_weight}
     runtime = {"device": str(device), "torch_version": torch.__version__,
                "torch_cuda_build": torch.version.cuda,

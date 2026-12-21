@@ -74,3 +74,19 @@ def test_real_classical_backbone_training_and_reload(representation):
     x=torch.tensor(x.transpose(0,1,3,2).copy(),dtype=torch.float32)
     with torch.no_grad():
         np.testing.assert_allclose(model(x,EDGES).numpy(),fit["scores"],atol=1e-6,rtol=1e-5)
+
+
+def test_phase4_hybrid_shared_backbone_and_checkpoint():
+    from src.phase3_graph import fit_graph_representation
+    from src.phase4_features import model_input
+    rng=np.random.default_rng(17);a,b=_partition(rng,6,"train"),_partition(rng,3,"val")
+    cfg=json.loads((ROOT/"configs/phase3.baselines.json").read_text());cfg["stgnn"].update({"epochs":2,"patience":1,"batch_size":2,"conv_out":4,"gat_heads":1,"lstm_hidden":4,"dropout":0.0})
+    q=json.loads((ROOT/"configs/phase4.quantum.json").read_text())
+    def f(p): return {"a":np.cos(p.X_angle),"b":rng.uniform(size=(*p.X_angle.shape[:-1],8)),"rbf":rng.uniform(size=(*p.X_angle.shape[:-1],8))}
+    for model in ("qstgnn_ab","stgnn_angle_rbf"):
+        tr,arch=model_input(model,a.X_angle,f(a),q);va,_=model_input(model,b.X_angle,f(b),q)
+        fit=fit_graph_representation(model,a,b,tr,va,EDGES.numpy(),cfg,42,1,"cpu",fusion=arch)
+        art=fit["artifact"];net=SpatiotemporalGNN(**art["architecture"]);net.load_state_dict(art["state_dict"]);net.eval()
+        inp=(va-art["scaler_mean"].numpy())/art["scaler_scale"].numpy();inp=torch.from_numpy(inp.transpose(0,1,3,2).copy()).float()
+        with torch.no_grad(): np.testing.assert_allclose(net(inp,EDGES).numpy(),fit["scores"],atol=1e-6)
+        assert net.fusion_weights()==[.5,.5]
