@@ -61,14 +61,16 @@ class CudaQQuantumKernelNetwork(QKNBackend):
         elif cudaq.has_target("qpp-cpu"):
             cudaq.set_target("qpp-cpu")
 
+        # Match PennyLane's legacy RandomState sequence exactly. Its
+        # standard_normal method always returns float64 and accepts no dtype.
         rng = np.random.RandomState(seed)
         if entangling_type == "StronglyEntangling":
             self.weights = rng.standard_normal(
-                (layers, n_qubits, 3), dtype=np.float64
+                (layers, n_qubits, 3)
             )
         else:
             self.weights = rng.standard_normal(
-                (layers, n_qubits), dtype=np.float64
+                (layers, n_qubits)
             )
 
         self._kernel = self._build_kernel()

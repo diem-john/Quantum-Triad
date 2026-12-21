@@ -27,26 +27,46 @@ python -m pip check
 CUDA_VISIBLE_DEVICES=2 python -m scripts.preflight --profile reference --require-gpu
 ```
 
-If that succeeds, install and separately validate the optional CUDA-Q candidate
-(reported installed in lastq; actual compatibility must be tested):
+Run the reference tests before proceeding:
 
 ```bash
+CUDA_VISIBLE_DEVICES=2 python -m pytest tests/ -v -rs --ignore=tests/test_qkn_cudaq_parity.py
+```
+
+**CUDA-Q uses a different Conda environment.** The first workstation run
+proved that CUDA-Q 0.16.0 requires a cuSPARSE version incompatible with
+PyTorch 2.6.0+cu124. Keep the GPU reference environment above intact and
+install CPU-only PyTorch (for tensor interoperability) in the quantum worker:
+
+```bash
+conda deactivate
+conda create -n barbeq_cudaq python=3.11 pip -y
+conda activate barbeq_cudaq
+python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements-cudaq.txt
 python -m pip check
 CUDA_VISIBLE_DEVICES=2 python -m scripts.preflight --profile cudaq --require-gpu
-CUDA_VISIBLE_DEVICES=2 python -m pytest tests/ -v -rs
+CUDA_VISIBLE_DEVICES=2 python -m pytest tests/test_qkn_cudaq_parity.py -v -rs
 ```
 
+The CUDA-Q profile validates the CUDA-Q NVIDIA GPU target, not PyTorch GPU
+arithmetic. GPU model training is kept in barbeq_final. The CPU-only Torch
+wheel in barbeq_cudaq still supports all CPU tensor interoperability and
+backend parity tests. Inter-process feature-cache integration is a later
+development task, not yet a completed GPU training workflow.
+
+If you already installed CUDA-Q into barbeq_final using the previous README,
+see the [Phase 1 recovery procedure](docs/PHASE_1_FOUNDATION.md#recovery-procedure).
 Run commands sequentially; stop and retain the error if any install, pip
 check, runtime probe, or mandatory test fails. Do not upgrade system drivers
 or change the existing LAST environment to force compatibility.
 
 The JSON reports are written under artifacts/preflight/ with unique names;
-exit status is nonzero on missing packages, failing probes or timeouts.
-GPU 2 is a physical device index from nvidia-smi. In a process restricted to
-that device, CUDA usually exposes it as logical index 0. Other independent
-workers can use CUDA_VISIBLE_DEVICES=0 or 1 after validation. A CPU-only
-CUDA-Q parity probe can use --profile cudaq without --require-gpu.
+exit status is nonzero for failing probes or timeouts. GPU 2 is a physical
+device index from nvidia-smi. In a process restricted to that device, CUDA
+usually exposes it as logical index 0. Other independent workers can use
+CUDA_VISIBLE_DEVICES=0 or 1 after validation. A CPU-only CUDA-Q parity probe
+can use --profile cudaq without --require-gpu.
 
 CPU validation profile:
 

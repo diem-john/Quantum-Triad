@@ -5,10 +5,18 @@ an optional NVIDIA CUDA-Q backend.
 
 ## Installation
 
-Use Python 3.11+ and install the optional backend:
+Use the dedicated barbeq_cudaq Python 3.11 environment; do not install it
+into the GPU PyTorch/cu124 reference environment. The CPU-only Torch wheel
+provides tensor interoperability without sharing PyTorch's CUDA libraries.
+See the README and Phase 1 foundation report for details.
 
 ```bash
+conda create -n barbeq_cudaq python=3.11 pip -y
+conda activate barbeq_cudaq
+python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements-cudaq.txt
+python -m pip check
+CUDA_VISIBLE_DEVICES=2 python -m scripts.preflight --profile cudaq --require-gpu
 ```
 
 For NVIDIA GPU execution, use a supported Linux/WSL2 environment with a

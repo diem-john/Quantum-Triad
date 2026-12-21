@@ -23,7 +23,9 @@ def package_versions():
     names = ("numpy", "pandas", "scipy", "scikit-learn", "networkx", "pytest",
              "pennylane", "pennylane-lightning", "torch", "torch-geometric",
              "optuna", "streamlit", "plotly", "matplotlib", "geopandas",
-             "shapely", "cudaq", "cuda-quantum-cu12")
+             "shapely", "cudaq", "cuda-quantum-cu12", "nvidia-cusparse-cu12",
+             "nvidia-nvjitlink-cu12", "nvidia-cuda-runtime-cu12",
+             "cudensitymat-cu12", "custatevec-cu12", "cutensornet-cu12")
     versions = {}
     for name in names:
         try:
@@ -124,10 +126,25 @@ def capture(command):
         return None
 
 
+def profile_probes(profile, require_gpu=False):
+    """Require the GPU of the selected workload, not an unrelated runtime."""
+    probes = ["core"]
+    if profile != "core":
+        probes.append("reference")
+    if profile == "reference" and require_gpu:
+        probes.append("torch_gpu")
+    if profile == "cudaq":
+        # The CUDA-Q probe itself requires an NVIDIA target if requested.
+        # CPU-only Torch is deliberately used in this separate environment.
+        probes.append("cudaq")
+    return probes
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=["core", "reference", "cudaq"], default="reference")
-    parser.add_argument("--require-gpu", action="store_true")
+    parser.add_argument("--require-gpu", action="store_true",
+                        help="Require the profile's GPU: PyTorch for reference; NVIDIA CUDA-Q target for cudaq.")
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--probe", choices=["core", "reference", "torch_gpu", "cudaq"], help=argparse.SUPPRESS)
@@ -144,13 +161,7 @@ def main():
         parser.error("--require-gpu needs reference or cudaq profile")
     if args.timeout < 1:
         parser.error("--timeout must be positive")
-    probes = ["core"]
-    if args.profile != "core":
-        probes.append("reference")
-    if args.require_gpu:
-        probes.append("torch_gpu")
-    if args.profile == "cudaq":
-        probes.append("cudaq")
+    probes = profile_probes(args.profile, args.require_gpu)
     report = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "profile": args.profile, "require_gpu": args.require_gpu,

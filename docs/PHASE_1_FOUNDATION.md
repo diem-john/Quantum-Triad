@@ -1,7 +1,8 @@
 # Phase 1 — Foundation implementation and workstation validation
 
-Status: implementation increment complete; validation on the user's GPU
-workstation is pending. Approval Gate 2 was granted on 2026-12-21.
+Status: reference GPU preflight passed; CUDA-Q initialization and joint
+dependency compatibility failed on the first workstation run. Corrections
+are ready for revalidation; Phase 1 is not accepted yet. Approval Gate 2 was granted on 2026-12-21.
 
 ## Verified user preflight
 
@@ -47,11 +48,55 @@ workstation is pending. Approval Gate 2 was granted on 2026-12-21.
 - Full reference, CUDA-Q, GPU and existing pytest coverage are unverified until
   user-side setup or CI completes. No model training or data regeneration done.
 
+## First workstation run (2026-12-21)
+
+Commit tested: 77bdd6052d3335af30eea7c564d12becf6dfa024. Python 3.11.18,
+CUDA_VISIBLE_DEVICES=2, driver 550.54.14. The reference preflight at
+06:45 UTC passed all three probes (core, reference, torch_gpu), including
+a finite two-qubit expectation vector, symmetric unit-diagonal PSD fidelity
+Gram matrix, and actual Torch CUDA arithmetic on one visible RTX 2080 Ti.
+GitHub BarbeQ Validation also completed successfully on that commit.
+
+The CUDA-Q install replaced Torch's required nvidia-cusparse-cu12
+12.3.1.170 with 12.5.10.65; pip check then reported the exact incompatibility.
+The following preflight at 06:56 UTC passed core but failed reference,
+torch_gpu (undefined nvJitLink symbol) and cudaq (RandomState.standard_normal
+does not accept dtype). Pytest discovered 31 items but stopped on two
+collection errors. No workstation full-suite result or CUDA-Q GPU result
+is available yet. No performance or noise conclusions can be drawn.
+
+Remediation: preserve the working GPU Torch version, isolate CUDA-Q in
+barbeq_cudaq with the CPU Torch wheel, and keep the exact RandomState
+sequence used in the PennyLane implementation by removing the unsupported
+dtype argument. Preflight now requires only the GPU relevant to the
+selected profile. The parity suite explicitly checks identical initialized
+weights as well as equivalent numerical circuit output.
+
+## Recovery procedure
+
+For the affected barbeq_final environment only, remove the CUDA-Q packages
+newly introduced by the optional install and restore the exact cuSPARSE
+version specified by Torch. Keep the preflight reports for provenance.
+
+```bash
+conda activate barbeq_final
+python -m pip uninstall -y cudaq cuda-quantum-cu12 cudaq-logical \
+    cudensitymat-cu12 cupy-cuda12x custatevec-cu12 cutensor-cu12 \
+    cutensornet-cu12 astpretty fastrlock
+python -m pip install nvidia-cusparse-cu12==12.3.1.170
+python -m pip check
+CUDA_VISIBLE_DEVICES=2 python -m scripts.preflight --profile reference --require-gpu
+CUDA_VISIBLE_DEVICES=2 python -m pytest tests/ -v -rs --ignore=tests/test_qkn_cudaq_parity.py
+```
+
+Then follow the README to create and validate barbeq_cudaq. Stop on errors;
+do not alter other environments or system drivers.
+
 ## Workstation acceptance criteria
 
-Follow README steps in order. Verify package installs, pip check, reference
-GPU preflight and optional CUDA-Q GPU preflight, then run the full pytest
-suite. Do not change system driver or LAST environments. If a stage fails,
+Follow README steps in order. Verify package installs and pip check separately in the two environments.
+Require the reference GPU preflight and all non-CUDA-Q tests in barbeq_final;
+require CUDA-Q GPU preflight and CPU-target parity tests in barbeq_cudaq. Do not change system driver or LAST environments. If a stage fails,
 report the error and stop before progressing. Preserve the preflight JSON
 and versions for reproducibility.
 

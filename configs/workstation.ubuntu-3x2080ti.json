@@ -3,13 +3,26 @@
   "operating_system": "Ubuntu 20.04.6 LTS",
   "driver_reported": "550.54.14",
   "cuda_toolkit_reported": "12.4",
-  "conda_environment": "barbeq_final",
   "python": "3.11",
-  "torch": "2.6.0+cu124",
-  "cudaq": "0.16.0",
-  "physical_gpu_ids": [0, 1, 2],
+  "physical_gpu_ids": [
+    0,
+    1,
+    2
+  ],
   "initial_gpu": 2,
   "worker_policy": "independent process per GPU; set CUDA_VISIBLE_DEVICES before imports",
   "random_seed": 42,
-  "noise_experiments_enabled": false
+  "noise_experiments_enabled": false,
+  "reference_environment": {
+    "name": "barbeq_final",
+    "torch": "2.6.0+cu124",
+    "quantum_backend": "pennylane"
+  },
+  "cudaq_environment": {
+    "name": "barbeq_cudaq",
+    "torch": "2.6.0+cpu",
+    "cudaq": "0.16.0",
+    "quantum_backend": "cudaq",
+    "status": "candidate; GPU validation pending"
+  }
 }

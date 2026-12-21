@@ -27,6 +27,8 @@ def test_single_vector_matches_pennylane(entangling_type, n_qubits):
         target="qpp-cpu",
     )
 
+    assert cudaq_qkn.weights.dtype == np.float64
+    np.testing.assert_array_equal(cudaq_qkn.weights, np.asarray(pennylane_qkn.weights))
     features = np.array([0.37, -1.12, 2.21], dtype=np.float64)[:n_qubits]
 
     expected = np.asarray(

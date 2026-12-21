@@ -41,3 +41,14 @@ class Phase1FoundationTests(unittest.TestCase):
             fuse_weighted_features(a, a, a, a, 1.01)
         with self.assertRaises(ValueError):
             fuse_weighted_features(a, a, a[:1], a, 0.5)
+
+
+    def test_preflight_profiles_require_the_correct_gpu(self):
+        from scripts.preflight import profile_probes
+        self.assertEqual(profile_probes("core"), ["core"])
+        self.assertEqual(profile_probes("reference", True),
+                         ["core", "reference", "torch_gpu"])
+        self.assertEqual(profile_probes("cudaq", True),
+                         ["core", "reference", "cudaq"])
+        self.assertEqual(profile_probes("cudaq", False),
+                         ["core", "reference", "cudaq"])

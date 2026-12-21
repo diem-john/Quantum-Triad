@@ -1,4 +1,6 @@
-# Optional candidate imported from the user's lastq environment.
-# Install after the reference stack only on the target workstation.
-# Validate pip check and actual CPU/GPU kernel execution before experiments.
+# Separate environment: install PyTorch 2.6.0 CPU wheel FIRST (README).
+# Do not install into the GPU PyTorch/cu124 reference environment.
+# Explicit CPU-wheel requirement prevents mixing incompatible cuSPARSE stacks.
+-r requirements.txt
+torch==2.6.0+cpu
 cudaq==0.16.0
