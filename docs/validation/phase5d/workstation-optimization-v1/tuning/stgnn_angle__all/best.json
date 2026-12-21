@@ -1,0 +1,94 @@
+{
+  "trial": 8,
+  "params": {
+    "conv_out": 16,
+    "gat_heads": 2,
+    "lstm_hidden": 32,
+    "dropout": 0.1,
+    "batch_size": 32,
+    "learning_rate": 0.0013392846641742575,
+    "weight_decay": 0.0001489364639277515
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "AP": 0.8598764617499277,
+      "history_best_AP": 0.8598764617499277,
+      "reload_AP_delta": 0.0,
+      "fit_seconds": 17.29166746791452,
+      "runtime": {
+        "device": "cuda:0",
+        "torch_version": "2.6.0+cu124",
+        "torch_cuda_build": "12.4",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+        "parameter_count": 21970,
+        "best_epoch": 46,
+        "epochs_run": 50,
+        "training_positive_weight": 5.525842696629214,
+        "deterministic_algorithms_warn_only": true,
+        "timing_note": "fit_seconds includes validation AP checks and early stopping"
+      }
+    },
+    {
+      "fold": 1,
+      "AP": 0.8419970811322924,
+      "history_best_AP": 0.8419970811322924,
+      "reload_AP_delta": 0.0,
+      "fit_seconds": 6.699962082318962,
+      "runtime": {
+        "device": "cuda:0",
+        "torch_version": "2.6.0+cu124",
+        "torch_cuda_build": "12.4",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+        "parameter_count": 21970,
+        "best_epoch": 13,
+        "epochs_run": 21,
+        "training_positive_weight": 6.085801393728223,
+        "deterministic_algorithms_warn_only": true,
+        "timing_note": "fit_seconds includes validation AP checks and early stopping"
+      }
+    },
+    {
+      "fold": 2,
+      "AP": 0.8109827000419487,
+      "history_best_AP": 0.8109827000419487,
+      "reload_AP_delta": 0.0,
+      "fit_seconds": 14.285287647973746,
+      "runtime": {
+        "device": "cuda:0",
+        "torch_version": "2.6.0+cu124",
+        "torch_cuda_build": "12.4",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+        "parameter_count": 21970,
+        "best_epoch": 38,
+        "epochs_run": 46,
+        "training_positive_weight": 5.147671336614919,
+        "deterministic_algorithms_warn_only": true,
+        "timing_note": "fit_seconds includes validation AP checks and early stopping"
+      }
+    },
+    {
+      "fold": 3,
+      "AP": 0.46307169910494905,
+      "history_best_AP": 0.46307169910494905,
+      "reload_AP_delta": 0.0,
+      "fit_seconds": 2.8316768761724234,
+      "runtime": {
+        "device": "cuda:0",
+        "torch_version": "2.6.0+cu124",
+        "torch_cuda_build": "12.4",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+        "parameter_count": 21970,
+        "best_epoch": 1,
+        "epochs_run": 9,
+        "training_positive_weight": 4.798760481224936,
+        "deterministic_algorithms_warn_only": true,
+        "timing_note": "fit_seconds includes validation AP checks and early stopping"
+      }
+    }
+  ],
+  "mean_AP": 0.7439819855072796,
+  "status": "ok",
+  "error": null,
+  "elapsed_seconds": 41.22839888976887
+}

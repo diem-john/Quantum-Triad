@@ -188,3 +188,175 @@ optimization comparison is accepted and the noise conditions are
 preregistered. Subsequent gates include depolarizing, relaxation,
 dephasing, readout and finite-shot sensitivity; separate held-out
 calibration, final test and CTQW evaluation remain pending.
+
+## Workstation acceptance and decision (2026-12-22)
+
+The researcher submitted two compact immutable archives:
+- `optimization-results-v1.tar.gz` SHA-256
+  `c485b1a8942406700fcaba4266378463a956bdfc1c6a492174f2204cf5e499eb`.
+- `refit-manifests-v1.tar.gz` SHA-256
+  `b00e61b34dfd437b05d28777b59b48f58351c12ac296c79370fd40c8ceb41ed8`.
+
+All 42 original files are archived without modification in
+[workstation-optimization-v1](validation/phase5d/workstation-optimization-v1/summary-v1/summary.json).
+The exact dataset ID is
+`16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f`
+and all production manifests report the clean implementation commit
+`a8e12e3f873c780bd1b71432e40360eec03a4302`.
+Mask manifest SHA-256:
+`c973a115da26d79a3599d2f53b84322ae3119e2b1a8498ec639650d84a1cbb4a`;
+frozen selection manifest SHA-256:
+`fe9d0ccacd94bfb041a0ef408beba81f37862c32ad37e525613a83b3e6b5d786`;
+summary manifest SHA-256:
+`f17f6aba40433244c6010578d3d1c5961ed4356e3f6a435ed49f468a02178ab2`.
+All 32 included payload checksums and the three linked refit manifests
+match. The run manifests reference local binary checkpoints, predictions,
+history and additional files (105 hashes across three runs); these were
+checked by the workstation summarizer but those files were not uploaded,
+so their hashes are not independently rechecked here.
+
+Independently verified the eleven exact masks, 750 CGWO proposal records,
+the same four full storm-grouped assessments (82 storms/665 snapshots),
+four complete TPE studies (48 unique trial records, 192 fold fits), all
+selected trial means and ranks, all frozen settings, 24 validation model
+records (48 policy rows), 16 aggregate rows, 60 paired delta rows, 20
+paired aggregate rows, and 504 per-storm rows including confusion matrix
+and label-support reconciliation (21 validation storms, 4,719 bus labels,
+673 positives). Maximum recorded A masked-input independent
+PennyLane/analytic absolute error 5.5512e-16; maximum recorded reloaded
+checkpoint AP minus history best AP was zero. All twelve all-feature
+fixed validation APs reproduced Phase 5C exactly. No calibration, test,
+Danas predictions, circuit noise, or label changes.
+
+The final [CI workflow 50843250824](https://github.com/diem-john/Quantum-Triad/actions/runs/50843250824)
+passed core (45 passed, 8 expected skips), reference (98 passed), and the
+strict approved-data repeat mask integration after one rejected rebuild.
+That rejected build differed in the two label-audit NPZ hashes while
+model tensors and counts matched; no identity guard was relaxed.
+The [final CI mask artifact](validation/phase5d/ci-mask-audit/run_manifest.json)
+(ID 17456915614, zip SHA-256
+`01cb7501c2e4f649adcc1d7de318851d6cadd82bf3f427c4c5e969cf87310b56`)
+is archived unchanged; all four payload hashes match.
+Exact mask objective records, storm-fold assignments and CGWO winners
+are identical across workstation and final CI.
+
+### CGWO
+
+Exact optimum [1,1,1,1], mean fold AP 0.7151019451933924.
+All three five-wolf CGWO runs with 250 proposals reached that optimum,
+evaluating 10/10/9 distinct masks (40/40/36 fold fits).
+Exact enumerated 11 masks (44 fold fits), elapsed 0.484 s versus
+0.460/0.460/0.420 s for CGWO; small descriptive timing only.
+No feature reduction or demonstrated predictive benefit from CGWO.
+Only the all-feature regime was carried forward. All 48 trials and
+192 assessment fits succeeded (12 trials and 48 fits/model).
+
+### Validation model selection
+
+Three paired seeds, mean AP (SD), AUROC, selected-decision F1/F2:
+
+| Model | AP | AP SD | AUROC | F1 | F2 |
+|---|---:|---:|---:|---:|---:|
+| qstgnn_angle_a BO | 0.767007 | 0.002744 | 0.936337 | 0.656255 | 0.765402 |
+| qstgnn_angle_a fixed | 0.765496 | 0.004119 | 0.935494 | 0.649751 | 0.767368 |
+| stgnn_rbf32 fixed | 0.757753 | 0.006150 | 0.932485 | 0.636450 | 0.755905 |
+| stgnn_angle fixed | 0.757552 | 0.013498 | 0.934329 | 0.640942 | 0.767253 |
+| stgnn_angle BO | 0.757510 | 0.010361 | 0.933847 | 0.646226 | 0.763699 |
+| stgnn_angle_sine fixed | 0.756018 | 0.006724 | 0.932581 | 0.634493 | 0.765824 |
+| stgnn_angle_sine BO | 0.749946 | 0.003931 | 0.935236 | 0.643044 | 0.766536 |
+| stgnn_rbf32 BO | 0.748307 | 0.014939 | 0.930885 | 0.616417 | 0.752990 |
+
+Leading quantum BO candidate has 8 channels and 51,042 parameters
+(conv32, 4 GAT heads, BiLSTM32, dropout .4, batch 64, learning rate
+.002771745095888172, weight decay .0004138040112561013). Tuned sine
+control independently chose the same widths and 51,042 parameters,
+dropout .2, learning rate .0015242635243602975, weight decay
+.00003143007196787552. Equal parameter counts, equal trial budgets,
+not identical optimizer settings. Quantum AP gains over tuned sine
++0.016628/+0.016123/+0.018430, mean +0.017060 (seed SD 0.001213);
+over strongest classical configuration among these eight (fixed RBF32),
++0.009254 mean. This is preliminary validation evidence; no independent
+test, significance or computational quantum advantage claim.
+BO improves A validation AP by only +0.001510 (seed SD .004128),
+increases parameter count by 28,880, lowers selected F2 (-.001966)
+and recall (-.010896) relative to fixed A. BO selected on inner-fold AP
+does not always improve subsequent validation AP. Retain fixed A as
+lower-capacity and higher-recall/F2 comparison, plus every fixed and
+optimized classical reference. No claim of general quantum or
+optimization superiority. Fixed RBF32 has best default F1 (.538672);
+optimized A default F1 .529587. Graph fits average 3.044 s for BO A
+and 6.555 s for fixed A; larger batch size and differing early stopping
+and architecture mean these are not quantum speedup results.
+
+**Decision:** Phase 5D ideal optimization evidence accepted. The leading
+AP candidate is optimized Angle+A, with fixed Angle+A retained as an
+important comparison. Gate 8A simulated noise awaits researcher approval.
+No code/configuration or model changes in this acceptance commit.
+
+## Proposed Gate 8A — simulated quantum noise, frozen-checkpoint sensitivity
+
+The quantum contribution is small enough that explicit robustness testing
+is necessary. Primary models: all three fixed and BO Angle+A checkpoints
+from Phase 5D (verify every original local run inventory against the
+accepted manifests and reconstruct the ideal feature inputs and
+predictions before perturbing). Keep ideal original angle features,
+circuit weights, graph/scaler and default/ideal validation-selected
+decision thresholds frozen. No retuning on noisy validation; no noisy
+training, calibration, test, Danas or CTQW yet. Compare against both
+the equal-width/capacity sine controls and the strongest fixed/optimized
+classical reference scores. AP is primary, AUC, F1/F2, recall, confusion
+counts secondary; report per-storm and paired ideal-to-noisy degradation
+and whether quantum AP remains above the classical reference. No physical
+device claim; simulated logical-gate error probabilities are sensitivity
+parameters, not calibrated hardware rates.
+
+Prepare independently checked four-qubit density-matrix simulation
+using exact NumPy/PennyLane default.mixed reference, with trace, Hermiticity,
+positivity, zero-noise feature and joint readout probability checks.
+Test CUDA-Q channel/target capability and reference agreement where
+available; do not silently substitute a noiseless CUDA-Q target or claim
+GPU noise execution unless verified. Density-matrix code may execute
+on CPU while graph inference uses the three GPUs. Treat each registered RX,
+Rot and CNOT as a logical operation; no assignment of device-specific
+durations. Apply channels after their declared logical gates:
+- 1-qubit Pauli depolarizing after RX and Rot (uniform nonidentity Pauli
+  with total probability p).
+- 2-qubit Pauli depolarizing after each CNOT (uniform nonidentity
+  two-qubit Pauli with total probability p).
+- Amplitude damping after each operation on its participating wire(s)
+  (relaxation probability gamma).
+- Phase flip after each operation on its participating wire(s)
+  (Z flip probability p, a dephasing sensitivity).
+- Independent symmetric readout bit flips after circuit completion
+  (probability p).
+
+For each isolated channel, use 0.001, 0.005, 0.01, 0.02, 0.05
+(25 exact-expectation cases plus one ideal reference). Two explicitly
+synthetic combined profiles in order (1q depol, 2q depol,
+amplitude damping, phase flip, readout): mild (.001,.005,.001,.001,.005);
+moderate (.005,.02,.005,.005,.02). Apply depolarization, damping and
+phase flip in that order, then readout. Exact joint outcome probabilities
+are used to derive Z expectations. For finite shots, sample joint four-bit
+outcomes (multinomial, preserving correlations across the four Z features)
+with 128/512/2048/8192 shots, three independent measurement RNG replicas,
+for ideal and moderate combined profiles. Repeated input occurrences
+receive independent simulated measurement draws; exact density results
+may be deduplicated upstream. The same noisy feature realization is
+shared by both graph checkpoints of a seed, so comparisons remain paired.
+52 condition/replica combinations per model seed (28 exact + 24 shot),
+156 feature condition-seeds and 312 checkpoint inference evaluations.
+Distinguish model seed from measurement RNG repetition; do not pool the
+nine replicates as nine independent storms. Track feature extraction
+and inference costs separately, and verify sample runtime on training
+rows before the full validation sweep. If the measured ETA exceeds
+60 minutes, pause at the pilot and request a revised resource budget
+rather than silently cut the grid.
+
+The four-qubit A map is the priority. Retain B and AB as secondary
+candidates: a later bounded Gate 8B could benchmark noisy fidelity with
+explicit compute-uncompute survival probability, training landmarks,
+zero-noise overlap consistency and measured runtime before full
+B/AB inference. Do not substitute a Hilbert-Schmidt mixed-state overlap
+and label it circuit fidelity, or claim that a noisy overlap is PSD.
+Noise-aware retraining, physically calibrated noise, conformal
+calibration, held-out assessment and CTQW remain separately gated.

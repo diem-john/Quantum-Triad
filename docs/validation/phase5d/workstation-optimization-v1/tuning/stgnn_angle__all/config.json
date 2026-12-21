@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "phase": "5D",
+  "models": [
+    "qstgnn_angle_a",
+    "stgnn_angle_sine",
+    "stgnn_angle",
+    "stgnn_rbf32"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "tuning_seed": 42,
+  "tpe_seed": 42,
+  "tpe_startup_trials": 4,
+  "trials": 12,
+  "folds": 4,
+  "fold_seed": 42,
+  "cgwo_iterations": 50,
+  "cgwo_wolves": 5,
+  "cgwo_seeds": [
+    42,
+    43,
+    44
+  ],
+  "min_features": 2,
+  "proxy": "standardized_balanced_ridge_alpha_1",
+  "mask_objective": "mean_fold_AP_then_mean_balanced_accuracy_then_fewer_features_then_lexicographic",
+  "mask_policy": "exact_best_common_mask_with_CGWO_gap_recorded",
+  "imputation": "fit_storm_angle_mean_excluded_channels",
+  "fixed_graph": {
+    "conv_out": 16,
+    "gat_heads": 2,
+    "lstm_hidden": 32,
+    "dropout": 0.2,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001
+  },
+  "categorical": {
+    "conv_out": [
+      8,
+      16,
+      32
+    ],
+    "gat_heads": [
+      1,
+      2,
+      4
+    ],
+    "lstm_hidden": [
+      16,
+      32,
+      64
+    ],
+    "dropout": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "batch_size": [
+      16,
+      32,
+      64
+    ]
+  },
+  "log_ranges": {
+    "learning_rate": [
+      0.0003,
+      0.003
+    ],
+    "weight_decay": [
+      1e-05,
+      0.001
+    ]
+  },
+  "epochs": 50,
+  "patience": 8,
+  "risk_threshold": 0.43,
+  "noise": "none",
+  "shots": null,
+  "feature_engine": "independent_exact_numpy",
+  "parity_atol": 1e-05
+}

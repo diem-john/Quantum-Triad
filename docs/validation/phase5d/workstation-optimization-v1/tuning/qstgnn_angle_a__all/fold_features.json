@@ -1,0 +1,194 @@
+[
+  {
+    "fold": 0,
+    "mask": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fit_mean": [
+      -2.0639545373179025,
+      0.02307996589507208,
+      -0.206744445789864,
+      0.11045490611683238
+    ],
+    "fit_snapshots": 528,
+    "assessment_snapshots": 137,
+    "model": "qstgnn_angle_a",
+    "seed": 42,
+    "parity": {
+      "candidate_id": "aq_half_rx_d2_reupload",
+      "seed": 42,
+      "rows": 12,
+      "metric": "Pauli-Z expectation",
+      "backend": "pennylane",
+      "target": null,
+      "analytic_vs_pennylane_max_abs_error": 3.3306690738754696e-16,
+      "backend_vs_analytic_max_abs_error": 3.3306690738754696e-16,
+      "backend_vs_pennylane_max_abs_error": 0.0,
+      "classical_equivalent_closed_form_max_abs_error": null,
+      "tolerance": 1e-05,
+      "passed": true,
+      "sample_fit_row_indices": [
+        31477,
+        25253,
+        43408,
+        32860,
+        63601,
+        13238,
+        44580,
+        60246,
+        34722,
+        18841,
+        56037,
+        61042
+      ]
+    },
+    "feature_seconds": 0.9535458153113723
+  },
+  {
+    "fold": 1,
+    "mask": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fit_mean": [
+      -2.0374318495653925,
+      0.03587887331543665,
+      -0.14893064295514757,
+      0.11045490611683238
+    ],
+    "fit_snapshots": 493,
+    "assessment_snapshots": 172,
+    "model": "qstgnn_angle_a",
+    "seed": 42,
+    "parity": {
+      "candidate_id": "aq_half_rx_d2_reupload",
+      "seed": 42,
+      "rows": 12,
+      "metric": "Pauli-Z expectation",
+      "backend": "pennylane",
+      "target": null,
+      "analytic_vs_pennylane_max_abs_error": 4.163336342344337e-16,
+      "backend_vs_analytic_max_abs_error": 4.163336342344337e-16,
+      "backend_vs_pennylane_max_abs_error": 0.0,
+      "classical_equivalent_closed_form_max_abs_error": null,
+      "tolerance": 1e-05,
+      "passed": true,
+      "sample_fit_row_indices": [
+        29391,
+        23579,
+        40531,
+        30682,
+        59385,
+        12360,
+        41625,
+        56251,
+        32420,
+        17592,
+        52323,
+        56995
+      ]
+    },
+    "feature_seconds": 0.2652836060151458
+  },
+  {
+    "fold": 2,
+    "mask": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fit_mean": [
+      -2.0359776282900155,
+      0.03505861851639429,
+      -0.11630317869141073,
+      0.11045490611683238
+    ],
+    "fit_snapshots": 492,
+    "assessment_snapshots": 173,
+    "model": "qstgnn_angle_a",
+    "seed": 42,
+    "parity": {
+      "candidate_id": "aq_half_rx_d2_reupload",
+      "seed": 42,
+      "rows": 12,
+      "metric": "Pauli-Z expectation",
+      "backend": "pennylane",
+      "target": null,
+      "analytic_vs_pennylane_max_abs_error": 4.440892098500626e-16,
+      "backend_vs_analytic_max_abs_error": 4.440892098500626e-16,
+      "backend_vs_pennylane_max_abs_error": 0.0,
+      "classical_equivalent_closed_form_max_abs_error": null,
+      "tolerance": 1e-05,
+      "passed": true,
+      "sample_fit_row_indices": [
+        29331,
+        23531,
+        40449,
+        30620,
+        59264,
+        12335,
+        41540,
+        56137,
+        32354,
+        17556,
+        52217,
+        56879
+      ]
+    },
+    "feature_seconds": 0.2818291112780571
+  },
+  {
+    "fold": 3,
+    "mask": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fit_mean": [
+      -2.033269353863528,
+      0.05635824073755272,
+      -0.1643799715507726,
+      0.11045490611683238
+    ],
+    "fit_snapshots": 482,
+    "assessment_snapshots": 183,
+    "model": "qstgnn_angle_a",
+    "seed": 42,
+    "parity": {
+      "candidate_id": "aq_half_rx_d2_reupload",
+      "seed": 42,
+      "rows": 12,
+      "metric": "Pauli-Z expectation",
+      "backend": "pennylane",
+      "target": null,
+      "analytic_vs_pennylane_max_abs_error": 5.551115123125783e-16,
+      "backend_vs_analytic_max_abs_error": 5.551115123125783e-16,
+      "backend_vs_pennylane_max_abs_error": 0.0,
+      "classical_equivalent_closed_form_max_abs_error": null,
+      "tolerance": 1e-05,
+      "passed": true,
+      "sample_fit_row_indices": [
+        28735,
+        23053,
+        39626,
+        29997,
+        58060,
+        12085,
+        40696,
+        54996,
+        31697,
+        17199,
+        51155,
+        55723
+      ]
+    },
+    "feature_seconds": 0.2729578441940248
+  }
+]

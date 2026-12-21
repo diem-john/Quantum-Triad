@@ -1,0 +1,86 @@
+[
+  {
+    "fold": 0,
+    "mask": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fit_mean": [
+      -2.0639545373179025,
+      0.02307996589507208,
+      -0.206744445789864,
+      0.11045490611683238
+    ],
+    "fit_snapshots": 528,
+    "assessment_snapshots": 137,
+    "model": "stgnn_angle",
+    "seed": 42,
+    "parity": null,
+    "feature_seconds": 0.012165268883109093
+  },
+  {
+    "fold": 1,
+    "mask": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fit_mean": [
+      -2.0374318495653925,
+      0.03587887331543665,
+      -0.14893064295514757,
+      0.11045490611683238
+    ],
+    "fit_snapshots": 493,
+    "assessment_snapshots": 172,
+    "model": "stgnn_angle",
+    "seed": 42,
+    "parity": null,
+    "feature_seconds": 0.004184782970696688
+  },
+  {
+    "fold": 2,
+    "mask": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fit_mean": [
+      -2.0359776282900155,
+      0.03505861851639429,
+      -0.11630317869141073,
+      0.11045490611683238
+    ],
+    "fit_snapshots": 492,
+    "assessment_snapshots": 173,
+    "model": "stgnn_angle",
+    "seed": 42,
+    "parity": null,
+    "feature_seconds": 0.004457049071788788
+  },
+  {
+    "fold": 3,
+    "mask": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fit_mean": [
+      -2.033269353863528,
+      0.05635824073755272,
+      -0.1643799715507726,
+      0.11045490611683238
+    ],
+    "fit_snapshots": 482,
+    "assessment_snapshots": 183,
+    "model": "stgnn_angle",
+    "seed": 42,
+    "parity": null,
+    "feature_seconds": 0.004243360832333565
+  }
+]

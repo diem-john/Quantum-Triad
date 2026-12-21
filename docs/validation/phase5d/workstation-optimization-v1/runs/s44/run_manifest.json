@@ -1,0 +1,1479 @@
+{
+  "phase": "5D",
+  "stage": "validation_refit",
+  "identity": {
+    "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+    "gate4_sha256": "a868e7bf41db37485737810b36c802037c549face0dc67930e60092b27c67242",
+    "dataset_approval_sha256": "a227d1b7bbf14d726ef135a0f4dedee5ee543a0dc29555f581cc56e0e2adebe3",
+    "phase4_config_sha256": "3ae4321f728ac5a0e4fe9ffecc09ccb22fe25a3b98d050a15934b1f520b4f2c9",
+    "phase3_config_sha256": "e3222b713f058072863bb06414c7a193aed1aa9bd26a6020a93d190564a1fc4f",
+    "gate5a_sha256": "911c83b4ccb25a3dc1005cbea72cf420554e8c912a61d259f5be7714e3d638c5",
+    "phase5a_config_sha256": "2cc3cd2294c497a4d2e9c4c6f517c6c8b1095cffd2ee2a2cf0fd0643e55aeaae",
+    "phase5a_manifest_sha256": "4adf54ad56a291dc3e84beacf37732e428c8b0b632e37f52e6d7fda58f29af7d",
+    "gate5b_sha256": "9252b1e3f60af0be04f7c814decde748f8ce2e1fc9ea1c0618ffe93cc42fa306",
+    "phase5b_config_sha256": "a0c827df4b07c1ad16b45474432ffddc1136370c1c7b2afe326d83599e4e4941",
+    "gate5c_sha256": "e8402281fed78b0541722130abf0f4d56ea0ca8f3d2aca2bdf678d19de9eb9ec",
+    "phase5c_config_sha256": "deb6f6e6223c80dd5d8eb382fba3c61d15f6bed2503a92a940e4c3d3a71fdbd8",
+    "phase5b_screen_manifest_sha256": "7edda0fa03bb1097f4462971493078324878579ca46e23f4d882ddb6098cd764",
+    "phase5b_parity_manifest_sha256": "9f9100884d00208e41f83b0bdc7cc11df68fdbef6b29cacf6e9bcc5f6e864455",
+    "gate5d_sha256": "79ea095a738aeae8db3792ae478dfc33e8a311b488ee9ea70239e7064aa13dd9",
+    "phase5d_config_sha256": "3655beff53c759a905173d8c1195d9c1ec865212d57f9afd536036db161350ee",
+    "phase5c_summary_manifest_sha256": "51a91debfef3f6dd6639c2a54dd866a4a55586b61198c0b477b425ae42781cae"
+  },
+  "git": {
+    "commit": "a8e12e3f873c780bd1b71432e40360eec03a4302",
+    "tracked_worktree_dirty": false
+  },
+  "created_utc": "2026-12-21T16:47:27.178349+00:00",
+  "packages": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "pennylane": "0.42.3",
+    "pennylane-lightning": "0.42.0",
+    "cudaq": null,
+    "torch": "2.6.0+cu124",
+    "torch-geometric": "2.8.0.post1"
+  },
+  "cuda_visible_devices": "2",
+  "noise": "none",
+  "shots": null,
+  "heldout_model_predictions_generated": false,
+  "seed": 44,
+  "device": "cuda",
+  "selection_manifest_sha256": "fe9d0ccacd94bfb041a0ef408beba81f37862c32ad37e525613a83b3e6b5d786",
+  "models": [
+    "qstgnn_angle_a__all__fixed",
+    "qstgnn_angle_a__all__bo",
+    "stgnn_angle_sine__all__fixed",
+    "stgnn_angle_sine__all__bo",
+    "stgnn_angle__all__fixed",
+    "stgnn_angle__all__bo",
+    "stgnn_rbf32__all__fixed",
+    "stgnn_rbf32__all__bo"
+  ],
+  "results": [
+    {
+      "model": "qstgnn_angle_a__all__fixed",
+      "score_kind": "probability",
+      "default": {
+        "Acc": 0.7232464505191778,
+        "Pre": 0.334553058024046,
+        "Rec": 0.950965824665676,
+        "F1": 0.49497293116782676,
+        "TP": 640,
+        "TN": 2773,
+        "FP": 1273,
+        "FN": 33,
+        "threshold": 0.5,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.6948968512486428,
+        "Specificity": 0.68536826495304,
+        "BalancedAcc": 0.8181670448093581,
+        "AUROC": 0.9323364517557744,
+        "AveragePrecision": 0.7660942294153369,
+        "Brier": 0.1767209241022525
+      },
+      "validation_selected": {
+        "Acc": 0.8650137741046832,
+        "Pre": 0.5159010600706714,
+        "Rec": 0.8677563150074294,
+        "F1": 0.6470914127423822,
+        "TP": 584,
+        "TN": 3498,
+        "FP": 548,
+        "FN": 89,
+        "threshold": 0.7803627848625183,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7635983263598326,
+        "Specificity": 0.8645575877409788,
+        "BalancedAcc": 0.8661569513742041,
+        "AUROC": 0.9323364517557744,
+        "AveragePrecision": 0.7660942294153369,
+        "Brier": 0.1767209241022525
+      },
+      "fit_seconds": 5.938592785969377,
+      "validation_inference_seconds": 0.01457046763971448,
+      "balance_policy": "train-only weighted BCE; pos_weight=neg/pos; train-only channel scaler",
+      "seed": 44,
+      "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+      "partition": "validation",
+      "graph_runtime": {
+        "device": "cuda:0",
+        "torch_version": "2.6.0+cu124",
+        "torch_cuda_build": "12.4",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+        "parameter_count": 22162,
+        "best_epoch": 7,
+        "epochs_run": 15,
+        "training_positive_weight": 5.360869565217391,
+        "deterministic_algorithms_warn_only": true,
+        "timing_note": "fit_seconds includes validation AP checks and early stopping"
+      },
+      "input_channels": 8,
+      "case": {
+        "model": "qstgnn_angle_a",
+        "regime": "all",
+        "kind": "fixed",
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "params": {
+          "conv_out": 16,
+          "gat_heads": 2,
+          "lstm_hidden": 32,
+          "dropout": 0.2,
+          "batch_size": 32,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001
+        }
+      },
+      "feature_transform": {
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fit_mean": [
+          -2.0430870773035084,
+          0.037237102196829436,
+          -0.15991788699628193,
+          0.11045490611683238
+        ],
+        "fit_snapshots": 665,
+        "assessment_snapshots": 143,
+        "model": "qstgnn_angle_a",
+        "seed": 44,
+        "parity": {
+          "candidate_id": "aq_half_rx_d2_reupload",
+          "seed": 44,
+          "rows": 12,
+          "metric": "Pauli-Z expectation",
+          "backend": "pennylane",
+          "target": null,
+          "analytic_vs_pennylane_max_abs_error": 5.551115123125783e-16,
+          "backend_vs_analytic_max_abs_error": 5.551115123125783e-16,
+          "backend_vs_pennylane_max_abs_error": 0.0,
+          "classical_equivalent_closed_form_max_abs_error": null,
+          "tolerance": 1e-05,
+          "passed": true,
+          "sample_fit_row_indices": [
+            41996,
+            73853,
+            59471,
+            44712,
+            47758,
+            58548,
+            32942,
+            12588,
+            15503,
+            18127,
+            41895,
+            53601
+          ]
+        },
+        "feature_seconds": 1.162025524303317
+      }
+    },
+    {
+      "model": "qstgnn_angle_a__all__bo",
+      "score_kind": "probability",
+      "default": {
+        "Acc": 0.763721127357491,
+        "Pre": 0.3704572098475967,
+        "Rec": 0.9390787518573551,
+        "F1": 0.5313156788566624,
+        "TP": 632,
+        "TN": 2972,
+        "FP": 1074,
+        "FN": 41,
+        "threshold": 0.5,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7185084129149614,
+        "Specificity": 0.7345526445872467,
+        "BalancedAcc": 0.836815698222301,
+        "AUROC": 0.9348370411882959,
+        "AveragePrecision": 0.7641700325323904,
+        "Brier": 0.1486354181919912
+      },
+      "validation_selected": {
+        "Acc": 0.8620470438652257,
+        "Pre": 0.5095486111111112,
+        "Rec": 0.8722139673105498,
+        "F1": 0.6432876712328767,
+        "TP": 587,
+        "TN": 3481,
+        "FP": 565,
+        "FN": 86,
+        "threshold": 0.7156167030334473,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7635275754422477,
+        "Specificity": 0.8603559070687098,
+        "BalancedAcc": 0.8662849371896297,
+        "AUROC": 0.9348370411882959,
+        "AveragePrecision": 0.7641700325323904,
+        "Brier": 0.1486354181919912
+      },
+      "fit_seconds": 3.3343758010305464,
+      "validation_inference_seconds": 0.017668450716882944,
+      "balance_policy": "train-only weighted BCE; pos_weight=neg/pos; train-only channel scaler",
+      "seed": 44,
+      "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+      "partition": "validation",
+      "graph_runtime": {
+        "device": "cuda:0",
+        "torch_version": "2.6.0+cu124",
+        "torch_cuda_build": "12.4",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+        "parameter_count": 51042,
+        "best_epoch": 7,
+        "epochs_run": 15,
+        "training_positive_weight": 5.360869565217391,
+        "deterministic_algorithms_warn_only": true,
+        "timing_note": "fit_seconds includes validation AP checks and early stopping"
+      },
+      "input_channels": 8,
+      "case": {
+        "model": "qstgnn_angle_a",
+        "regime": "all",
+        "kind": "bo",
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "params": {
+          "conv_out": 32,
+          "gat_heads": 4,
+          "lstm_hidden": 32,
+          "dropout": 0.4,
+          "batch_size": 64,
+          "learning_rate": 0.002771745095888172,
+          "weight_decay": 0.0004138040112561013
+        }
+      },
+      "feature_transform": {
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fit_mean": [
+          -2.0430870773035084,
+          0.037237102196829436,
+          -0.15991788699628193,
+          0.11045490611683238
+        ],
+        "fit_snapshots": 665,
+        "assessment_snapshots": 143,
+        "model": "qstgnn_angle_a",
+        "seed": 44,
+        "parity": {
+          "candidate_id": "aq_half_rx_d2_reupload",
+          "seed": 44,
+          "rows": 12,
+          "metric": "Pauli-Z expectation",
+          "backend": "pennylane",
+          "target": null,
+          "analytic_vs_pennylane_max_abs_error": 5.551115123125783e-16,
+          "backend_vs_analytic_max_abs_error": 5.551115123125783e-16,
+          "backend_vs_pennylane_max_abs_error": 0.0,
+          "classical_equivalent_closed_form_max_abs_error": null,
+          "tolerance": 1e-05,
+          "passed": true,
+          "sample_fit_row_indices": [
+            41996,
+            73853,
+            59471,
+            44712,
+            47758,
+            58548,
+            32942,
+            12588,
+            15503,
+            18127,
+            41895,
+            53601
+          ]
+        },
+        "feature_seconds": 1.162025524303317
+      }
+    },
+    {
+      "model": "stgnn_angle_sine__all__fixed",
+      "score_kind": "probability",
+      "default": {
+        "Acc": 0.7111676202585293,
+        "Pre": 0.32540485829959515,
+        "Rec": 0.9554234769687965,
+        "F1": 0.48546621366553416,
+        "TP": 643,
+        "TN": 2713,
+        "FP": 1333,
+        "FN": 30,
+        "threshold": 0.5,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.6887317909168809,
+        "Specificity": 0.6705388037567969,
+        "BalancedAcc": 0.8129811403627967,
+        "AUROC": 0.9333979811660701,
+        "AveragePrecision": 0.7599507776452418,
+        "Brier": 0.18107718907235743
+      },
+      "validation_selected": {
+        "Acc": 0.8614113159567705,
+        "Pre": 0.5081127241673783,
+        "Rec": 0.8841010401188707,
+        "F1": 0.6453362255965293,
+        "TP": 595,
+        "TN": 3470,
+        "FP": 576,
+        "FN": 78,
+        "threshold": 0.7648754119873047,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7701268444214341,
+        "Specificity": 0.8576371725160653,
+        "BalancedAcc": 0.8708691063174681,
+        "AUROC": 0.9333979811660701,
+        "AveragePrecision": 0.7599507776452418,
+        "Brier": 0.18107718907235743
+      },
+      "fit_seconds": 6.688588167075068,
+      "validation_inference_seconds": 0.018279480282217264,
+      "balance_policy": "train-only weighted BCE; pos_weight=neg/pos; train-only channel scaler",
+      "seed": 44,
+      "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+      "partition": "validation",
+      "graph_runtime": {
+        "device": "cuda:0",
+        "torch_version": "2.6.0+cu124",
+        "torch_cuda_build": "12.4",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+        "parameter_count": 22162,
+        "best_epoch": 11,
+        "epochs_run": 19,
+        "training_positive_weight": 5.360869565217391,
+        "deterministic_algorithms_warn_only": true,
+        "timing_note": "fit_seconds includes validation AP checks and early stopping"
+      },
+      "input_channels": 8,
+      "case": {
+        "model": "stgnn_angle_sine",
+        "regime": "all",
+        "kind": "fixed",
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "params": {
+          "conv_out": 16,
+          "gat_heads": 2,
+          "lstm_hidden": 32,
+          "dropout": 0.2,
+          "batch_size": 32,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001
+        }
+      },
+      "feature_transform": {
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fit_mean": [
+          -2.0430870773035084,
+          0.037237102196829436,
+          -0.15991788699628193,
+          0.11045490611683238
+        ],
+        "fit_snapshots": 665,
+        "assessment_snapshots": 143,
+        "model": "stgnn_angle_sine",
+        "seed": 44,
+        "parity": null,
+        "feature_seconds": 0.03405638597905636
+      }
+    },
+    {
+      "model": "stgnn_angle_sine__all__bo",
+      "score_kind": "probability",
+      "default": {
+        "Acc": 0.8041958041958042,
+        "Pre": 0.4163890739506995,
+        "Rec": 0.9286775631500743,
+        "F1": 0.5749770009199632,
+        "TP": 625,
+        "TN": 3170,
+        "FP": 876,
+        "FN": 48,
+        "threshold": 0.5,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7452897686620558,
+        "Specificity": 0.7834898665348492,
+        "BalancedAcc": 0.8560837148424618,
+        "AUROC": 0.9343761453536925,
+        "AveragePrecision": 0.7457397110627749,
+        "Brier": 0.12913076769490447
+      },
+      "validation_selected": {
+        "Acc": 0.8575969485060394,
+        "Pre": 0.5004205214465938,
+        "Rec": 0.8841010401188707,
+        "F1": 0.6390977443609023,
+        "TP": 595,
+        "TN": 3452,
+        "FP": 594,
+        "FN": 78,
+        "threshold": 0.664849579334259,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7665550115949498,
+        "Specificity": 0.8531883341571923,
+        "BalancedAcc": 0.8686446871380316,
+        "AUROC": 0.9343761453536925,
+        "AveragePrecision": 0.7457397110627749,
+        "Brier": 0.12913076769490447
+      },
+      "fit_seconds": 3.575891070999205,
+      "validation_inference_seconds": 0.017786165233701468,
+      "balance_policy": "train-only weighted BCE; pos_weight=neg/pos; train-only channel scaler",
+      "seed": 44,
+      "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+      "partition": "validation",
+      "graph_runtime": {
+        "device": "cuda:0",
+        "torch_version": "2.6.0+cu124",
+        "torch_cuda_build": "12.4",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+        "parameter_count": 51042,
+        "best_epoch": 9,
+        "epochs_run": 17,
+        "training_positive_weight": 5.360869565217391,
+        "deterministic_algorithms_warn_only": true,
+        "timing_note": "fit_seconds includes validation AP checks and early stopping"
+      },
+      "input_channels": 8,
+      "case": {
+        "model": "stgnn_angle_sine",
+        "regime": "all",
+        "kind": "bo",
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "params": {
+          "conv_out": 32,
+          "gat_heads": 4,
+          "lstm_hidden": 32,
+          "dropout": 0.2,
+          "batch_size": 64,
+          "learning_rate": 0.0015242635243602975,
+          "weight_decay": 3.143007196787552e-05
+        }
+      },
+      "feature_transform": {
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fit_mean": [
+          -2.0430870773035084,
+          0.037237102196829436,
+          -0.15991788699628193,
+          0.11045490611683238
+        ],
+        "fit_snapshots": 665,
+        "assessment_snapshots": 143,
+        "model": "stgnn_angle_sine",
+        "seed": 44,
+        "parity": null,
+        "feature_seconds": 0.03405638597905636
+      }
+    },
+    {
+      "model": "stgnn_angle__all__fixed",
+      "score_kind": "probability",
+      "default": {
+        "Acc": 0.737868192413647,
+        "Pre": 0.3464052287581699,
+        "Rec": 0.9450222882615156,
+        "F1": 0.5069748903945795,
+        "TP": 636,
+        "TN": 2846,
+        "FP": 1200,
+        "FN": 37,
+        "threshold": 0.5,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7022968197879859,
+        "Specificity": 0.7034107760751359,
+        "BalancedAcc": 0.8242165321683257,
+        "AUROC": 0.9323063374462623,
+        "AveragePrecision": 0.7670181224558162,
+        "Brier": 0.16960383668469847
+      },
+      "validation_selected": {
+        "Acc": 0.8652256834075016,
+        "Pre": 0.516213847502191,
+        "Rec": 0.87518573551263,
+        "F1": 0.649393605292172,
+        "TP": 589,
+        "TN": 3494,
+        "FP": 552,
+        "FN": 84,
+        "threshold": 0.773163378238678,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7683276806678841,
+        "Specificity": 0.8635689569945625,
+        "BalancedAcc": 0.8693773462535963,
+        "AUROC": 0.9323063374462623,
+        "AveragePrecision": 0.7670181224558162,
+        "Brier": 0.16960383668469847
+      },
+      "fit_seconds": 5.806430050171912,
+      "validation_inference_seconds": 0.014656336046755314,
+      "balance_policy": "train-only weighted BCE; pos_weight=neg/pos; train-only channel scaler",
+      "seed": 44,
+      "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+      "partition": "validation",
+      "graph_runtime": {
+        "device": "cuda:0",
+        "torch_version": "2.6.0+cu124",
+        "torch_cuda_build": "12.4",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+        "parameter_count": 21970,
+        "best_epoch": 7,
+        "epochs_run": 15,
+        "training_positive_weight": 5.360869565217391,
+        "deterministic_algorithms_warn_only": true,
+        "timing_note": "fit_seconds includes validation AP checks and early stopping"
+      },
+      "input_channels": 4,
+      "case": {
+        "model": "stgnn_angle",
+        "regime": "all",
+        "kind": "fixed",
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "params": {
+          "conv_out": 16,
+          "gat_heads": 2,
+          "lstm_hidden": 32,
+          "dropout": 0.2,
+          "batch_size": 32,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001
+        }
+      },
+      "feature_transform": {
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fit_mean": [
+          -2.0430870773035084,
+          0.037237102196829436,
+          -0.15991788699628193,
+          0.11045490611683238
+        ],
+        "fit_snapshots": 665,
+        "assessment_snapshots": 143,
+        "model": "stgnn_angle",
+        "seed": 44,
+        "parity": null,
+        "feature_seconds": 0.004399287048727274
+      }
+    },
+    {
+      "model": "stgnn_angle__all__bo",
+      "score_kind": "probability",
+      "default": {
+        "Acc": 0.7478279296461114,
+        "Pre": 0.3553441522104085,
+        "Rec": 0.9435364041604755,
+        "F1": 0.516260162601626,
+        "TP": 635,
+        "TN": 2894,
+        "FP": 1152,
+        "FN": 38,
+        "threshold": 0.5,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7088635856217905,
+        "Specificity": 0.7152743450321305,
+        "BalancedAcc": 0.829405374596303,
+        "AUROC": 0.9317191084107797,
+        "AveragePrecision": 0.76771508099124,
+        "Brier": 0.1661074179217677
+      },
+      "validation_selected": {
+        "Acc": 0.8813307904216995,
+        "Pre": 0.5545893719806764,
+        "Rec": 0.8528974739970282,
+        "F1": 0.6721311475409836,
+        "TP": 574,
+        "TN": 3585,
+        "FP": 461,
+        "FN": 99,
+        "threshold": 0.8010473847389221,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7700563455862625,
+        "Specificity": 0.8860603064755314,
+        "BalancedAcc": 0.8694788902362798,
+        "AUROC": 0.9317191084107797,
+        "AveragePrecision": 0.76771508099124,
+        "Brier": 0.1661074179217677
+      },
+      "fit_seconds": 5.5984713369980454,
+      "validation_inference_seconds": 0.013174696359783411,
+      "balance_policy": "train-only weighted BCE; pos_weight=neg/pos; train-only channel scaler",
+      "seed": 44,
+      "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+      "partition": "validation",
+      "graph_runtime": {
+        "device": "cuda:0",
+        "torch_version": "2.6.0+cu124",
+        "torch_cuda_build": "12.4",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+        "parameter_count": 21970,
+        "best_epoch": 6,
+        "epochs_run": 14,
+        "training_positive_weight": 5.360869565217391,
+        "deterministic_algorithms_warn_only": true,
+        "timing_note": "fit_seconds includes validation AP checks and early stopping"
+      },
+      "input_channels": 4,
+      "case": {
+        "model": "stgnn_angle",
+        "regime": "all",
+        "kind": "bo",
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "params": {
+          "conv_out": 16,
+          "gat_heads": 2,
+          "lstm_hidden": 32,
+          "dropout": 0.1,
+          "batch_size": 32,
+          "learning_rate": 0.0013392846641742575,
+          "weight_decay": 0.0001489364639277515
+        }
+      },
+      "feature_transform": {
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fit_mean": [
+          -2.0430870773035084,
+          0.037237102196829436,
+          -0.15991788699628193,
+          0.11045490611683238
+        ],
+        "fit_snapshots": 665,
+        "assessment_snapshots": 143,
+        "model": "stgnn_angle",
+        "seed": 44,
+        "parity": null,
+        "feature_seconds": 0.004399287048727274
+      }
+    },
+    {
+      "model": "stgnn_rbf32__all__fixed",
+      "score_kind": "probability",
+      "default": {
+        "Acc": 0.7450731087094723,
+        "Pre": 0.351457399103139,
+        "Rec": 0.9316493313521546,
+        "F1": 0.5103785103785103,
+        "TP": 627,
+        "TN": 2889,
+        "FP": 1157,
+        "FN": 46,
+        "threshold": 0.5,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7004021447721179,
+        "Specificity": 0.7140385565991102,
+        "BalancedAcc": 0.8228439439756323,
+        "AUROC": 0.9312027581769532,
+        "AveragePrecision": 0.7574438555336847,
+        "Brier": 0.16128681996889235
+      },
+      "validation_selected": {
+        "Acc": 0.856325492689129,
+        "Pre": 0.4978723404255319,
+        "Rec": 0.8692421991084696,
+        "F1": 0.6331168831168831,
+        "TP": 585,
+        "TN": 3456,
+        "FP": 590,
+        "FN": 88,
+        "threshold": 0.7426022887229919,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.756400310318076,
+        "Specificity": 0.8541769649036085,
+        "BalancedAcc": 0.861709582006039,
+        "AUROC": 0.9312027581769532,
+        "AveragePrecision": 0.7574438555336847,
+        "Brier": 0.16128681996889235
+      },
+      "fit_seconds": 5.358519559726119,
+      "validation_inference_seconds": 0.013286725152283907,
+      "balance_policy": "train-only weighted BCE; pos_weight=neg/pos; train-only channel scaler",
+      "seed": 44,
+      "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+      "partition": "validation",
+      "graph_runtime": {
+        "device": "cuda:0",
+        "torch_version": "2.6.0+cu124",
+        "torch_cuda_build": "12.4",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+        "parameter_count": 23314,
+        "best_epoch": 6,
+        "epochs_run": 14,
+        "training_positive_weight": 5.360869565217391,
+        "deterministic_algorithms_warn_only": true,
+        "timing_note": "fit_seconds includes validation AP checks and early stopping"
+      },
+      "input_channels": 32,
+      "case": {
+        "model": "stgnn_rbf32",
+        "regime": "all",
+        "kind": "fixed",
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "params": {
+          "conv_out": 16,
+          "gat_heads": 2,
+          "lstm_hidden": 32,
+          "dropout": 0.2,
+          "batch_size": 32,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001
+        }
+      },
+      "feature_transform": {
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fit_mean": [
+          -2.0430870773035084,
+          0.037237102196829436,
+          -0.15991788699628193,
+          0.11045490611683238
+        ],
+        "fit_snapshots": 665,
+        "assessment_snapshots": 143,
+        "model": "stgnn_rbf32",
+        "seed": 44,
+        "parity": null,
+        "landmark_fit_row_indices": [
+          69947,
+          45360,
+          44967,
+          57949,
+          4151,
+          45026,
+          44889,
+          61317,
+          80591,
+          4544,
+          84351,
+          0,
+          34916,
+          68,
+          44887,
+          53462,
+          58151,
+          35642,
+          45284,
+          45098,
+          35973,
+          4469,
+          83822,
+          35676,
+          44617,
+          38722,
+          44934,
+          44389,
+          45398,
+          61242,
+          48974,
+          81776
+        ],
+        "landmarks": [
+          [
+            -2.000511646270752,
+            0.09076851606369019,
+            -0.11657826602458954,
+            0.1242617815732956
+          ],
+          [
+            0.9743703007698059,
+            -3.1415927410125732,
+            -2.757260799407959,
+            2.491607904434204
+          ],
+          [
+            0.9743703007698059,
+            3.1415927410125732,
+            -2.757260799407959,
+            2.491607904434204
+          ],
+          [
+            -1.0380632877349854,
+            -3.1415927410125732,
+            -2.119736909866333,
+            -3.1415927410125732
+          ],
+          [
+            -2.904660701751709,
+            -2.7539443969726562,
+            -3.11741304397583,
+            2.0327951908111572
+          ],
+          [
+            0.3701012432575226,
+            -0.10852491855621338,
+            -2.613614559173584,
+            -2.0327951908111572
+          ],
+          [
+            -1.154392123222351,
+            3.099006175994873,
+            -0.6785823702812195,
+            -2.4023942947387695
+          ],
+          [
+            -0.8716163635253906,
+            -1.7461093664169312,
+            -2.832716226577759,
+            3.1415927410125732
+          ],
+          [
+            -0.7227495312690735,
+            1.3952500820159912,
+            -2.3687851428985596,
+            3.1415927410125732
+          ],
+          [
+            -2.904660701751709,
+            1.676485538482666,
+            -3.11741304397583,
+            2.0327951908111572
+          ],
+          [
+            -2.474745035171509,
+            -2.1877753734588623,
+            0.51887047290802,
+            -3.1415927410125732
+          ],
+          [
+            -2.756199598312378,
+            0.3454420566558838,
+            3.1415927410125732,
+            -3.1415927410125732
+          ],
+          [
+            -1.7459110021591187,
+            3.0335240364074707,
+            0.5826560854911804,
+            3.1415927410125732
+          ],
+          [
+            -2.7643704414367676,
+            0.3353230357170105,
+            3.1415927410125732,
+            3.1415927410125732
+          ],
+          [
+            0.2444431632757187,
+            2.9849228858947754,
+            -2.573700189590454,
+            -2.771993398666382
+          ],
+          [
+            -1.1147016286849976,
+            -0.5709403157234192,
+            -2.5497193336486816,
+            -3.1415927410125732
+          ],
+          [
+            -2.207247734069824,
+            -1.970090627670288,
+            0.17316895723342896,
+            3.1415927410125732
+          ],
+          [
+            -2.1168811321258545,
+            1.4474871158599854,
+            -1.916748046875,
+            -3.1415927410125732
+          ],
+          [
+            0.30579984188079834,
+            -3.1415927410125732,
+            -2.5937349796295166,
+            -2.4023942947387695
+          ],
+          [
+            0.9743703007698059,
+            0.2161925882101059,
+            -2.757260799407959,
+            2.491607904434204
+          ],
+          [
+            -1.748369812965393,
+            -0.14000391960144043,
+            -2.8572282791137695,
+            3.1415927410125732
+          ],
+          [
+            -1.9798462390899658,
+            -1.6655441522598267,
+            -3.023033380508423,
+            -0.1593099683523178
+          ],
+          [
+            -0.6686392426490784,
+            1.5027663707733154,
+            -2.4022345542907715,
+            -3.1415927410125732
+          ],
+          [
+            -2.501375675201416,
+            1.967043399810791,
+            0.8297262787818909,
+            0.18479956686496735
+          ],
+          [
+            -1.6393650770187378,
+            1.1079200506210327,
+            1.1684162616729736,
+            -3.1415927410125732
+          ],
+          [
+            -1.6772472858428955,
+            1.8450617790222168,
+            -1.5577795505523682,
+            0.9239978194236755
+          ],
+          [
+            -0.807473361492157,
+            3.1415927410125732,
+            -1.6661642789840698,
+            1.663196086883545
+          ],
+          [
+            -1.8872486352920532,
+            0.5130249857902527,
+            3.040226697921753,
+            0.18479956686496735
+          ],
+          [
+            -1.861064076423645,
+            -3.1415927410125732,
+            -1.0704385042190552,
+            0.4078335165977478
+          ],
+          [
+            -0.5553144216537476,
+            -0.12725724279880524,
+            -2.708962917327881,
+            0.6914052963256836
+          ],
+          [
+            -2.2388722896575928,
+            -0.6487195491790771,
+            -1.563335657119751,
+            -3.1415927410125732
+          ],
+          [
+            -1.5418070554733276,
+            0.8900859951972961,
+            1.012119174003601,
+            3.1415927410125732
+          ]
+        ],
+        "rbf_mean": [
+          -2.0430870773035084,
+          0.037237102196829436,
+          -0.15991788699628193,
+          0.11045490611683238
+        ],
+        "rbf_scale": [
+          0.4236539203066354,
+          0.6863127659531292,
+          1.17706104640979,
+          1.5982283947479456
+        ],
+        "feature_seconds": 0.17708823084831238
+      }
+    },
+    {
+      "model": "stgnn_rbf32__all__bo",
+      "score_kind": "probability",
+      "default": {
+        "Acc": 0.7414706505615597,
+        "Pre": 0.3493112947658402,
+        "Rec": 0.9420505200594353,
+        "F1": 0.5096463022508039,
+        "TP": 634,
+        "TN": 2865,
+        "FP": 1181,
+        "FN": 39,
+        "threshold": 0.5,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7033503439094742,
+        "Specificity": 0.7081067721206129,
+        "BalancedAcc": 0.8250786460900241,
+        "AUROC": 0.9318597642710612,
+        "AveragePrecision": 0.7543656569475139,
+        "Brier": 0.1680138570399752
+      },
+      "validation_selected": {
+        "Acc": 0.8459419368510278,
+        "Pre": 0.478330658105939,
+        "Rec": 0.8855869242199108,
+        "F1": 0.621156852527358,
+        "TP": 596,
+        "TN": 3396,
+        "FP": 650,
+        "FN": 77,
+        "threshold": 0.7326766848564148,
+        "score_kind": "probability",
+        "labels": 4719,
+        "positive_labels": 673,
+        "negative_labels": 4046,
+        "F2": 0.7567293042153377,
+        "Specificity": 0.8393475037073653,
+        "BalancedAcc": 0.862467213963638,
+        "AUROC": 0.9318597642710612,
+        "AveragePrecision": 0.7543656569475139,
+        "Brier": 0.1680138570399752
+      },
+      "fit_seconds": 4.228688545990735,
+      "validation_inference_seconds": 0.01687884796410799,
+      "balance_policy": "train-only weighted BCE; pos_weight=neg/pos; train-only channel scaler",
+      "seed": 44,
+      "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+      "partition": "validation",
+      "graph_runtime": {
+        "device": "cuda:0",
+        "torch_version": "2.6.0+cu124",
+        "torch_cuda_build": "12.4",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+        "parameter_count": 27426,
+        "best_epoch": 11,
+        "epochs_run": 19,
+        "training_positive_weight": 5.360869565217391,
+        "deterministic_algorithms_warn_only": true,
+        "timing_note": "fit_seconds includes validation AP checks and early stopping"
+      },
+      "input_channels": 32,
+      "case": {
+        "model": "stgnn_rbf32",
+        "regime": "all",
+        "kind": "bo",
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "params": {
+          "conv_out": 32,
+          "gat_heads": 4,
+          "lstm_hidden": 16,
+          "dropout": 0.4,
+          "batch_size": 64,
+          "learning_rate": 0.0024703541916011114,
+          "weight_decay": 0.0009453480276001257
+        }
+      },
+      "feature_transform": {
+        "mask": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fit_mean": [
+          -2.0430870773035084,
+          0.037237102196829436,
+          -0.15991788699628193,
+          0.11045490611683238
+        ],
+        "fit_snapshots": 665,
+        "assessment_snapshots": 143,
+        "model": "stgnn_rbf32",
+        "seed": 44,
+        "parity": null,
+        "landmark_fit_row_indices": [
+          69947,
+          45360,
+          44967,
+          57949,
+          4151,
+          45026,
+          44889,
+          61317,
+          80591,
+          4544,
+          84351,
+          0,
+          34916,
+          68,
+          44887,
+          53462,
+          58151,
+          35642,
+          45284,
+          45098,
+          35973,
+          4469,
+          83822,
+          35676,
+          44617,
+          38722,
+          44934,
+          44389,
+          45398,
+          61242,
+          48974,
+          81776
+        ],
+        "landmarks": [
+          [
+            -2.000511646270752,
+            0.09076851606369019,
+            -0.11657826602458954,
+            0.1242617815732956
+          ],
+          [
+            0.9743703007698059,
+            -3.1415927410125732,
+            -2.757260799407959,
+            2.491607904434204
+          ],
+          [
+            0.9743703007698059,
+            3.1415927410125732,
+            -2.757260799407959,
+            2.491607904434204
+          ],
+          [
+            -1.0380632877349854,
+            -3.1415927410125732,
+            -2.119736909866333,
+            -3.1415927410125732
+          ],
+          [
+            -2.904660701751709,
+            -2.7539443969726562,
+            -3.11741304397583,
+            2.0327951908111572
+          ],
+          [
+            0.3701012432575226,
+            -0.10852491855621338,
+            -2.613614559173584,
+            -2.0327951908111572
+          ],
+          [
+            -1.154392123222351,
+            3.099006175994873,
+            -0.6785823702812195,
+            -2.4023942947387695
+          ],
+          [
+            -0.8716163635253906,
+            -1.7461093664169312,
+            -2.832716226577759,
+            3.1415927410125732
+          ],
+          [
+            -0.7227495312690735,
+            1.3952500820159912,
+            -2.3687851428985596,
+            3.1415927410125732
+          ],
+          [
+            -2.904660701751709,
+            1.676485538482666,
+            -3.11741304397583,
+            2.0327951908111572
+          ],
+          [
+            -2.474745035171509,
+            -2.1877753734588623,
+            0.51887047290802,
+            -3.1415927410125732
+          ],
+          [
+            -2.756199598312378,
+            0.3454420566558838,
+            3.1415927410125732,
+            -3.1415927410125732
+          ],
+          [
+            -1.7459110021591187,
+            3.0335240364074707,
+            0.5826560854911804,
+            3.1415927410125732
+          ],
+          [
+            -2.7643704414367676,
+            0.3353230357170105,
+            3.1415927410125732,
+            3.1415927410125732
+          ],
+          [
+            0.2444431632757187,
+            2.9849228858947754,
+            -2.573700189590454,
+            -2.771993398666382
+          ],
+          [
+            -1.1147016286849976,
+            -0.5709403157234192,
+            -2.5497193336486816,
+            -3.1415927410125732
+          ],
+          [
+            -2.207247734069824,
+            -1.970090627670288,
+            0.17316895723342896,
+            3.1415927410125732
+          ],
+          [
+            -2.1168811321258545,
+            1.4474871158599854,
+            -1.916748046875,
+            -3.1415927410125732
+          ],
+          [
+            0.30579984188079834,
+            -3.1415927410125732,
+            -2.5937349796295166,
+            -2.4023942947387695
+          ],
+          [
+            0.9743703007698059,
+            0.2161925882101059,
+            -2.757260799407959,
+            2.491607904434204
+          ],
+          [
+            -1.748369812965393,
+            -0.14000391960144043,
+            -2.8572282791137695,
+            3.1415927410125732
+          ],
+          [
+            -1.9798462390899658,
+            -1.6655441522598267,
+            -3.023033380508423,
+            -0.1593099683523178
+          ],
+          [
+            -0.6686392426490784,
+            1.5027663707733154,
+            -2.4022345542907715,
+            -3.1415927410125732
+          ],
+          [
+            -2.501375675201416,
+            1.967043399810791,
+            0.8297262787818909,
+            0.18479956686496735
+          ],
+          [
+            -1.6393650770187378,
+            1.1079200506210327,
+            1.1684162616729736,
+            -3.1415927410125732
+          ],
+          [
+            -1.6772472858428955,
+            1.8450617790222168,
+            -1.5577795505523682,
+            0.9239978194236755
+          ],
+          [
+            -0.807473361492157,
+            3.1415927410125732,
+            -1.6661642789840698,
+            1.663196086883545
+          ],
+          [
+            -1.8872486352920532,
+            0.5130249857902527,
+            3.040226697921753,
+            0.18479956686496735
+          ],
+          [
+            -1.861064076423645,
+            -3.1415927410125732,
+            -1.0704385042190552,
+            0.4078335165977478
+          ],
+          [
+            -0.5553144216537476,
+            -0.12725724279880524,
+            -2.708962917327881,
+            0.6914052963256836
+          ],
+          [
+            -2.2388722896575928,
+            -0.6487195491790771,
+            -1.563335657119751,
+            -3.1415927410125732
+          ],
+          [
+            -1.5418070554733276,
+            0.8900859951972961,
+            1.012119174003601,
+            3.1415927410125732
+          ]
+        ],
+        "rbf_mean": [
+          -2.0430870773035084,
+          0.037237102196829436,
+          -0.15991788699628193,
+          0.11045490611683238
+        ],
+        "rbf_scale": [
+          0.4236539203066354,
+          0.6863127659531292,
+          1.17706104640979,
+          1.5982283947479456
+        ],
+        "feature_seconds": 0.17708823084831238
+      }
+    }
+  ],
+  "failures": [],
+  "complete": true,
+  "model_fit_partitions": [
+    "train"
+  ],
+  "model_selection_partitions": [
+    "validation"
+  ],
+  "model_prediction_partitions": [
+    "validation"
+  ],
+  "elapsed_seconds": 43.99099661875516,
+  "file_sha256": {
+    "models/qstgnn_angle_a__all__bo/model.pt": "6d2a805becfbe85817f1a4cfda4e4be9f2d52eb8c9ff21d07cc697322c974ccb",
+    "models/qstgnn_angle_a__all__bo/training_history.csv": "cc9027bf77fc80097a697c91f03e1020a7fdbe4f420a0af504816f36ebe180eb",
+    "models/qstgnn_angle_a__all__bo/validation_metrics.json": "002849b7ff418b4283602e1bbf94bc88f85a1ca87bacf165adfd99517d6f4f99",
+    "models/qstgnn_angle_a__all__bo/validation_predictions.csv": "63b2eefdda77fb55d34ed1c1ae8f7b32b67de80d9388084218c7c54826aeb836",
+    "models/qstgnn_angle_a__all__fixed/model.pt": "6d58a7d5e425936f3611b3decfd38f12488bfb8ffece45be06834004f5fdf31f",
+    "models/qstgnn_angle_a__all__fixed/training_history.csv": "39549e7ac62a5b18244227704dbec8ed87f41e5ee03ebdf14bad1316403c8711",
+    "models/qstgnn_angle_a__all__fixed/validation_metrics.json": "1c0be4edfaf9533c0d5f688c8927308dc122828fe049fff6af9857a0ba873857",
+    "models/qstgnn_angle_a__all__fixed/validation_predictions.csv": "0163d67f1a577c6d4a613f8ab8fe9e4d1d47407f6133c7950be1cc9250f4b7a0",
+    "models/stgnn_angle__all__bo/model.pt": "dcdb425745b3d6c11d704f49e1fd2c5e47561c3ec8dd630ee13d4fa2823bfdc6",
+    "models/stgnn_angle__all__bo/training_history.csv": "c8bcb8907e26773052ecf2fd17fcf3115a376b45cd2b66b45af76fb57f6d05c6",
+    "models/stgnn_angle__all__bo/validation_metrics.json": "3ae614c03b642ac487d041aa8a3b6aec83afbda44cc9905d932aef17dcec0bf0",
+    "models/stgnn_angle__all__bo/validation_predictions.csv": "809eaa3eafbf3149a7ce396c2f7d1d5de17e5dd712dca90f968a825d7b5f9a81",
+    "models/stgnn_angle__all__fixed/model.pt": "13c5d045301ed2342e2c757f369d30bb78830771d8eeee3e585db12446f45d91",
+    "models/stgnn_angle__all__fixed/training_history.csv": "bb413a5a604429669d63590ddc6d06b412cf256383ec81396d7bb16a076a3ec4",
+    "models/stgnn_angle__all__fixed/validation_metrics.json": "a44e3f92be8a76dab40ecbe103df88b11ce3f8bbf191792b445dc5234c27c81f",
+    "models/stgnn_angle__all__fixed/validation_predictions.csv": "2d6f77c46185fba274bf97854941a416425583272656913861e0556e2e4b736e",
+    "models/stgnn_angle_sine__all__bo/model.pt": "4e38cc393de435633da8caa636a85b24b5180d80c88912bd300fd5aa99836ca3",
+    "models/stgnn_angle_sine__all__bo/training_history.csv": "ac72a6ffb3bd1d1f8fee33e0e4fa2c52f96588c52f47db12676d7489e067006b",
+    "models/stgnn_angle_sine__all__bo/validation_metrics.json": "831a90527e88be28bfbd0cb23cfbd8b274c9528c9c7bf70af9261bdab9124984",
+    "models/stgnn_angle_sine__all__bo/validation_predictions.csv": "07bbd32d7d50889f7ac56684b4c8b9fd775a6b9a0a97f717ec01741aa8f06bf9",
+    "models/stgnn_angle_sine__all__fixed/model.pt": "f862e273abaedf0542f43adc0d4c4ec185267a2a61dc469ab530d92af3c8cc95",
+    "models/stgnn_angle_sine__all__fixed/training_history.csv": "98a4223d15c8aafb5a629794c58052857d0d89df7bc5685b0af5d35337324006",
+    "models/stgnn_angle_sine__all__fixed/validation_metrics.json": "5a40d1855d7fe3a7f557372271a1ef4682abb2075a8f63a4ff893b4140ddb14f",
+    "models/stgnn_angle_sine__all__fixed/validation_predictions.csv": "c08d207c30e24e87fdd5dc76aa04db1535614464bb16d234c70aa1097ea85232",
+    "models/stgnn_rbf32__all__bo/model.pt": "12ffdf1197b09be5d928fa8ea47dc00f563601f0c4f495fda8d9c3c034c0d29a",
+    "models/stgnn_rbf32__all__bo/training_history.csv": "011c23bdbb74ddafb4fcb6c3f381922893f989f3a6f9bbdb75688f6409d100c2",
+    "models/stgnn_rbf32__all__bo/validation_metrics.json": "1a11960ad620f560b14f03fe34507e195abc29c8740c45a4444d528d00a583ae",
+    "models/stgnn_rbf32__all__bo/validation_predictions.csv": "9cfb9a8b47cd1a5c99a50acb8e54d6db7eabcd6bf217e3a51dec9f3497201b17",
+    "models/stgnn_rbf32__all__fixed/model.pt": "15e91bd5a0c24082d3810600a623d663174958f524d0d5df565cc856300f6605",
+    "models/stgnn_rbf32__all__fixed/training_history.csv": "626654f5e3ddfc139cff70f4523348627029e21018cadebf788b52568d34c82e",
+    "models/stgnn_rbf32__all__fixed/validation_metrics.json": "3624c475ff4262a7f308428e49ca2a6cff398db4bb6505636f82277ec4ce14a0",
+    "models/stgnn_rbf32__all__fixed/validation_predictions.csv": "cbb21a8e784f93353cc6047319beb5792a663bbe052bc6c7ae1f1e4587221d81",
+    "selection.json": "74d56eefc757698a852afd1f423d82216439c2860081719f14ce45a89191cb1e",
+    "validation_metrics.csv": "10f9581c3b2fbb3b04d94fdbc71f282f071ef32874816b8e9645d84d02953310",
+    "validation_storm_metrics.csv": "ffd126dc3d909bc99e7920d25a5d8cebb02c6b041b0b9f090da875bb19bee6e7"
+  }
+}
