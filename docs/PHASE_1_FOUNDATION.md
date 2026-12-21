@@ -1,8 +1,10 @@
 # Phase 1 — Foundation implementation and workstation validation
 
-Status: reference GPU preflight passed; CUDA-Q initialization and joint
-dependency compatibility failed on the first workstation run. Corrections
-are ready for revalidation; Phase 1 is not accepted yet. Approval Gate 2 was granted on 2026-12-21.
+Status: both corrected GPU preflight profiles passed on physical GPU 2;
+CUDA-Q CPU-target parity suite passed 8/8. GitHub core and reference jobs
+passed. Workstation reference pytest and final pip-check transcripts remain
+outstanding; Phase 1 acceptance is pending that evidence. Approval Gate 2
+was granted on 2026-12-21.
 
 ## Verified user preflight
 
@@ -91,6 +93,48 @@ CUDA_VISIBLE_DEVICES=2 python -m pytest tests/ -v -rs --ignore=tests/test_qkn_cu
 
 Then follow the README to create and validate barbeq_cudaq. Stop on errors;
 do not alter other environments or system drivers.
+
+## Corrected workstation revalidation (2026-12-21)
+
+Tested commit: 473b0341611767d6f8675394cbf412158af55306. Both profiles
+are isolated in distinct Python 3.11.18 environments, with physical GPU 2
+selected through CUDA_VISIBLE_DEVICES=2. Reviewed original successful
+preflight JSON is retained for reproducibility:
+
+- [Reference GPU preflight, 07:05 UTC](validation/phase1/20261221T070527-200a36cf.json):
+  3/3 probes passed; torch 2.6.0+cu124, CUDA 12.4,
+  cuSPARSE 12.3.1.170, one RTX 2080 Ti visible. CUDA-Q not installed.
+- [CUDA-Q GPU preflight, 07:50 UTC](validation/phase1/20261221T075009-2799748f.json):
+  3/3 probes passed; torch 2.6.0+cpu, CUDA-Q 0.16.0, cuSPARSE 12.5.10.65,
+  nvJitLink 12.9.86, CUDA runtime wheel 12.9.79; NVIDIA target requested,
+  one GPU visible. The CUDA runtime wheel is distinct from the reported
+  system CUDA toolkit version.
+
+The three-qubit GPU sample expectation vector was
+[0.2730467701330781, -0.5915459590032697, 0.48133876640349627] versus the
+PennyLane reference [0.27304683466797997, -0.5915459770416653,
+0.48133877131789016]. Maximum absolute error 6.453490186686395e-08,
+within the configured tolerance. Temporal output shape [1, 1, 3, 1]
+and progress contract passed. This is ideal-circuit agreement, not a
+noise or speedup benchmark.
+
+User terminal output: tests/test_qkn_cudaq_parity.py, 8 passed in 4.98 s.
+Includes two- and three-qubit StronglyEntangling and BasicEntangler
+cases, initialized weight equality, temporal output, backend factory
+and invalid-backend checks. The numerical parity tests in this suite use
+the qpp-cpu target; the separate preflight exercises the NVIDIA GPU.
+
+[GitHub Actions run 50747632198](https://github.com/diem-john/Quantum-Triad/actions/runs/50747632198)
+on the same commit completed successfully (core and CPU reference jobs,
+including pip check, non-CUDA-Q pytest and two legacy-fixture smoke
+benchmarks). This does not substitute for the user workstation's own
+reference pytest or dependency checks.
+
+Remaining workstation evidence: `python -m pip check` in both
+environments and the reference non-CUDA-Q pytest result. Only GPU 2
+was exercised; GPUs 0 and 1 are inventoried, not runtime-validated.
+No model training, final dataset construction or simulated-noise
+experiments have been conducted in this phase.
 
 ## Workstation acceptance criteria
 
