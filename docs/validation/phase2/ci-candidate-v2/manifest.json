@@ -1,0 +1,203 @@
+{
+  "stage": "Phase 2 dataset candidate; not approved for final training",
+  "schema_version": 1,
+  "created_utc": "2026-12-21T08:19:57.727418+00:00",
+  "git": {
+    "commit": "2602a3971cee0e339e797c355940438bfea0c971",
+    "tracked_worktree_dirty": false
+  },
+  "python": "3.11.18",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "source_sha256": {
+    "historical": "474de78fac274e0786e80d3ec2d1703b7f6aca3278aab853d2b932ba412f9589",
+    "danas": "1e5856fa246ad28175eda4d21c199da668cccfe091f8d5521cbec39f5405bee8"
+  },
+  "source_config_sha256": "fc789c81b8fded47ae07e92742a09dd3f8739182f4ec838fee0a6244102b15c1",
+  "feature_names": [
+    "Wind_Speed",
+    "Delta_Wind",
+    "Distance_to_Eye",
+    "Coastal_Exposure"
+  ],
+  "physical_units": [
+    "m/s",
+    "m/s",
+    "km",
+    "unitless"
+  ],
+  "row_feature_columns": [
+    "Wind_Speed (rad)",
+    "Delta_Wind (rad)",
+    "Distance_to_Eye (rad)",
+    "Coastal_Exposure (rad)"
+  ],
+  "tensor_order": [
+    "snapshot",
+    "bus",
+    "time",
+    "feature"
+  ],
+  "lookback_steps": 4,
+  "cadence_hours": 3,
+  "forecast_horizon_hours": 6,
+  "risk_threshold": 0.4,
+  "label_definition": "Synthetic future vulnerability score >= threshold; not measured outages or a calibrated probability",
+  "historical_shape": [
+    1047,
+    33,
+    4,
+    4
+  ],
+  "danas_shape": [
+    11,
+    33,
+    4,
+    4
+  ],
+  "grid": {
+    "bus_count": 33,
+    "fixed_branch_count": 32,
+    "normally_open_documented_ties": 3,
+    "radial_connected": true,
+    "crs": "EPSG:4326"
+  },
+  "partition_counts": [
+    {
+      "partition": "calibration",
+      "storms": 14,
+      "snapshots": 83,
+      "bus_labels": 2739,
+      "positive_labels": 322,
+      "negative_labels": 2417,
+      "positive_fraction": 0.11756115370573202,
+      "risk_min": 0.02,
+      "risk_max": 0.9837638180381457,
+      "positive_fraction_threshold_0_38": 0.15224534501642936,
+      "positive_fraction_threshold_0_45": 0.0660825118656444
+    },
+    {
+      "partition": "test",
+      "storms": 20,
+      "snapshots": 156,
+      "bus_labels": 5148,
+      "positive_labels": 966,
+      "negative_labels": 4182,
+      "positive_fraction": 0.18764568764568765,
+      "risk_min": 0.02,
+      "risk_max": 1.5460457871164002,
+      "positive_fraction_threshold_0_38": 0.22397047397047398,
+      "positive_fraction_threshold_0_45": 0.1278166278166278
+    },
+    {
+      "partition": "train",
+      "storms": 82,
+      "snapshots": 665,
+      "bus_labels": 21945,
+      "positive_labels": 4310,
+      "negative_labels": 17635,
+      "positive_fraction": 0.19640009113693324,
+      "risk_min": 0.02,
+      "risk_max": 1.5650342727791828,
+      "positive_fraction_threshold_0_38": 0.22939166097060834,
+      "positive_fraction_threshold_0_45": 0.14613807245386193
+    },
+    {
+      "partition": "validation",
+      "storms": 21,
+      "snapshots": 143,
+      "bus_labels": 4719,
+      "positive_labels": 875,
+      "negative_labels": 3844,
+      "positive_fraction": 0.1854206399660945,
+      "risk_min": 0.02,
+      "risk_max": 1.3436335288185133,
+      "positive_fraction_threshold_0_38": 0.2199618563254927,
+      "positive_fraction_threshold_0_45": 0.13032422123331214
+    }
+  ],
+  "case_study_counts": [
+    {
+      "partition": "case_study",
+      "storms": 1,
+      "snapshots": 11,
+      "bus_labels": 363,
+      "positive_labels": 159,
+      "negative_labels": 204,
+      "positive_fraction": 0.4380165289256198,
+      "risk_min": 0.02,
+      "risk_max": 1.4058823529411812,
+      "positive_fraction_threshold_0_38": 0.465564738292011,
+      "positive_fraction_threshold_0_45": 0.3746556473829201
+    }
+  ],
+  "feature_clipping_values": {
+    "historical": {
+      "Wind_Speed": {
+        "below_bound": 0,
+        "above_bound": 0
+      },
+      "Delta_Wind": {
+        "below_bound": 152,
+        "above_bound": 112
+      },
+      "Distance_to_Eye": {
+        "below_bound": 0,
+        "above_bound": 1180
+      },
+      "Coastal_Exposure": {
+        "below_bound": 0,
+        "above_bound": 0
+      }
+    },
+    "danas": {
+      "Wind_Speed": {
+        "below_bound": 0,
+        "above_bound": 0
+      },
+      "Delta_Wind": {
+        "below_bound": 132,
+        "above_bound": 84
+      },
+      "Distance_to_Eye": {
+        "below_bound": 0,
+        "above_bound": 0
+      },
+      "Coastal_Exposure": {
+        "below_bound": 0,
+        "above_bound": 0
+      }
+    }
+  },
+  "structural_validation_passed": true,
+  "candidate_checks_passed": true,
+  "acceptance_issues": [],
+  "requires_researcher_approval": true,
+  "warnings": [
+    "Historical Date UTC and wind knots assumed from repository convention; confirm provenance.",
+    "Zero/nonpositive wind and invalid records excluded, not interpreted as observed calm.",
+    "Danas wind agency/cadence may differ from historical source; case study is not a fourth training dataset.",
+    "Static coastal score and meteorological perturbation are synthetic label inputs, not quantum noise.",
+    "Normal graph uses fixed radial edges; existing three switchable edges retained as normally open, not full electrical feasibility.",
+    "Class balance audited after label-blind partition allocation; no balancing or label fabrication.",
+    "Do not feed target timestamps, risk_score, IDs, labels or split metadata into the model."
+  ],
+  "files_sha256": {
+    "config.json": "dce697c976d1d0d8113a745f59eb44028e23ced1a242c26990935ff11d63615d",
+    "danas.npz": "b16323a81ffd034ab6e3f705a6743312f5cbd8db1ca6b66bb488763ee20e6a9e",
+    "danas_label_audit.npz": "8306b4684c0836604a1c244d2b6dc652362a155fe7b536a21ebbf6d1f8228bfa",
+    "danas_row_features.csv": "f8cf95477bab65910b9fdf0bf6f51153588a2838f229bd0fb74476baa45fb511",
+    "danas_snapshots.csv": "cc59a982d9866d72236f7db8f6bce308914cf2fd8fe05f61fb9872fe12b55371",
+    "event_audit.csv": "5c1925dc14d8c03c87b1a4a696ccb4db1ff939ffdcb94090e4d68aee6d869daa",
+    "grid_branches.csv": "f0527a04c69d7eb83498682538005ad1910e49124d15f5deadf1ac045ad8c889",
+    "grid_buses.csv": "774353449b89a0fc07851df09f652278c3acc149f49b7618d82151e355d01908",
+    "historical.npz": "ef4a90ac106f56be6ea344271dfdc5110fa3551f949c9d5d25a085c17d62a6fb",
+    "historical_label_audit.npz": "ca655ca65d06e2359193bfeba563f07a1e2fc46c27b87e7c2f0b19f06b1ab0ee",
+    "historical_row_features.csv": "b91b1f8f9a85ffa4e2cfab1e0822b40a62b5944200be362f6bd22541c8aa93f3",
+    "historical_snapshots.csv": "a50169fab07528d0d0008027683c3ee480e5e82182d57bd5c69a9debe27ae351",
+    "partition_audit.csv": "2d39ccbb8b45c24e86434d1bab5f358734a1c9555cbe9e3b5ca42b655ac1f5d5",
+    "partition_manifest.json": "a56e1695a4d6f34536d058268532d2ff6407aaa55bd351e2eec6680efd96cf45",
+    "source_audit.json": "74f0809e7c2b790ca98c900ef16f9d9330879631c04e71077a621c9c42448b55"
+  },
+  "dataset_id": "e0c39b5f8df04e22a5056dad88b2f369cabb88d94afff36b077e194c7bf39c5d"
+}

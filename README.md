@@ -92,8 +92,10 @@ python -m scripts.prepare_phase2 --verify artifacts/phase2/candidate-v2
 The original CI candidate v1 (threshold 0.45; 1,047 historical and 11 independent
 Danas snapshots) passed full checksum verification. Its exact audit is retained in
 [Phase 2 CI evidence](docs/validation/phase2/ci-candidate-v1/manifest.json).
-At researcher request candidate v2 uses threshold 0.40; it must be regenerated
-in a new directory, retaining the same event split. The candidate includes four physical and radian features, four consecutive
+At researcher request candidate v2 uses threshold 0.40; CI generation and
+verification passed with the exact same whole-event split. See the
+[v2 candidate audit](docs/validation/phase2/ci-candidate-v2/manifest.json).
+Regenerate in a new workstation directory before Gate 3. The candidate includes four physical and radian features, four consecutive
 three-hour observations, a six-hour synthetic vulnerability target, immutable
 whole-storm train/validation/calibration/test assignments, and separately
 stored Danas case-study data. The raw files are never changed. A candidate

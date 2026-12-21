@@ -258,5 +258,45 @@ training. Candidate v2 changes only the label threshold, with a regression
 asserting equal features, risk scores, split mapping and monotone label
 changes. The real Danas source check yields 159 positives of 363 (43.80%)
 with v2, versus 136 (37.47%) previously. Bus 18's always-positive static
-floor is disclosed above. Full historical v2 CI regeneration and workstation
-replication must pass before Gate 3; no final training permitted.
+floor is disclosed above. Full historical v2 CI regeneration has now passed (see below). Workstation
+v2 replication and inspection of manifests remain required before Gate 3;
+no final training permitted.
+
+
+## Revised candidate v2 full historical CI validation (threshold 0.40)
+
+[BarbeQ Validation run 50758836478](https://github.com/diem-john/Quantum-Triad/actions/runs/50758836478)
+on implementation commit `2602a3971cee0e339e797c355940438bfea0c971` passed
+all three jobs: core, reference (54/54 tests), Phase 2 (14/14 tests and
+full candidate build/verify). Reviewed compact evidence is preserved in
+[ci-candidate-v2](validation/phase2/ci-candidate-v2/manifest.json); every
+non-manifest audit file matches its manifest checksum.
+
+Candidate v2 ID:
+`e0c39b5f8df04e22a5056dad88b2f369cabb88d94afff36b077e194c7bf39c5d`.
+
+| Partition | Storms | Snapshots | Labels | Positive at 0.45 (v1) | Positive at 0.40 (v2) | v2 positive rate |
+|---|---:|---:|---:|---:|---:|---:|
+| Train | 82 | 665 | 21,945 | 3,207 | 4,310 | 19.64% |
+| Validation | 21 | 143 | 4,719 | 615 | 875 | 18.54% |
+| Calibration | 14 | 83 | 2,739 | 181 | 322 | 11.76% |
+| Test | 20 | 156 | 5,148 | 658 | 966 | 18.76% |
+| Total historical | 137 | 1,047 | 34,551 | 4,661 | 6,473 | 18.73% |
+| Independent Danas | 1 | 11 | 363 | 136 | 159 | 43.80% |
+
+CI v1/v2 comparison: the configuration differs only at risk_threshold;
+both source SHA-256 hashes, source audit, exact partition manifest,
+historical/Danas snapshot metadata CSVs, grid CSVs, and feature clipping
+counts agree. The audit rates at 0.38 and 0.45 also agree. The compressed
+label-audit NPZ byte hashes differ across CI runs (full binary arrays
+were not uploaded), so byte-level score/feature identity across those
+runners is not established by aggregate agreement. The new unit regression
+checks array equality on identical inputs within one process. On the
+workstation, compare the v1 and v2 actual feature/risk arrays and confirm
+the v2 labels equal score >= 0.40 before freezing v2. Do not infer a model
+performance benefit merely from higher positive prevalence.
+
+Both classes remain present in each historical partition. The original
+v1 and revised v2 candidates are separate; only v2 is proposed for Gate 3.
+Source documentation assumptions and the Bus 18 static risk floor require
+researcher acknowledgment. No final models have been trained.
