@@ -1,0 +1,198 @@
+{
+  "ideal": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "depol1_0.001": {
+    "depol1": 0.001,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "depol1_0.005": {
+    "depol1": 0.005,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "depol1_0.01": {
+    "depol1": 0.01,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "depol1_0.02": {
+    "depol1": 0.02,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "depol1_0.05": {
+    "depol1": 0.05,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "depol2_0.001": {
+    "depol1": 0.0,
+    "depol2": 0.001,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "depol2_0.005": {
+    "depol1": 0.0,
+    "depol2": 0.005,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "depol2_0.01": {
+    "depol1": 0.0,
+    "depol2": 0.01,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "depol2_0.02": {
+    "depol1": 0.0,
+    "depol2": 0.02,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "depol2_0.05": {
+    "depol1": 0.0,
+    "depol2": 0.05,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "amplitude_0.001": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.001,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "amplitude_0.005": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.005,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "amplitude_0.01": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.01,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "amplitude_0.02": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.02,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "amplitude_0.05": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.05,
+    "phase": 0.0,
+    "readout": 0.0
+  },
+  "phase_0.001": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.001,
+    "readout": 0.0
+  },
+  "phase_0.005": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.005,
+    "readout": 0.0
+  },
+  "phase_0.01": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.01,
+    "readout": 0.0
+  },
+  "phase_0.02": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.02,
+    "readout": 0.0
+  },
+  "phase_0.05": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.05,
+    "readout": 0.0
+  },
+  "readout_0.001": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.001
+  },
+  "readout_0.005": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.005
+  },
+  "readout_0.01": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.01
+  },
+  "readout_0.02": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.02
+  },
+  "readout_0.05": {
+    "depol1": 0.0,
+    "depol2": 0.0,
+    "amplitude": 0.0,
+    "phase": 0.0,
+    "readout": 0.05
+  },
+  "mild": {
+    "depol1": 0.001,
+    "depol2": 0.005,
+    "amplitude": 0.001,
+    "phase": 0.001,
+    "readout": 0.005
+  },
+  "moderate": {
+    "depol1": 0.005,
+    "depol2": 0.02,
+    "amplitude": 0.005,
+    "phase": 0.005,
+    "readout": 0.02
+  }
+}

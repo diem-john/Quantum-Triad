@@ -1,0 +1,26 @@
+{
+  "gate": "8B",
+  "status": "approved",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "phase8a_archive_index_sha256": "7321edcd9ef6bcfa5b09a5379ed0321e7e58b84b0849cc46c6ca141fb4d7002c",
+  "phase8a_summary_manifest_sha256": "53533b3e91741ad0c5c4d727c6ab4ff8f419851b3d0524e1dff26fd69e9d5c5c",
+  "phase8a_pilot_manifest_sha256": "7ba30e86d530a7b378e6aec73d407cc91ad37892049835724db0673111f004ed",
+  "phase8a_run_manifest_sha256": {
+    "42": "bd70c40efaa38bd45d1528fb69cdc69f8ab616e591376382732edd05372d7700",
+    "43": "13d6f8944da6e8ec7dc4d2f812b5285e16d4ed371a5318bb670fc0205b796fc7",
+    "44": "fe9c867f9cec96924c38618ad4efa406d7a34e1c1cd52a9c3713df7da6896fe2"
+  },
+  "phase5c_summary_manifest_sha256": "51a91debfef3f6dd6639c2a54dd866a4a55586b61198c0b477b425ae42781cae",
+  "phase5c_cache_manifest_sha256": "56c34597fa6b4d23bbb51665c5fbe1d0ae426720ac5a7f6e07985ef5bc3f0aa5",
+  "phase5c_run_manifest_sha256": {
+    "42": "cfee03db3a4a5a081c4a98d0dcc4f134639a55b1c6fb16eb0165bdc0cfbe61e6",
+    "43": "d9fa26afe8bcbea5c6cc8f3f1a747f08b9079de4006d059689113cb32fee75a0",
+    "44": "0de9b1270cd8eb9057b2cc4d090d05d39290508aab1a480de7ea53ae932e4bf1"
+  },
+  "exact_profiles": 5,
+  "shot_conditions": 12,
+  "expected_model_condition_seed_runs": 153,
+  "max_projected_serial_seconds": 3600,
+  "risk_threshold": 0.43,
+  "scope": "frozen Phase 5C B32, angle+B32, angle+A+B32; validation only, no retraining, recalibration, threshold selection, held-out predictions"
+}

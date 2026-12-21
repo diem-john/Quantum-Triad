@@ -1,0 +1,90 @@
+{
+  "target": "nvidia",
+  "cudaq_version": "CUDA-Q Version 0.16.0 (https://github.com/NVIDIA/cuda-quantum 9ceceba030d737655f8a4fb15fadbc3bdee6f30d)",
+  "model": "toy channel tests; no data or model predictions",
+  "shots": 20000,
+  "error_probability": 0.05,
+  "absolute_tolerance": 0.015,
+  "results": [
+    {
+      "channel": "depol1",
+      "expected_probability": 0.9666666666666667,
+      "operation": "x",
+      "num_controls": 0,
+      "observed_probability": 0.9682,
+      "seconds": 0.1814640057273209,
+      "passed": true
+    },
+    {
+      "channel": "amplitude",
+      "expected_probability": 0.95,
+      "operation": "x",
+      "num_controls": 0,
+      "passed": false,
+      "error": "ValueError: Invalid dense matrix task size."
+    },
+    {
+      "channel": "phase",
+      "expected_probability": 0.95,
+      "operation": "ry",
+      "num_controls": 0,
+      "observed_probability": 0.95105,
+      "seconds": 0.033188972156494856,
+      "passed": true
+    },
+    {
+      "channel": "bitflip",
+      "expected_probability": 0.95,
+      "operation": "x",
+      "num_controls": 0,
+      "observed_probability": 0.95245,
+      "seconds": 0.004650854971259832,
+      "passed": true
+    },
+    {
+      "channel": "depol2",
+      "expected_probability": 0.96,
+      "operation": "x",
+      "num_controls": 1,
+      "observed_probability": 0.959,
+      "seconds": 0.040188437793403864,
+      "passed": true
+    }
+  ],
+  "available_targets": [
+    "Target value-semantics-test\n\tsimulator=qpp\n\tplatform=default\n\tdescription=Compiler test target that leaves kernels in value semantics\n\tprecision=fp32\n",
+    "Target tii\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for TII.\n\tprecision=fp32\nSupported Arguments:\n  - api-key (API key for TII.)\n  - url (Specify TII API server URL.)\n  - version (Qibo version running on the TII server.)\n  - device (Specify the TII quantum device to use.)\n  - project (Specify the TII project to use.)\n  - verbatim (Whether to let the client hang until server results are ready or not. Defaults to false.)\n",
+    "Target tensornet-mps\n\tsimulator=tensornet_mps\n\tplatform=default\n\tdescription=cutensornet simulator backend target based on matrix product state representation\n\tprecision=fp64\nSupported Arguments:\n  - option (Specify the target options as a comma-separated list.\nSupported options are 'fp32', 'fp64')\n",
+    "Target nvidia-fp64\n\tsimulator=custatevec_fp64\n\tplatform=default\n\tdescription=The NVIDIA FP64 Target provides a simulated QPU via single-GPU cuStateVec integration on FP64 types.\n\tprecision=fp64\n",
+    "Target nvidia\n\tsimulator=custatevec_fp32\n\tplatform=default\n\tdescription=The NVIDIA Target provides a simulated QPU via cuStateVec (state-vector simulation) integration.\n\tprecision=fp32\nSupported Arguments:\n  - option (Specify the target options as a comma-separated list.\nSupported options are 'fp32', 'fp64', 'mgpu', 'mqpu'.\nFor example, the 'fp32,mgpu' option combination will activate multi-GPU distribution with single-precision. Not all option combinations are supported.)\n",
+    "Target scaleway\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for Scaleway Quantum-as-a-Service.\n\tprecision=fp32\nSupported Arguments:\n  - url (Scaleway API URL.)\n  - machine (Specify the target machine to run the job.)\n  - project-id (Your Scaleway project ID.)\n  - secret-key (Your Scaleway secret key.)\n  - deduplication-id (Temporal deduplication string to identify QPU sessions and keep the same session between runs or clients.)\n  - max-duration (Maximum duration of the QPU session before being terminated.)\n  - max-idle-duration (Maximum idle duration of the QPU session after any activity.)\n",
+    "Target fermioniq\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for Fermioniq.\n\tprecision=fp32\nSupported Arguments:\n  - remote-config (Specify the Fermioniq Remote Configuration.)\n  - project-id (Specify the project.)\n  - bond-dim (Specify bond-dimension. Applies to all circuits.)\n",
+    "Target density-matrix-cpu\n\tsimulator=dm\n\tplatform=default\n\tdescription=The Density Matrix CPU Target provides a simulated QPU via OpenMP-enabled, CPU-only density matrix emulation.\n\tprecision=fp64\n",
+    "Target dynamics\n\tsimulator=dynamics\n\tplatform=mqpu\n\tdescription=Dynamics simulation backend\n\tprecision=fp64\n",
+    "Target quantinuum\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for Quantinuum.\n\tprecision=fp32\nSupported Arguments:\n  - url (Specify the URL.)\n  - machine (Specify QPU.)\n  - project (Specify the Nexus project name or ID.)\n  - credentials (Specify the path to the credentials file.)\n  - max-cost (Specify the max HQC cost for a job submission.)\n  - max-qubits (Specify the maximum number of qubits for a job submission.)\n  - noisy-simulation (Enable/disable noisy simulation if using the emulator device.)\n  - extra-payload-provider (Specify the extra payload provider if any.)\n  - simulator (If machine is a simulator, the type of simulator to use.)\n",
+    "Target compiler-bench-nisq\n\tsimulator=qpp\n\tplatform=default\n\tdescription=CZ-basis decomposition with optional SABRE routing for compiler benchmarking\n\tprecision=fp32\nSupported Arguments:\n  - device (Device topology for SABRE routing (e.g., path(5), grid(3,3), file(/path/to/topo.txt)). Defaults to bypass (no routing).)\n",
+    "Target anyon\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for Anyon.\n\tprecision=fp32\nSupported Arguments:\n  - url (Specify the URL.)\n  - machine (Specify QPU.)\n",
+    "Target tensornet\n\tsimulator=tensornet\n\tplatform=default\n\tdescription=cutensornet simulator backend target based on full tensor network contraction\n\tprecision=fp64\nSupported Arguments:\n  - option (Specify the target options as a comma-separated list.\nSupported options are 'fp32', 'fp64')\n",
+    "Target nvidia-mqpu-mps\n\tsimulator=tensornet_mps\n\tplatform=mqpu\n\tdescription=The NVIDIA MQPU Target provides a simulated QPU for every available CUDA GPU on the underlying system. Each QPU is simulated via cuTensorNet MPS. This target enables asynchronous parallel execution of quantum kernel tasks.\n\tprecision=fp64\n",
+    "Target orca-photonics\n\tsimulator=\n\tplatform=default\n\tdescription=Photonics simulator\n\tprecision=fp32\n",
+    "Target compiler-bench-ftqc-clifford-t\n\tsimulator=qpp\n\tplatform=default\n\tdescription=Post-rotation-synthesis Clifford+T benchmark target for resource counting\n\tprecision=fp32\nSupported Arguments:\n  - epsilon (Per-rotation approximation tolerance. Defaults to 1e-10.)\n",
+    "Target nvidia-mgpu\n\tsimulator=nvidia_mgpu\n\tplatform=default\n\tdescription=The NVIDIA Target provides a simulated QPU via multi-node multi-GPU cuStateVec integration.\n\tprecision=fp64\n",
+    "Target compiler-bench-ftqc-logical\n\tsimulator=qpp\n\tplatform=default\n\tdescription=Logical FTQC benchmark target lowering to a pre-synthesis Clifford+T and rotation basis for resource counting\n\tprecision=fp32\nSupported Arguments:\n  - epsilon (Operator-norm tolerance for rewriting rotations near discrete Clifford+T angles. Defaults to zero (exact mode).)\n",
+    "Target ionq\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for IonQ.\n\tprecision=fp32\nSupported Arguments:\n  - machine (Specify the IonQ QPU.)\n  - noise-model (Specify the noise model for simulation.)\n  - debias (Specify debiasing.)\n  - sharpen (Specify sharpening.)\n",
+    "Target oqc\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for Oxford Quantum Circuits.\n\tprecision=fp32\nSupported Arguments:\n  - email (Specify user's email address.)\n  - url (Specify the URL.)\n  - machine (Specify QPU.)\n",
+    "Target braket\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for Amazon Braket.\n\tprecision=fp32\nSupported Arguments:\n  - machine (Specify the Amazon Braket QPU.)\n  - default_bucket (Specify a default S3 bucket for Amazon Braket results.)\n  - polling_interval_ms (Specify the polling interval (in milliseconds) for checking task completion status on Amazon Braket.)\n  - noise-model (Specify the noise model for simulation.)\n",
+    "Target nvidia-mqpu-fp64\n\tsimulator=custatevec_fp64\n\tplatform=mqpu\n\tdescription=The NVIDIA MQPU FP64 Target provides a simulated QPU for every available CUDA GPU on the underlying system. Each QPU is simulated via cuStateVec FP64.\n\tprecision=fp64\n",
+    "Target infleqtion\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for Infleqtion.\n\tprecision=fp32\nSupported Arguments:\n  - machine (Specify the Infleqtion backend to run on.)\n  - method (Specify the circuit execution type, either: dry-run (ideal simulation) or noise-sim (noisy-simulation).)\n",
+    "Target nvidia-mqpu\n\tsimulator=custatevec_fp32\n\tplatform=mqpu\n\tdescription=The NVIDIA MQPU Target provides a simulated QPU for every available CUDA GPU on the underlying system. Each QPU is simulated via cuStateVec FP32. This target enables asynchronous parallel execution of quantum kernel tasks.\n\tprecision=fp32\n",
+    "Target qpp-cpu\n\tsimulator=qpp\n\tplatform=default\n\tdescription=QPP-based CPU-only backend target\n\tprecision=fp64\n",
+    "Target opt-test\n\tsimulator=custatevec_fp32\n\tplatform=default\n\tdescription=Compiler Optimization Test Target\n\tprecision=fp32\nSupported Arguments:\n  - option (Specify the target options as a comma-separated list.\nSupported options are 'dep-analysis, 'fp32', 'fp64', 'qpp'.\nFor example, the 'dep-analysis,fp32' option combination will activate single-precision simulation with the dep-analysis passes. Not all option combinations are supported.)\n",
+    "Target orca\n\tsimulator=\n\tplatform=mqpu\n\tdescription=CUDA-Q target for Orca.\n\tprecision=fp32\nSupported Arguments:\n  - url (Specify URL.)\n  - machine (Specify the Orca QPU.)\n",
+    "Target pasqal\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for pasqal.\n\tprecision=fp32\nSupported Arguments:\n  - machine (Specify Pasqal execution mode or machine. Use qrmi to route via QRMI, or use direct Pasqal machines like FRESNEL / EMU_MPS / EMU_FREE.)\n",
+    "Target qbraid\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for qBraid.\n\tprecision=fp32\nSupported Arguments:\n  - machine (Specify the qBraid QPU.)\n  - api_key (Specify the qBraid API key.)\n",
+    "Target quantum_machines\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for Quantum Machines.\n\tprecision=fp32\nSupported Arguments:\n  - url (Specify Quantum Machine base server url.)\n  - executor (Specify the executor to run. Default is mock)\n  - qubit_mapping_mode ('local_file': manually edited file located at <>, 'local_get_latest': use the local SABRE mapping algorithm, get the latest qpu config from the backend, 'backend': assign qubits in the backend, as part of the compilation process. Default is 'local_get_latest'.)\n  - api_key (An API key to access the Qoperator server)\n  - api_key_file (Path to a file containing an API key to access the Qoperator server)\n  - simulator_duration (The duration of simulation. Relevant only if the executor is set to 'simulator'.)\n  - extra-payload-provider (Specify the extra payload provider if any.)\n",
+    "Target quera\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for QuEra.\n\tprecision=fp32\nSupported Arguments:\n  - machine (Specify the QuEra QPU.)\n  - default_bucket (Specify a default S3 bucket for QuEra results.)\n",
+    "Target iqm\n\tsimulator=\n\tplatform=default\n\tdescription=CUDA-Q target for IQM.\n\tprecision=fp32\nSupported Arguments:\n  - server-url (Specify URL.)\n",
+    "Target stim\n\tsimulator=stim\n\tplatform=default\n\tdescription=Stim-based CPU-only backend target\n\tprecision=fp64\n"
+  ],
+  "all_passed": false
+}

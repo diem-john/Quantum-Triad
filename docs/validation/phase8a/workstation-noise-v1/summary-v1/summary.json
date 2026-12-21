@@ -1,0 +1,96 @@
+{
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "complete": true,
+  "expected_model_condition_seed_runs": 312,
+  "observed_model_condition_seed_runs": 312,
+  "policy_rows": 624,
+  "storm_rows": 13104,
+  "cases_per_seed": 52,
+  "exact_profiles": 28,
+  "shot_conditions": 24,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "models": [
+    "qstgnn_angle_a__all__fixed",
+    "qstgnn_angle_a__all__bo"
+  ],
+  "shot_replicates_averaged_within_seed": true,
+  "thresholds_frozen": true,
+  "heldout_model_predictions_generated": false,
+  "strongest_phase5d_fixed_classical": "stgnn_rbf32__all__fixed",
+  "matched_controls": [
+    "stgnn_angle_sine__all__fixed",
+    "stgnn_angle_sine__all__bo"
+  ],
+  "run_provenance": [
+    {
+      "seed": 42,
+      "run_manifest_sha256": "bd70c40efaa38bd45d1528fb69cdc69f8ab616e591376382732edd05372d7700",
+      "ideal": {
+        "qstgnn_angle_a__all__fixed": {
+          "score_max_abs_error": 1.1102230246251565e-16,
+          "ap_max_abs_error": 0.0,
+          "boundary_disagreements": {
+            "default": 0,
+            "validation_selected": 0
+          }
+        },
+        "qstgnn_angle_a__all__bo": {
+          "score_max_abs_error": 1.1102230246251565e-16,
+          "ap_max_abs_error": 0.0,
+          "boundary_disagreements": {
+            "default": 0,
+            "validation_selected": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "run_manifest_sha256": "13d6f8944da6e8ec7dc4d2f812b5285e16d4ed371a5318bb670fc0205b796fc7",
+      "ideal": {
+        "qstgnn_angle_a__all__fixed": {
+          "score_max_abs_error": 1.1102230246251565e-16,
+          "ap_max_abs_error": 0.0,
+          "boundary_disagreements": {
+            "default": 0,
+            "validation_selected": 0
+          }
+        },
+        "qstgnn_angle_a__all__bo": {
+          "score_max_abs_error": 1.1102230246251565e-16,
+          "ap_max_abs_error": 0.0,
+          "boundary_disagreements": {
+            "default": 0,
+            "validation_selected": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "run_manifest_sha256": "fe9c867f9cec96924c38618ad4efa406d7a34e1c1cd52a9c3713df7da6896fe2",
+      "ideal": {
+        "qstgnn_angle_a__all__fixed": {
+          "score_max_abs_error": 1.1102230246251565e-16,
+          "ap_max_abs_error": 0.0,
+          "boundary_disagreements": {
+            "default": 0,
+            "validation_selected": 0
+          }
+        },
+        "qstgnn_angle_a__all__bo": {
+          "score_max_abs_error": 1.1102230246251565e-16,
+          "ap_max_abs_error": 0.0,
+          "boundary_disagreements": {
+            "default": 0,
+            "validation_selected": 0
+          }
+        }
+      }
+    }
+  ]
+}
