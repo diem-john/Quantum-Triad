@@ -72,3 +72,37 @@ def test_pooled_pipeline_synthetic(monkeypatch):
     result=r.pooled(data["A"],data["B"],(None,),(None,),(None,)*4,{}, {},val,bus)
     assert len(result)==len(r.comparisons())*len(r.BOOT_CASES)*2
     assert set(result.storms)=={21} and (result.valid_bootstrap_draws==16).all()
+
+
+def test_selection_manifest_preserves_every_original_threshold(tmp_path):
+    import json
+    from scripts import run_phase8c as r
+    from src.phase2_data import sha256_file
+    roster=[r.AF,r.ABO,*r.CONTROLS5D]
+    rows=[];digests={}
+    for seed in r.SEEDS:
+        folder=tmp_path/"runs"/f"s{seed}";folder.mkdir(parents=True)
+        m={"file_sha256":{f"models/{name}/model.pt":f"fixture-{seed}-{name}" for name in roster}}
+        p=folder/"run_manifest.json";p.write_text(json.dumps(m))
+        digests[str(seed)]=sha256_file(p)
+        for i,name in enumerate(roster):
+            rows.extend([{"seed":seed,"model":name,"policy":"default","threshold":.5},
+                         {"seed":seed,"model":name,"policy":"validation_selected","threshold":.61+seed/1000+i/100}])
+    folder=tmp_path/"summary-v1";folder.mkdir()
+    p=folder/"per_seed_validation_metrics.csv"
+    refs=pd.DataFrame(rows);refs.to_csv(p,index=False)
+    prior={"phase5d_run_manifest_sha256":digests}
+    result=r.build_selection(tmp_path,prior)
+    assert result["retained_candidates"]==roster
+    assert not result["calibration_authorized"] and not result["heldout_authorized"]
+    for seed in r.SEEDS:
+        for i,name in enumerate(roster):
+            record=result["sources"][str(seed)][name]
+            assert record["threshold"]==pytest.approx(.61+seed/1000+i/100)
+            assert record["checkpoint_sha256"]==f"fixture-{seed}-{name}"
+    refs.iloc[:-1].to_csv(p,index=False)
+    with pytest.raises(ValueError,match="roster mismatch"):
+        r.build_selection(tmp_path,prior)
+    pd.concat([refs,refs.iloc[[-1]]],ignore_index=True).to_csv(p,index=False)
+    with pytest.raises(ValueError):
+        r.build_selection(tmp_path,prior)

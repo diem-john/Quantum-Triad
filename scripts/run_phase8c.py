@@ -140,6 +140,31 @@ def pooled(a,b,c,d,roots,gate,prior,val,bus):
                     storms=len(storms),**interval(delta[0],delta[1:])))
     return pd.DataFrame(out)
 
+def build_selection(phase5d,prior):
+    """Bind each approved candidate/seed to its original frozen threshold and checkpoint."""
+    refs=csv(phase5d/"summary-v1/per_seed_validation_metrics.csv")
+    roster=[AF,ABO,*CONTROLS5D]
+    selected=refs[(refs.policy=="validation_selected") & refs.model.isin(roster)]
+    index=selected.set_index(["seed","model"],verify_integrity=True)
+    expected={(seed,name) for seed in SEEDS for name in roster}
+    if set(index.index)!=expected:
+        raise ValueError("Frozen candidate/seed threshold roster mismatch")
+    sources={}
+    for seed in SEEDS:
+        m=checked(phase5d/"runs"/f"s{seed}/run_manifest.json",prior["phase5d_run_manifest_sha256"][str(seed)])
+        sources[str(seed)]={}
+        for name in roster:
+            threshold=float(index.loc[(seed,name),"threshold"])
+            if not np.isfinite(threshold):
+                raise ValueError("Nonfinite frozen candidate threshold")
+            sources[str(seed)][name]=dict(
+                checkpoint_sha256=m["file_sha256"][f"models/{name}/model.pt"],
+                threshold=threshold)
+    return dict(primary_pooled_AP_candidate=ABO,secondary_lower_capacity_candidate=AF,
+        classical_controls=list(CONTROLS5D),retained_candidates=roster,
+        reason="approved validation-only roster; pooled and equal-storm endpoints both retained; no threshold or architecture retuning",
+        sources=sources,calibration_authorized=False,heldout_authorized=False)
+
 def run(args):
     start=perf_counter();git=clean_commit();parts,_,bus,identity,prior,_,_=context(args.dataset)
     gate=read_json(GATE);old=read_json(ROOT/"configs/approved_phase8a.json")
@@ -170,19 +195,7 @@ def run(args):
         for name,frame in (("per_seed_metrics",seed),("condition_summary",agg),("macro_storm_paired",macro),("pooled_storm_bootstrap",boot),
             ("reported_inference_seconds",resources),("reported_phase5d_fit_resources",fit),("reported_feature_resources",feat)):
             frame.to_csv(out/f"{name}.csv",index=False)
-        # Keep both representatives. BO leads pooled validation AP, fixed is lower-capacity
-        # and is retained because equal-storm ranking is a separate endpoint.
-        refs=csv(args.phase5d/"summary-v1/per_seed_validation_metrics.csv")
-        roster=[AF,ABO,*CONTROLS5D]
-        sources={}
-        for s in SEEDS:
-            m=read_json(args.phase5d/"runs"/f"s{s}/run_manifest.json")
-            sources[str(s)]={n:dict(checkpoint_sha256=m["file_sha256"][f"models/{n}/model.pt"],
-                threshold=float(refs.query("model==@n and seed==@s and policy=='validation_selected'").iloc[0].threshold))
-                for n in roster}
-        selection=dict(primary_pooled_AP_candidate=ABO,secondary_lower_capacity_candidate=AF,classical_controls=list(CONTROLS5D),
-            retained_candidates=roster,reason="approved validation-only roster; pooled and equal-storm endpoints both retained; no threshold or architecture retuning",
-            sources=sources,calibration_authorized=False,heldout_authorized=False)
+        selection=build_selection(args.phase5d,prior)
         write_json(out/"selection.json",selection)
         s=dict(complete=True,dataset_id=identity["dataset_id"],expected_noise_evaluations=465,
             macro_comparisons=len(macro),pooled_comparisons=len(boot),bootstrap_draws=N_BOOT,
