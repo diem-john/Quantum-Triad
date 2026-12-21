@@ -163,3 +163,15 @@ The former root ablation.py and orig_app.py entries deliberately stop rather
 than load unsupported legacy code or create dummy metrics. Their exact
 original source remains in legacy/. The app and core code will be further
 split into independently testable modules in later phases.
+
+## Phase 5C: fixed ideal graph augmentation (current stage)
+
+Phase 3 (30 model-seed fits) and Phase 4 (15 paired model-seed fits) completed.
+[Phase 5B](docs/PHASE_5B_CIRCUIT_SCREEN.md) completed 840 training-fold fits
+and nine CUDA-Q GPU parity checks. Gate 5C is approved for 13 fixed graph
+conditions × three seeds (39 fits) using the selected interacting A/B maps,
+matched classical controls and a common full-training 32-landmark bank.
+See [execution and review instructions](docs/PHASE_5C_GRAPH_AUGMENTATION.md).
+Use the frozen 0.43 dataset. Calibration, test, Danas, noise, CGWO/BO and
+CTQW are not authorized in this stage. Do not claim quantum advantage from
+training-only screening or validation model-selection metrics.

@@ -1,0 +1,12 @@
+{
+  "gate": "5C",
+  "status": "approved",
+  "approved_date_taipei": "2026-12-21",
+  "approval_evidence": "Researcher replied Proceed with the recommendations after the accepted Phase 5B results and explicit 13-condition Gate 5C proposal.",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "phase5b_report_commit": "b66ef1c1d64445b8233aa068589f19ba8386334a",
+  "phase5b_screen_manifest_sha256": "7edda0fa03bb1097f4462971493078324878579ca46e23f4d882ddb6098cd764",
+  "phase5b_parity_manifest_sha256": "9f9100884d00208e41f83b0bdc7cc11df68fdbef6b29cacf6e9bcc5f6e864455",
+  "expected_model_seed_runs": 39,
+  "scope": "Fixed ideal graph feature augmentation and matched controls on frozen train/validation only. No calibration, held-out test/Danas predictions, re-screening, CGWO, BO, noise or CTQW."
+}

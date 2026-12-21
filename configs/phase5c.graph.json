@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "phase": "5C",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "candidates": {
+    "a": {
+      "family": "a_quantum",
+      "span": "half",
+      "axis": "RX",
+      "depth": 2,
+      "reupload": true,
+      "id": "aq_half_rx_d2_reupload"
+    },
+    "sine": {
+      "family": "a_control",
+      "span": "half",
+      "kind": "sin",
+      "id": "ac_half_sin"
+    },
+    "b32": {
+      "family": "b_quantum",
+      "strategy": "coverage",
+      "span": "half",
+      "coupling": 0.25,
+      "landmarks": 32,
+      "id": "bq_half_zz0.25_coverage_l32"
+    },
+    "product32": {
+      "family": "b_quantum",
+      "strategy": "coverage",
+      "span": "half",
+      "coupling": 0.0,
+      "landmarks": 32,
+      "id": "bq_half_zz0_coverage_l32"
+    },
+    "rbf32": {
+      "family": "b_control",
+      "strategy": "coverage",
+      "gamma": 0.03125,
+      "landmarks": 32,
+      "id": "bc_gamma0.03125_coverage_l32"
+    },
+    "rbf16": {
+      "family": "b_control",
+      "strategy": "coverage",
+      "gamma": 0.03125,
+      "landmarks": 16,
+      "id": "bc_gamma0.03125_coverage_l16"
+    }
+  },
+  "models": {
+    "stgnn_angle": [
+      "angle"
+    ],
+    "qstgnn_b32": [
+      "b32"
+    ],
+    "stgnn_rbf32": [
+      "rbf32"
+    ],
+    "stgnn_product32": [
+      "product32"
+    ],
+    "stgnn_rbf16": [
+      "rbf16"
+    ],
+    "qstgnn_angle_b32": [
+      "angle",
+      "b32"
+    ],
+    "stgnn_angle_rbf32": [
+      "angle",
+      "rbf32"
+    ],
+    "stgnn_angle_product32": [
+      "angle",
+      "product32"
+    ],
+    "stgnn_angle_rbf16": [
+      "angle",
+      "rbf16"
+    ],
+    "qstgnn_angle_a": [
+      "angle",
+      "a"
+    ],
+    "stgnn_angle_sine": [
+      "angle",
+      "sine"
+    ],
+    "qstgnn_angle_ab32": [
+      "angle",
+      "a",
+      "b32"
+    ],
+    "stgnn_angle_sine_rbf32": [
+      "angle",
+      "sine",
+      "rbf32"
+    ]
+  },
+  "pairs": [
+    [
+      "qstgnn_b32",
+      "stgnn_rbf32"
+    ],
+    [
+      "qstgnn_b32",
+      "stgnn_product32"
+    ],
+    [
+      "qstgnn_b32",
+      "stgnn_rbf16"
+    ],
+    [
+      "qstgnn_angle_b32",
+      "stgnn_angle_rbf32"
+    ],
+    [
+      "qstgnn_angle_b32",
+      "stgnn_angle_product32"
+    ],
+    [
+      "qstgnn_angle_b32",
+      "stgnn_angle_rbf16"
+    ],
+    [
+      "qstgnn_angle_b32",
+      "stgnn_angle"
+    ],
+    [
+      "qstgnn_angle_a",
+      "stgnn_angle_sine"
+    ],
+    [
+      "qstgnn_angle_a",
+      "stgnn_angle"
+    ],
+    [
+      "qstgnn_angle_ab32",
+      "stgnn_angle_sine_rbf32"
+    ],
+    [
+      "qstgnn_angle_ab32",
+      "qstgnn_angle_b32"
+    ],
+    [
+      "qstgnn_angle_ab32",
+      "stgnn_angle"
+    ]
+  ],
+  "parity_rows": 12,
+  "parity_atol": 1e-05,
+  "feature_engine": "independent_exact_numpy",
+  "noise": "none",
+  "shots": null,
+  "fusion": "direct_channel_concatenation",
+  "landmark_strategy": "coverage",
+  "risk_threshold": 0.43
+}

@@ -271,3 +271,7 @@ training. Do not treat the already-used validation partition as an
 independent final test. Retain all positive and negative results and
 stop for review. Calibration and held-out predictions, noise/shot
 robustness, CGWO/BO and CTQW are later separately approved work.
+
+### Gate 5C authorization recorded
+
+The researcher subsequently approved the recommendations. See [Gate 5C approval](../configs/approved_phase5c.json) and the [Phase 5C implementation and workstation procedure](PHASE_5C_GRAPH_AUGMENTATION.md). The original 5B report and selection evidence remain unchanged.
