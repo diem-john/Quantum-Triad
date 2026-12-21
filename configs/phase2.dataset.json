@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "source_assumptions": {
+    "historical_timestamp_timezone": "UTC",
+    "historical_wind_unit": "knots",
+    "zero_historical_wind_policy": "exclude_as_ambiguous",
+    "danas_timestamp_timezone": "UTC",
+    "danas_wind_unit": "knots"
+  },
+  "cadence_hours": 3,
+  "lookback_steps": 4,
+  "forecast_horizon_steps": 2,
+  "origin_region": {"lat_min": 21, "lat_max": 26, "lon_min": 118, "lon_max": 123},
+  "rankine_radius_km": 30,
+  "rankine_decay": 0.5,
+  "wind_knots_to_mps": 0.51444,
+  "risk_threshold": 0.45,
+  "coastal_weight": 0.40,
+  "fatigue_wind_mps": 17,
+  "fatigue_increment": 0.05,
+  "fatigue_cap": 0.30,
+  "label_wind_perturbation_sigma_mps": 3.0,
+  "feature_bounds": [[0, 70], [-20, 20], [0, 500], [0, 1]],
+  "partition_fractions": {"train": 0.60, "validation": 0.15, "calibration": 0.10, "test": 0.15},
+  "seed": 42
+}

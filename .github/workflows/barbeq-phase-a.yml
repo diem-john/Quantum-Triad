@@ -41,3 +41,30 @@ jobs:
           --data data/legacy/final_quantum_dataset.csv
           --output /tmp/qkn-approach-smoke.json
           --n-qubits 3 --layers 1 --max-samples 30
+  phase2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-core.txt
+      - run: python -m pytest tests/test_phase2_data.py -v -rs
+      - run: python -m scripts.prepare_phase2 --output-dir artifacts/phase2/ci-candidate
+      - run: python -m scripts.prepare_phase2 --verify artifacts/phase2/ci-candidate
+      - name: Retain compact audit evidence (not training tensors)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-candidate-audits
+          if-no-files-found: warn
+          path: |
+            artifacts/phase2/ci-candidate/manifest.json
+            artifacts/phase2/ci-candidate/source_audit.json
+            artifacts/phase2/ci-candidate/partition_manifest.json
+            artifacts/phase2/ci-candidate/partition_audit.csv
+            artifacts/phase2/ci-candidate/event_audit.csv
+            artifacts/phase2/ci-candidate/grid_buses.csv
+            artifacts/phase2/ci-candidate/grid_branches.csv
+            artifacts/phase2/ci-candidate/config.json

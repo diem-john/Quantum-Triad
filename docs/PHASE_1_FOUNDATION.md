@@ -4,7 +4,8 @@ Status: Phase 1 technical acceptance passed on 2026-12-21. Both GPU
 preflight profiles and both dependency checks passed on the workstation;
 reference tests 40/40 and CUDA-Q parity tests 8/8 passed. GitHub core and
 reference jobs passed. Approval Gate 2 was granted on 2026-12-21.
-Phase 2 implementation awaits researcher approval.
+Phase 2 implementation was subsequently approved on 2026-12-21; see
+[Phase 2 data preparation](PHASE_2_DATA_PREPARATION.md).
 
 ## Verified user preflight
 

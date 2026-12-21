@@ -77,6 +77,27 @@ python -m pytest tests/test_validation_audit.py tests/test_phase1_foundation.py 
 python -m scripts.preflight --profile core
 ```
 
+## Phase 2: dataset reconstruction (CPU only)
+
+Use the already validated reference environment. Do not train on or tune
+against the candidate until Gate 3 approval.
+
+```bash
+conda activate barbeq_final
+python -m pytest tests/test_phase2_data.py -v -rs
+python -m scripts.prepare_phase2 --output-dir artifacts/phase2/candidate-v1
+python -m scripts.prepare_phase2 --verify artifacts/phase2/candidate-v1
+```
+
+The candidate includes four physical and radian features, four consecutive
+three-hour observations, a six-hour synthetic vulnerability target, immutable
+whole-storm train/validation/calibration/test assignments, and separately
+stored Danas case-study data. The raw files are never changed. A candidate
+directory is never overwritten; use a fresh path for another run. See the
+[Phase 2 methodology and audit](docs/PHASE_2_DATA_PREPARATION.md) for all
+assumptions, output formats, and gate criteria. Legacy UI/benchmark
+experiments are not the final consumers of the frozen dataset.
+
 ## Repository organization
 
 - src/: maintained data/validation, graph, quantum, QCP and topology modules.
@@ -98,14 +119,16 @@ python -m experiments.compare_qkn_kernel --data data/legacy/final_quantum_datase
 ```
 
 Do not interpret this as an unseen-typhoon experiment. Phase 2 will regenerate
-data/processed/ with complete storm/snapshot/bus IDs and frozen partitions.
+a versioned candidate under artifacts/phase2/ with complete storm/snapshot/bus
+IDs and frozen partitions; data/processed/ remains reserved for later use.
 
 ## Research gates
 
 Phase 0 and Phase 1 technical validation completed (48/48 workstation
 tests passed, both dependency checks and GPU preflights passed). See
-[Phase 1 report](docs/PHASE_1_FOUNDATION.md). Phase 2 awaits researcher
-approval. No final training before the dataset/split approval. Phase 8 is
+[Phase 1 report](docs/PHASE_1_FOUNDATION.md). Phase 2 implementation approved on 2026-12-21; candidate data validation
+and Gate 3 dataset/split approval remain pending. No final training before
+that approval. Phase 8 is
 reserved for noise-channel, shot, noisy-kernel and noise-aware training
 experiments. Refer to the audit for the approved study scope.
 
