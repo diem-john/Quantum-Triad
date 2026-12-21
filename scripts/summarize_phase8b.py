@@ -32,8 +32,8 @@ def summarize(a):
     git=clean_commit();parts,_,bus,identity,gate,_,_=context(a.dataset)
     if a.output_dir.exists():raise FileExistsError(f"Refusing to overwrite: {a.output_dir}")
     pdigest=require_pilot(a.pilot,identity,git);val=parts["validation"]
-    reference=pd.read_csv(ARCHIVE5C/"summary-v1/per_seed_validation_metrics.csv").rename(columns={"decision_policy":"policy"})
-    a_reference=pd.read_csv(ARCHIVE/"summary-v1/per_seed_means.csv")
+    reference=pd.read_csv(ARCHIVE5C/"summary-v1/per_seed_validation_metrics.csv",float_precision="round_trip").rename(columns={"decision_policy":"policy"})
+    a_reference=pd.read_csv(ARCHIVE/"summary-v1/per_seed_means.csv",float_precision="round_trip")
     aq=a_reference.set_index(["model","policy","profile","shots","seed"])
     ref=reference.set_index(["model","seed","policy"])
     frames=[];storm_frames=[];stats=[];provenance=[]
@@ -47,9 +47,9 @@ def summarize(a):
             or m["prediction_partitions"]!=["validation"] or m["model_fit_performed"] or m["threshold_selection_performed"]
             or m["heldout_model_predictions_generated"] or set(m["original_ideal_replication"])!=set(MODELS)):
             raise ValueError("Sweep manifest provenance mismatch.")
-        f=pd.read_csv(path/"condition_metrics.csv")
-        st=pd.read_csv(path/"storm_metrics.csv")
-        fs=pd.read_csv(path/"feature_stats.csv")
+        f=pd.read_csv(path/"condition_metrics.csv",float_precision="round_trip")
+        st=pd.read_csv(path/"storm_metrics.csv",float_precision="round_trip")
+        fs=pd.read_csv(path/"feature_stats.csv",float_precision="round_trip")
         if (len(f)!=len(expected) or set(zip(f.id,f.model,f.policy))!=expected or set(f.seed)!={seed}
             or len(fs)!=len(cases) or set(fs.id)!={c["id"] for c in cases} or set(fs.seed)!={seed}
             or len(st)!=len(expected)*len(set(val.storm_id)) or set(st.seed)!={seed}):

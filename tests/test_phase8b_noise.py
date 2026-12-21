@@ -49,3 +49,19 @@ def test_shots_independent_and_repeatable():
     np.testing.assert_allclose(a*2048,np.round(a*2048))
     assert np.mean((b-p)**2)<np.mean((a-p)**2)
     np.testing.assert_array_equal(sample_survival(np.array([[0.,1.]]),42,"ideal",2048,1),[[0.,1.]])
+
+
+def test_original_threshold_ties_roundtrip(tmp_path):
+    from src.classical_baselines import Partition,score_outputs
+    from scripts.run_phase8b import check_ideal
+    name=MODELS[2]
+    x=np.zeros((2,4,4,4),np.float32)
+    scores=np.full((2,4),np.float32(.46159884),np.float32)
+    y=np.array([[0,1,0,1],[1,0,1,0]],dtype=np.uint8)
+    val=Partition(x,x,y,np.array(["v1","v2"]),np.array(["v1@1","v2@1"]))
+    fitted=dict(scores=scores,score_kind="probability",default_threshold=.5,fit_seconds=0.,
+                validation_inference_seconds=0.,balance_policy="fixture")
+    result,pred,_=score_outputs(name,fitted,val,np.arange(1,5))
+    folder=tmp_path/"models"/name;folder.mkdir(parents=True)
+    pred.to_csv(folder/"validation_predictions.csv",index=False)
+    assert check_ideal(tmp_path,result,scores,val,np.arange(1,5))["boundary_disagreements"]=={"default":0,"validation_selected":0}

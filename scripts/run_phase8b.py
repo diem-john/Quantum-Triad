@@ -8,7 +8,7 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 from scripts.prepare_phase2 import staged_directory,write_json
 from scripts.run_phase4_quantum import clean_commit,read_json,verify_inventory
-from scripts.run_phase8a import context as context8a,checked,manifest as manifest8a,check_ideal,DATASET,POLICIES,ATOL
+from scripts.run_phase8a import context as context8a,checked,manifest as manifest8a,DATASET,POLICIES,ATOL
 from scripts.run_phase5c_graph import context as context5c
 from scripts.run_phase5d import REPORT as ARCHIVE5C
 from src.classical_baselines import evaluate_scores
@@ -175,6 +175,33 @@ def predict(frozen,features,y,edges,device):
     x=np.ascontiguousarray(x.reshape(features.shape).transpose(0,1,3,2),dtype=np.float32)
     scores,_=_predict(model,torch.from_numpy(x),torch.tensor(y,dtype=torch.float32),edges,batch,device)
     _sync(device);return scores,perf_counter()-start
+
+def check_ideal(root,result,scores,val,bus_ids):
+    # The saved scores are float64 decimal serializations of float32 outputs.
+    # Default pandas parsing can move exact threshold ties by one float64 ULP.
+    p=pd.read_csv(root/"models"/result["model"]/"validation_predictions.csv",float_precision="round_trip")
+    for field,expected in (("snapshot_id",np.repeat(val.snapshot_id,len(bus_ids))),
+        ("storm_id",np.repeat(val.storm_id,len(bus_ids))),("bus_id",np.tile(bus_ids,len(val.y))),("label",val.y.ravel())):
+        if not np.array_equal(p[field].astype(str),np.asarray(expected).astype(str)):
+            raise ValueError(f"Original prediction alignment: {field}")
+    orig=p.score.to_numpy();new=scores.ravel().astype(float)
+    error=float(np.max(abs(orig-new)));aperr=0.;disagreements={}
+    if error>ATOL:raise ValueError(f"Frozen ideal score mismatch: {error}")
+    for policy,field in (("default","default_prediction"),("validation_selected","selected_prediction")):
+        ref=result[policy];th=ref["threshold"]
+        actual=evaluate_scores(val.y,scores,th,"probability")
+        aperr=max(aperr,abs(actual["AveragePrecision"]-ref["AveragePrecision"]))
+        if aperr>1e-4 or abs(actual["AUROC"]-ref["AUROC"])>1e-4:
+            raise ValueError("Frozen ideal ranking metrics changed.")
+        stored=p[field].to_numpy()
+        if not np.array_equal(stored,(orig>=th).astype(int)):
+            raise ValueError("Archived original decisions inconsistent with original threshold/score.")
+        diff=(new>=th)!=stored
+        if (np.abs(orig[diff]-th)>ATOL).any() or diff.sum()>2:
+            raise ValueError("Excessive ideal decision mismatches.")
+        disagreements[policy]=int(diff.sum())
+    return dict(score_max_abs_error=error,ap_max_abs_error=aperr,boundary_disagreements=disagreements)
+
 
 def model_features(name,angles,a,b):
     c={"angle":angles,"a":a.reshape(angles.shape),"b32":b.reshape(*angles.shape[:-1],32)}
