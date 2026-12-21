@@ -16,7 +16,7 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install -r requirements-core.txt
       - run: python -m compileall -q src scripts experiments main.py generalization_app.py
-      - run: python -m pytest tests/test_validation_audit.py tests/test_phase1_foundation.py -v
+      - run: python -m pytest tests/test_validation_audit.py tests/test_phase1_foundation.py tests/test_phase3_classical.py -v
       - run: python -m scripts.preflight --profile core
   reference:
     runs-on: ubuntu-latest
@@ -53,6 +53,25 @@ jobs:
       - run: python -m pytest tests/test_phase2_data.py -v -rs
       - run: python -m scripts.prepare_phase2 --output-dir artifacts/phase2/ci-candidate
       - run: python -m scripts.prepare_phase2 --verify artifacts/phase2/ci-candidate
+      - name: Phase 3 approved-dataset classical CPU integration (seed 42)
+        run: |
+          APPROVED=$(python -c 'import json; print(json.load(open("configs/approved_dataset.json"))["dataset_id"])')
+          ACTUAL=$(python -c 'import json; print(json.load(open("artifacts/phase2/ci-candidate/manifest.json"))["dataset_id"])')
+          if [ "$APPROVED" = "$ACTUAL" ]; then
+            CUDA_VISIBLE_DEVICES="" python -m scripts.run_phase3_classical --dataset artifacts/phase2/ci-candidate --profile tabular --device cpu --seed 42 --threads 2 --output-dir artifacts/phase3/ci-tabular-s42
+          else
+            echo "::warning::Regenerated candidate byte identity differs from approved ID; no model training performed."
+          fi
+      - name: Retain compact Phase 3 CPU validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-ci-tabular-s42
+          if-no-files-found: warn
+          path: |
+            artifacts/phase3/ci-tabular-s42/run_manifest.json
+            artifacts/phase3/ci-tabular-s42/validation_metrics.csv
+            artifacts/phase3/ci-tabular-s42/validation_storm_metrics.csv
       - name: Retain compact audit evidence (not training tensors)
         if: always()
         uses: actions/upload-artifact@v4

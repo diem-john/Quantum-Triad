@@ -378,3 +378,16 @@ Gate 3 **awaits researcher approval** of the exact v3 identity, source
 assumptions (historical UTC and knots), documented record-exclusion policy,
 six-hour forecast lead time, synthetic proxy labels, and frozen event split.
 No final training or simulated quantum-noise experiments have started.
+
+
+## Gate 3 researcher approval (2026-12-21)
+
+The researcher explicitly authorized Phase 3 with "Proceed" in response
+to the Gate 3 acceptance request. Candidate v3 is frozen as recorded in
+[approved_dataset.json](../configs/approved_dataset.json); its original
+manifest and audit files remain immutable. The 0.43 threshold, chronology,
+frozen event split, source assumptions and proxy label interpretation were
+accepted for development. Historical source provenance remains unconfirmed;
+acceptance is not evidence of actual outages. See
+[Phase 3 classical baseline protocol](PHASE_3_CLASSICAL_BASELINES.md).
+No held-out model evaluation is authorized yet.

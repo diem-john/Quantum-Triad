@@ -97,7 +97,8 @@ split ([v2 audit](docs/validation/phase2/ci-candidate-v2/manifest.json)).
 At researcher request candidate v3 uses threshold 0.43, above Bus 18's
 static calm-risk floor of 0.42. Full Phase 2 CI and workstation regeneration passed with identical dataset identity; see
 [v3 audit](docs/validation/phase2/ci-candidate-v3/manifest.json).
-The workstation candidate-v3 has already been reproduced and verified; Gate 3 researcher approval is pending. The candidate includes four physical and radian features, four consecutive
+The workstation candidate-v3 was reproduced and verified. Gate 3 is approved;
+see the [frozen dataset identity](configs/approved_dataset.json). The candidate includes four physical and radian features, four consecutive
 three-hour observations, a six-hour synthetic vulnerability target, immutable
 whole-storm train/validation/calibration/test assignments, and separately
 stored Danas case-study data. The raw files are never changed. A candidate
@@ -105,6 +106,24 @@ directory is never overwritten; use a fresh path for another run. See the
 [Phase 2 methodology and audit](docs/PHASE_2_DATA_PREPARATION.md) for all
 assumptions, output formats, and gate criteria. Legacy UI/benchmark
 experiments are not the final consumers of the frozen dataset.
+
+## Phase 3: classical baseline development
+
+Gate 3 approved 2026-12-21. Use only the exact approved candidate-v3.
+The runner fits on train, selects on validation and does not predict on
+calibration, test or Danas.
+
+```bash
+python -m pytest tests/test_phase3_classical.py tests/test_phase3_graph.py -v -rs
+CUDA_VISIBLE_DEVICES="" python -m scripts.run_phase3_classical --profile tabular \
+    --device cpu --seed 42 --output-dir artifacts/phase3/tabular-s42
+CUDA_VISIBLE_DEVICES=2 python -m scripts.run_phase3_classical --profile graph \
+    --device cuda --seed 42 --output-dir artifacts/phase3/graph-s42
+```
+
+See [Phase 3 methodology and multi-seed run instructions](docs/PHASE_3_CLASSICAL_BASELINES.md)
+for the eight CPU reference methods, two classical STGNN controls, remaining
+seeds 43 and 44, checkpoint provenance, aggregation, and acceptance criteria.
 
 ## Repository organization
 
@@ -135,7 +154,7 @@ IDs and frozen partitions; data/processed/ remains reserved for later use.
 Phase 0 and Phase 1 technical validation completed (48/48 workstation
 tests passed, both dependency checks and GPU preflights passed). See
 [Phase 1 report](docs/PHASE_1_FOUNDATION.md). Phase 2 implementation approved on 2026-12-21; complete historical CI and workstation build/verification passed with the same
-candidate-v3 dataset identity. Gate 3 dataset/split approval remains pending. No final training before
+candidate-v3 dataset identity. Gate 3 approved candidate-v3; Phase 3 classical references are in development. No final training before
 that approval. Phase 8 is
 reserved for noise-channel, shot, noisy-kernel and noise-aware training
 experiments. Refer to the audit for the approved study scope.

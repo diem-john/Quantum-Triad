@@ -1,0 +1,87 @@
+{
+  "gate": 3,
+  "status": "approved",
+  "approved_date_taipei": "2026-12-21",
+  "approval_evidence": "Researcher explicitly replied Proceed to the Gate 3 acceptance and Phase 3 authorization request.",
+  "candidate": "candidate-v3",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "source_sha256": {
+    "historical": "474de78fac274e0786e80d3ec2d1703b7f6aca3278aab853d2b932ba412f9589",
+    "danas": "1e5856fa246ad28175eda4d21c199da668cccfe091f8d5521cbec39f5405bee8"
+  },
+  "source_config_sha256": "4ca1200503108d8607eb21bc1e9efb5fc09aa0047224c6290c9a02094048ad01",
+  "partition_manifest_sha256": "a56e1695a4d6f34536d058268532d2ff6407aaa55bd351e2eec6680efd96cf45",
+  "historical_npz_sha256": "a43c5418ee5ef2d95274f18b2da66dec8954c35450879d7922d1111efcc4ddc3",
+  "risk_threshold": 0.43,
+  "lookback_steps": 4,
+  "cadence_hours": 3,
+  "forecast_horizon_hours": 6,
+  "historical_shape": [
+    1047,
+    33,
+    4,
+    4
+  ],
+  "danas_shape": [
+    11,
+    33,
+    4,
+    4
+  ],
+  "partition_counts": [
+    {
+      "partition": "calibration",
+      "storms": 14,
+      "snapshots": 83,
+      "bus_labels": 2739,
+      "positive_labels": 207,
+      "negative_labels": 2532,
+      "positive_fraction": 0.0755750273822563,
+      "risk_min": 0.02,
+      "risk_max": 0.9837638180381457,
+      "positive_fraction_threshold_0_38": 0.15224534501642936,
+      "positive_fraction_threshold_0_45": 0.0660825118656444
+    },
+    {
+      "partition": "test",
+      "storms": 20,
+      "snapshots": 156,
+      "bus_labels": 5148,
+      "positive_labels": 732,
+      "negative_labels": 4416,
+      "positive_fraction": 0.14219114219114218,
+      "risk_min": 0.02,
+      "risk_max": 1.5460457871164002,
+      "positive_fraction_threshold_0_38": 0.22397047397047398,
+      "positive_fraction_threshold_0_45": 0.1278166278166278
+    },
+    {
+      "partition": "train",
+      "storms": 82,
+      "snapshots": 665,
+      "bus_labels": 21945,
+      "positive_labels": 3450,
+      "negative_labels": 18495,
+      "positive_fraction": 0.1572112098427888,
+      "risk_min": 0.02,
+      "risk_max": 1.5650342727791828,
+      "positive_fraction_threshold_0_38": 0.22939166097060834,
+      "positive_fraction_threshold_0_45": 0.14613807245386193
+    },
+    {
+      "partition": "validation",
+      "storms": 21,
+      "snapshots": 143,
+      "bus_labels": 4719,
+      "positive_labels": 673,
+      "negative_labels": 4046,
+      "positive_fraction": 0.142614960796779,
+      "risk_min": 0.02,
+      "risk_max": 1.3436335288185133,
+      "positive_fraction_threshold_0_38": 0.2199618563254927,
+      "positive_fraction_threshold_0_45": 0.13032422123331214
+    }
+  ],
+  "source_assumptions": "Historical timestamp UTC and wind knots accepted as working assumptions; provenance remains unconfirmed. Invalid/nonpositive observations excluded as documented. Labels are synthetic vulnerability proxies, not measured utility outages.",
+  "protocol": "Train on train only; model/threshold selection on validation only. Calibration, test and Danas reserved; no model predictions or fitting on these in Phase 3."
+}
