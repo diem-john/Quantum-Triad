@@ -1,0 +1,68 @@
+{
+  "phase": "5A",
+  "identity": {
+    "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+    "gate4_sha256": "a868e7bf41db37485737810b36c802037c549face0dc67930e60092b27c67242",
+    "dataset_approval_sha256": "a227d1b7bbf14d726ef135a0f4dedee5ee543a0dc29555f581cc56e0e2adebe3",
+    "phase4_config_sha256": "3ae4321f728ac5a0e4fe9ffecc09ccb22fe25a3b98d050a15934b1f520b4f2c9",
+    "phase3_config_sha256": "e3222b713f058072863bb06414c7a193aed1aa9bd26a6020a93d190564a1fc4f",
+    "gate5a_sha256": "911c83b4ccb25a3dc1005cbea72cf420554e8c912a61d259f5be7714e3d638c5",
+    "phase5a_config_sha256": "2cc3cd2294c497a4d2e9c4c6f517c6c8b1095cffd2ee2a2cf0fd0643e55aeaae"
+  },
+  "git": {
+    "commit": "76e1ab04006480f20f7342b900a29159e34c8910",
+    "tracked_worktree_dirty": false
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "pennylane": "0.42.3",
+    "pennylane-lightning": "0.42.0",
+    "cudaq": null,
+    "torch": "2.6.0+cu124",
+    "torch-geometric": "2.8.0.post1"
+  },
+  "created_utc": "2026-12-21T13:01:40.126679+00:00",
+  "phase4_provenance": [
+    {
+      "seed": 42,
+      "run_manifest_sha256": "e2ae9a6afcc1220ce077748fac0f9234d5ca954211ad0dc99bc0e09932289486",
+      "cache_manifest_sha256": "79ba6c648d21e4c9fc6de92d2dfe473a648c452bc3ce1b55d7f5f86d2e290ed8",
+      "features_sha256": "a04b6373cbd9fd47d3418d9bb3a4d3f8bf95c1a48bc22e35483a1cda887852af"
+    },
+    {
+      "seed": 43,
+      "run_manifest_sha256": "be28f808cfbf38d5b26495139bd113031d0cd749384655de24e4aac37f481598",
+      "cache_manifest_sha256": "d0813b8c713ef02e3603569e592f4d0a12f517b4ca91f3c3609fc6410beb1df2",
+      "features_sha256": "1555dc6af16c3289026cf33bfe903e3be5da7f809fa646e44da98eb245af9ab7"
+    },
+    {
+      "seed": 44,
+      "run_manifest_sha256": "e6b8e879a553b8f8aebf3cc9749170bb14a7c8bc0efe7adebaee370eb804ad45",
+      "cache_manifest_sha256": "ed58cc4e23ea0de831537b129d82677e643d38ff18419236027be32310c1d499",
+      "features_sha256": "a54b7bc5c30f97fa5b18132b4f3abff96dd38506d00668cf0e5fdd296ff925a3"
+    }
+  ],
+  "data_partitions_for_diagnostics": [
+    "train"
+  ],
+  "new_outer_validation_predictions": false,
+  "calibration_test_danas_predictions": false,
+  "file_sha256": {
+    "angle_endpoint_audit.csv": "37e8f35185acf9fd8a5334ffe1b1ba462bf388239e9ca736f9ee2a791fe5e45a",
+    "angle_reconstruction.csv": "51627de18758763049b8f93991ef01f8085c5103baca98e697f0b10b2ba79e4c",
+    "diagnostic_config.json": "bbaa0eeddb5d2132769512a4d37c9558493bc6f29ba596aa2b6a844292b7042a",
+    "endpoint_alias.csv": "dc00bc6980a4a06a831d466004c8fda33feefa889ec2cc5e72338e9f76a13731",
+    "feature_distributions.csv": "1d3ba80df784d211de39d5cbe3875fd50f5d994e2f92e188639003896a87145a",
+    "geometry.csv": "bc6f7d638239397217721e3caff05b555c958efe03592c9bd94ee741a4c85c6d",
+    "grouped_folds.json": "0451738747f80d45e0baddadb41cace388625f4dd43c2586470c90853f4bc66c",
+    "jacobian_conditioning.csv": "ee5387b5c147a4d4da9ef0f7cecb92b4c3fc1a4bb23742115141ef0ec3357788",
+    "landmark_coverage.csv": "ad96853493773dc5d2e1db218545d23ffe17d226dce39ccd9d151956b8f9bea5",
+    "paired_probe_AP_deltas.csv": "10a243b58dc85a70337e1545bc29c841e852ad3d758cb50ba5a480d6d6289194",
+    "phase4_verified_summary.json": "49d565947038d78ad9bdc8cf617af3965773d8e1fbff02e3a7b84a2888c6f719",
+    "probe_metrics.csv": "fae5e82b88b6191e2f2e6f406dbcf32dc518c2e52c3cc77992321519e652bd23",
+    "probe_summary.csv": "e8b134bc87e3e772ec9373b1b21ebc9e9af9e3fdbfdc067f9eaff98edc6c3d8b",
+    "sensitivity.csv": "a7a85a1250acd6bff06de05e49d067da96f41e1c0d2d153b4a987132cbe526ee",
+    "summary.json": "5086ee53929a1e452afcab6b65a2227394277bb47c64d30f6fde334f8e5a4fc7"
+  }
+}

@@ -142,3 +142,92 @@ test and Danas; simulated-noise characterization remains pending.
 | b | -0.0381 | 0.0234 | 7.5353 |
 
 Coastal exposure reaches both RX endpoints; this demonstrates the structural alias risk occurs on the actual input domain, not that it causes the full AP gap. Branch B has weak standardized geometric agreement with the original angle representation across the three seeds. Neither geometry nor rank establishes predictive causality. Full independent cache verification, grouped probes and review remain required on the workstation before circuit optimization.
+
+## Workstation completion and Gate 5B review (2026-12-21)
+
+The researcher supplied the complete Phase 5A diagnostic archive. The [original
+manifest](validation/phase5a/workstation-diagnostics-v1/run_manifest.json),
+[summary](validation/phase5a/workstation-diagnostics-v1/summary.json),
+and all 15 original text reports are preserved byte-for-byte in that directory.
+Source tar.gz SHA-256: `e395617841104a6e336776617748e4e805e7706b6b8e8660ad1ebb0c8f6a0cdd`.
+Original run-manifest SHA-256: `4adf54ad56a291dc3e84beacf37732e428c8b0b632e37f52e6d7fda58f29af7d`.
+All 15 file checksums, all six configuration hashes, the exact candidate ID,
+15/15 original Phase 4 runs as reported by the workstation verification,
+168 unique probe records and 144 reconstruction records passed review.
+The four assessment-fold storm inventories are disjoint, cover 82 distinct
+training storms and match across seeds. AP/AUROC means and paired AP
+differences were independently recomputed from the supplied probe CSV.
+No new outer-validation, calibration, test or Danas predictions are reported.
+The original binary caches/checkpoints were not uploaded to this review;
+the workstation run verified their hashes and reported full training-cache
+comparisons, which we reviewed in the supplied manifest.
+
+| Seed | A max absolute error | B max absolute error | RBF max absolute error |
+|---:|---:|---:|---:|
+| 42 | 5.1332e-7 | 1.6414e-6 | 2.9802e-8 |
+| 43 | 2.9265e-7 | 1.7978e-6 | 2.9802e-8 |
+| 44 | 6.0462e-7 | 1.6456e-6 | 2.9802e-8 |
+
+All checks pass the predeclared tolerance 1e-5 (zero fraction above tolerance).
+The actual cache geometry reproduces the training-preview geometry to the
+reported precision. B's mean distance Spearman is -0.0381, five-neighbor
+overlap 0.0234, effective rank 7.5353; A's corresponding values 0.2554,
+0.2431 and 3.1480. No sampled near-collision pairs met the defined criterion,
+so the structural RX alias finding must not be interpreted as observed
+widespread sample collisions. Counterfactual endpoint substitution on each
+input gives A differences at numerical roundoff; B is not endpoint invariant.
+B's median maximum fidelity to the original 8 landmarks is approximately
+0.1636 across seeds, indicating weak closeness under this map/landmark
+combination. Its higher local sensitivity does not translate to task-relevant
+geometry. Linear decodability of original angle inputs is poor for A and B.
+
+### Grouped diagnostic probe findings
+
+| Representation | Mean fold AP | Mean fold AUROC |
+|---|---:|---:|
+| angle_cos_rbf | 0.7650 | 0.9461 |
+| angle_cos | 0.7460 | 0.9414 |
+| angle_a_rbf | 0.7437 | 0.9430 |
+| angle_rbf | 0.7410 | 0.9436 |
+| raw | 0.7280 | 0.9386 |
+| angle | 0.7278 | 0.9381 |
+| angle_a | 0.7240 | 0.9376 |
+| angle_b | 0.7239 | 0.9363 |
+| angle_a_b | 0.7203 | 0.9358 |
+| rbf | 0.7108 | 0.9352 |
+| cos | 0.6776 | 0.9176 |
+| a | 0.2314 | 0.6716 |
+| a_b | 0.2304 | 0.6683 |
+| b | 0.1655 | 0.5143 |
+
+Mean fold positive prevalence 0.15865. The width-matched classical
+angle+cosine+RBF control exceeds angle+A+B by 4.47 pp, and angle+A+RBF
+exceeds the full quantum augmented probe by 2.34 pp. These are fixed linear
+probes on training storm folds; geometry and reconstruction do not establish
+causal information loss/invertibility, and probe scores cannot be compared
+directly to outer-validation GNN scores. The original Phase 4 graph means
+remain A 0.51585, B 0.32911, AB 0.51202, angle+RBF 0.72314, RBF 0.64902,
+angle 0.75755. No predictive quantum advantage established. Do not discard
+the negative experiments.
+
+### Recommended next stage (awaiting researcher authorization)
+
+Gate 5B: retain the approved dataset, unchanged threshold 0.43, storm-fold
+assignments, three seeds and original reports. First screen a fixed bounded
+candidate family on training folds only:
+1. RX/RY angle spans strictly shorter than 2*pi; monotonic nonentangling
+   expectation/cosine controls, then low-depth entangling/re-uploading variants.
+2. A separable local-angle fidelity baseline and centered/rescaled ZZ
+   interactions with a small fixed coupling-scale sweep; include zero
+   interaction. Compare 8/16/32 train-fold-selected landmarks; compare
+   existing random distinct rows with coverage-oriented actual training rows.
+3. Matched classical RBF and cosine/angle+RBF controls with the same fold-only
+   preprocessing, landmark counts and comparable configuration budget.
+4. Use train-fold AP and reconstruction/geometry as diagnostics, AP as the
+   selection objective; rank before any new outer-validation graph run.
+   Require independent numerical/backend parity and keep all failed trials.
+   Residual features and wider CGWO/BO search follow only after the bounded
+   screen is reviewed; no noise or held-out evaluation yet.
+
+The exact candidate grid and screening budget are to be fixed in the next
+implementation record, not chosen from outer-validation results.
