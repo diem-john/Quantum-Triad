@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "phase": "5A",
+  "seeds": [42, 43, 44],
+  "folds": 4,
+  "fold_seed": 42,
+  "geometry_max_unique_rows": 2048,
+  "geometry_pairs": 8192,
+  "jacobian_max_rows": 512,
+  "jacobian_step_rad": 0.0001,
+  "knn_k": 5,
+  "cache_parity_atol": 0.00001,
+  "probe_C": 1.0,
+  "ridge_alpha": 1.0,
+  "noise": "none"
+}

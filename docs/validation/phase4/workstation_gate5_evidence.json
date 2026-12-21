@@ -1,0 +1,23 @@
+{
+  "date_taipei":"2026-12-21",
+  "source":"Researcher-provided Phase 4 terminal output (not original artifact files)",
+  "dataset_id":"16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "observed_model_seed_runs":15,
+  "expected_model_seed_runs":15,
+  "all_expected_model_seeds_complete":true,
+  "paired_AP_deltas":[
+    {"quantum_model":"qstgnn_a","control_model":"stgnn_angle","n_seeds":3,"delta_AP_mean":-0.24170490015167964,"delta_AP_std":0.0758431255282523},
+    {"quantum_model":"qstgnn_ab","control_model":"stgnn_angle","n_seeds":3,"delta_AP_mean":-0.2455333505853837,"delta_AP_std":0.08277022495003743},
+    {"quantum_model":"qstgnn_ab","control_model":"stgnn_angle_rbf","n_seeds":3,"delta_AP_mean":-0.211124502553678,"delta_AP_std":0.04961323293963524},
+    {"quantum_model":"qstgnn_b","control_model":"stgnn_rbf_landmarks","n_seeds":3,"delta_AP_mean":-0.3199076229290228,"delta_AP_std":0.07803298239999223}
+  ],
+  "seed42_default":[
+    {"model":"qstgnn_a","AP":0.5851874252562478,"AUROC":0.8932748870897018,"F1":0.5111208024422155},
+    {"model":"qstgnn_b","AP":0.33425543205543456,"AUROC":0.7435582921220232,"F1":0.38870703764320785},
+    {"model":"qstgnn_ab","AP":0.5822409174856576,"AUROC":0.8880504216370579,"F1":0.5266485998193315},
+    {"model":"stgnn_rbf_landmarks","AP":0.6622044286204977,"AUROC":0.9184144595693359,"F1":0.5344902386117136},
+    {"model":"stgnn_angle_rbf","AP":0.7430569421905949,"AUROC":0.9279485765112794,"F1":0.5347043701799485}
+  ],
+  "interpretation":"All four paired AP comparisons are negative. Preserve these baseline ablations; no quantum prediction advantage established. Original artifacts will be checked and paired against each original cache in the Phase 5A workstation runner. These are validation, not held-out results.",
+  "approval":"Proceed"
+}
