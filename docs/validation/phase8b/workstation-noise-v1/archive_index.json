@@ -1,0 +1,27 @@
+{
+  "full_review_bundle_sha256": "b2e6e7aebf0d500d9ffd7fb0c05878f0c8ced0f5ae4f802cb327191186639bf3",
+  "archive_scope": "compact verified evidence; full summary and raw score tensors remain local",
+  "supplied_summary_hashes_verified": true,
+  "aggregate_metrics_recomputed": true,
+  "raw_prediction_tensors_independently_verified": false,
+  "file_sha256": {
+    "pilot-v1/a_parity.csv": "affd493d90a46d2717d2ed02a6c4a09235c7edf555fca46a1cf0129412a6d4d1",
+    "pilot-v1/b_parity.csv": "2abe599895f19c05a5f50feaf6be6a6ed05b5e7cb7e3a1634dc4ad5386333ebd",
+    "pilot-v1/conditions.json": "9f9c4d737998840898bc0811b765b388a4a0e26f602d96b4e0b8f4cb41ff1a3f",
+    "pilot-v1/profiles.json": "34ab9583292f029ef44263fb2b87c9f07cce3b053895031cf5d6d233f068fadb",
+    "pilot-v1/run_manifest.json": "59e74663f1c9badc78884a69d3cd3c9028db15d56ac742a6abbd2bf8e75f0d00",
+    "runs-v1/logs/s42.log": "19b8282316ed2daa39475a54fb1a3f015ed06f37a7bc6def52c40ee58dd9adeb",
+    "runs-v1/logs/s43.log": "cba3613896cdf7bb10dc7340bf8d02f994581b7fb0808a2a88ca351d4a479965",
+    "runs-v1/logs/s44.log": "ef6d99309c9d017da32733be425840ebb7f79603388d37373899c75ca834963b",
+    "runs-v1/s42/run_manifest.json": "d58aab164370338c0c0ba61d2703a85d11c2aeaf93e1b8757e9469dc3e45306a",
+    "runs-v1/s43/run_manifest.json": "149b1a7431343b7bac7cbd378ba87e50c316f3e84a15d894d8cb6e8ac15eb025",
+    "runs-v1/s44/run_manifest.json": "97bb7c8eb70b63df099fab0a1f48637b95868192c0dfb0490e9dbe78172dade9",
+    "summary-v1/classical_reference.csv": "d567ea464f64abf931b50b5da850c977cabf437a3a3afa7d37c1d3c5f69e0909",
+    "summary-v1/condition_summary.csv": "3fa4589b516af94f52610f3d5d592ab0ff38de30e84881e3f9c7d50fcf5ff562",
+    "summary-v1/feature_stats.csv": "3df8a6aaac9a46726f1197c8e82f08604dc4a2e6a93554cbb07ba6aa45b099a2",
+    "summary-v1/per_seed_means.csv": "4906c632c0c69430e25fafa5e0b8e526e224075b8b830947c362cf69971490d0",
+    "summary-v1/run_manifest.json": "81b8fc51caa3f626fe672197a1850806c51c50ee0e9aa1449a6af66cc6ed35a9",
+    "summary-v1/summary.json": "60a7582399d1bf81880c592eb7fdd56688b49b1b567fde16cd4ff6509605f60b",
+    "summary-v1/within_seed_shot_sd.csv": "7ebd9b4b60c3d155f27300fc25aa3f03a2b6fb46358ff0bb942a37e221582840"
+  }
+}

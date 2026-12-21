@@ -1,0 +1,23 @@
+{
+  "gate": "8C",
+  "status": "approved",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "risk_threshold": 0.43,
+  "phase8b_archive_index_sha256": "8eed53311a5f5ca25a71e40608aa262633784238498c6bc68241349fc532179b",
+  "phase8b_summary_manifest_sha256": "81b8fc51caa3f626fe672197a1850806c51c50ee0e9aa1449a6af66cc6ed35a9",
+  "phase8b_pilot_manifest_sha256": "59e74663f1c9badc78884a69d3cd3c9028db15d56ac742a6abbd2bf8e75f0d00",
+  "phase8b_run_manifest_sha256": {
+    "42": "d58aab164370338c0c0ba61d2703a85d11c2aeaf93e1b8757e9469dc3e45306a",
+    "43": "149b1a7431343b7bac7cbd378ba87e50c316f3e84a15d894d8cb6e8ac15eb025",
+    "44": "97bb7c8eb70b63df099fab0a1f48637b95868192c0dfb0490e9dbe78172dade9"
+  },
+  "phase8a_summary_manifest_sha256": "53533b3e91741ad0c5c4d727c6ab4ff8f419851b3d0524e1dff26fd69e9d5c5c",
+  "phase8a_run_manifest_sha256": {
+    "42": "bd70c40efaa38bd45d1528fb69cdc69f8ab616e591376382732edd05372d7700",
+    "43": "13d6f8944da6e8ec7dc4d2f812b5285e16d4ed371a5318bb670fc0205b796fc7",
+    "44": "fe9c867f9cec96924c38618ad4efa406d7a34e1c1cd52a9c3713df7da6896fe2"
+  },
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 8603,
+  "scope": "frozen validation-only evidence consolidation, paired storm-cluster bootstrap, candidate and resource report; no fitting, threshold selection, calibration or test predictions"
+}
