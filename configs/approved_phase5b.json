@@ -1,0 +1,10 @@
+{
+  "gate": "5B",
+  "status": "approved",
+  "approved_date_taipei": "2026-12-21",
+  "approval_evidence": "Researcher replied Proceed to the Gate 5B circuit-redesign proposal after reviewing the complete Phase 5A workstation diagnostics.",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "phase5a_manifest_sha256": "4adf54ad56a291dc3e84beacf37732e428c8b0b632e37f52e6d7fda58f29af7d",
+  "phase5a_report_commit": "6d26c9c8e4db92623d5acdae7248172a5ef06064",
+  "scope": "Bounded ideal circuit and matched classical feature screening in the original four Phase 5A training storm folds, then shortlisted circuit parity. No new outer-validation, calibration, test or Danas prediction, no residual GNN training, label change, CGWO, Bayesian optimization or noise."
+}

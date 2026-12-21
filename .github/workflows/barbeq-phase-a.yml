@@ -16,7 +16,7 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install -r requirements-core.txt
       - run: python -m compileall -q src scripts experiments main.py generalization_app.py
-      - run: python -m pytest tests/test_validation_audit.py tests/test_phase1_foundation.py tests/test_phase3_classical.py tests/test_phase4_features.py tests/test_phase5_diagnostics.py -v -rs
+      - run: python -m pytest tests/test_validation_audit.py tests/test_phase1_foundation.py tests/test_phase3_classical.py tests/test_phase4_features.py tests/test_phase5_diagnostics.py tests/test_phase5b_screen.py -v -rs
       - run: python -m scripts.preflight --profile core
   reference:
     runs-on: ubuntu-latest
@@ -30,7 +30,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m pip check
       - run: python -m scripts.preflight --profile reference
-      - run: python -m pytest tests/ -v -rs --ignore=tests/test_qkn_cudaq_parity.py --ignore=tests/test_phase4_cudaq_parity.py
+      - run: python -m pytest tests/ -v -rs --ignore=tests/test_qkn_cudaq_parity.py --ignore=tests/test_phase4_cudaq_parity.py --ignore=tests/test_phase5b_cudaq_parity.py
       - run: >-
           python -m experiments.compare_qkn_kernel
           --data data/legacy/final_quantum_dataset.csv
@@ -71,6 +71,22 @@ jobs:
           else
             echo "::warning::Regenerated candidate identity differs; no Phase 5A preview."
           fi
+      - name: Phase 5B approved-training fixed screen (no new outer predictions)
+        run: |
+          APPROVED=$(python -c 'import json; print(json.load(open("configs/approved_dataset.json"))["dataset_id"])')
+          ACTUAL=$(python -c 'import json; print(json.load(open("artifacts/phase2/ci-candidate/manifest.json"))["dataset_id"])')
+          if [ "$APPROVED" = "$ACTUAL" ]; then
+            CUDA_VISIBLE_DEVICES="" python -m scripts.run_phase5b_screen --dataset artifacts/phase2/ci-candidate --threads 2 --output-dir artifacts/phase5b/ci-screen
+          else
+            echo "::warning::Regenerated candidate identity differs; no Phase 5B screen."
+          fi
+      - name: Retain complete Phase 5B screen ledger and compact diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase5b-ci-screen
+          if-no-files-found: warn
+          path: artifacts/phase5b/ci-screen/
       - name: Retain Phase 5A training geometry preview
         if: always()
         uses: actions/upload-artifact@v4
