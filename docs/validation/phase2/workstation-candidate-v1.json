@@ -1,0 +1,106 @@
+{
+  "source": "User-reported terminal output; personal shell paths omitted",
+  "threshold": 0.45,
+  "reference_tests": {
+    "passed": 53,
+    "failed": 0,
+    "seconds": 22.51
+  },
+  "candidate_build_and_verify_report": {
+    "dataset_id": "9ce1d3167a002c7a1ef22cf16ea061d7aec90c690977f21c9ac0db821b8581a3",
+    "historical_shape": [
+      1047,
+      33,
+      4,
+      4
+    ],
+    "danas_shape": [
+      11,
+      33,
+      4,
+      4
+    ],
+    "partition_counts": [
+      {
+        "partition": "calibration",
+        "storms": 14,
+        "snapshots": 83,
+        "bus_labels": 2739,
+        "positive_labels": 181,
+        "negative_labels": 2558,
+        "positive_fraction": 0.0660825118656444,
+        "risk_min": 0.02,
+        "risk_max": 0.9837638180381457,
+        "positive_fraction_threshold_0_38": 0.15224534501642936,
+        "positive_fraction_threshold_0_45": 0.0660825118656444
+      },
+      {
+        "partition": "test",
+        "storms": 20,
+        "snapshots": 156,
+        "bus_labels": 5148,
+        "positive_labels": 658,
+        "negative_labels": 4490,
+        "positive_fraction": 0.1278166278166278,
+        "risk_min": 0.02,
+        "risk_max": 1.5460457871164002,
+        "positive_fraction_threshold_0_38": 0.22397047397047398,
+        "positive_fraction_threshold_0_45": 0.1278166278166278
+      },
+      {
+        "partition": "train",
+        "storms": 82,
+        "snapshots": 665,
+        "bus_labels": 21945,
+        "positive_labels": 3207,
+        "negative_labels": 18738,
+        "positive_fraction": 0.14613807245386193,
+        "risk_min": 0.02,
+        "risk_max": 1.5650342727791828,
+        "positive_fraction_threshold_0_38": 0.22939166097060834,
+        "positive_fraction_threshold_0_45": 0.14613807245386193
+      },
+      {
+        "partition": "validation",
+        "storms": 21,
+        "snapshots": 143,
+        "bus_labels": 4719,
+        "positive_labels": 615,
+        "negative_labels": 4104,
+        "positive_fraction": 0.13032422123331214,
+        "risk_min": 0.02,
+        "risk_max": 1.3436335288185133,
+        "positive_fraction_threshold_0_38": 0.2199618563254927,
+        "positive_fraction_threshold_0_45": 0.13032422123331214
+      }
+    ],
+    "case_study_counts": [
+      {
+        "partition": "case_study",
+        "storms": 1,
+        "snapshots": 11,
+        "bus_labels": 363,
+        "positive_labels": 136,
+        "negative_labels": 227,
+        "positive_fraction": 0.3746556473829201,
+        "risk_min": 0.02,
+        "risk_max": 1.4058823529411812,
+        "positive_fraction_threshold_0_38": 0.465564738292011,
+        "positive_fraction_threshold_0_45": 0.3746556473829201
+      }
+    ],
+    "grid": {
+      "bus_count": 33,
+      "fixed_branch_count": 32,
+      "normally_open_documented_ties": 3,
+      "radial_connected": true,
+      "crs": "EPSG:4326"
+    },
+    "candidate_checks_passed": true,
+    "acceptance_issues": [],
+    "requires_researcher_approval": true
+  },
+  "build_verify_summary_identical": true,
+  "ci_dataset_id": "4bde977a44cf326bc98d9fb2f7773527db9179c2d1bc122fb4749179b60e696a",
+  "note": "The summaries, shapes and class counts match CI, but dataset identities differ; underlying manifest hashes and actual partition membership were not supplied."
+}

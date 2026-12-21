@@ -335,7 +335,12 @@ with tab1:
         forecast_horizon = st.slider("Forecast Horizon (Lead-Time Steps):", 1, 6, 2)
         target_snapshots = st.slider("QPU Snapshot Budget:", 10, 1000, 700,
                                      help="How many full grid-states to extract. 25 snapshots = 825 individual bus evaluations.")
-        threshold_ = st.slider("Synthetic risk-label threshold", 0.1, 1.0, 0.38)
+        # Keep the exploratory UI default aligned with the candidate config.
+        # Only the headless Phase 2 manifest defines the final frozen dataset.
+        from src.phase2_data import load_config
+        phase2_threshold = float(load_config(Path(__file__).resolve().parent /
+                                             "configs/phase2.dataset.json")["risk_threshold"])
+        threshold_ = st.slider("Synthetic risk-label threshold", 0.1, 1.0, phase2_threshold)
         if st.button("Extract Grid Snapshots", type="primary"):
             for key in ("coresets_generated", "data_loaded", "model_trained", "qcp_calibrated", "inference_complete"):
                 st.session_state[key] = False

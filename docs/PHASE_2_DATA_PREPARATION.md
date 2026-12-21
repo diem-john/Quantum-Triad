@@ -87,12 +87,17 @@ penalty. Fatigue increases/decreases by one step depending on whether local
 wind is at least 17 m/s, resets after gaps, and contributes 0.05 per step up
 to 0.30. Target noise is deterministic by storm ID, UTC time, and seed 42.
 It is **not quantum noise**. This additive score can exceed 1 and is not a
-calibrated probability. Score >= 0.45 defines the binary proxy label.
-The 0.45 choice reconciles the earlier documented threshold with the
-legacy GUI default 0.38 (at 0.38 coastal exposure alone could label a
-low-wind coastal location as failed). The threshold is a candidate
-methodological choice, not chosen to maximize predictive metrics.
-The audit also reports both threshold prevalences without changing labels.
+calibrated probability. At the researcher's explicit request on 2026-12-21,
+**candidate v2 uses score >= 0.40**. Candidate v1 used 0.45; the legacy GUI
+had defaulted to 0.38. Only the label threshold changes: retain the original
+risk scores, input features, temporal settings and seed-based event split.
+The GUI default reads the candidate configuration (its extraction remains
+exploratory). A consequence of the unchanged additive coastal term is
+that Bus 18 has a calm-wind, no-fatigue risk floor of 0.42 (0.02 + 0.40 × 1),
+so its synthetic label is always positive at threshold 0.40. This is a
+modeled propensity, not an observed outage or evidence of predicted failure;
+review label validity at Gate 3. The audit also reports the historical 0.38
+and 0.45 threshold prevalences without changing the candidate labels.
 No real observed bus failures are available in these source tracks.
 
 ## F. Frozen event partitions
@@ -115,8 +120,8 @@ From the updated repo root in `barbeq_final` (CPU workload; no GPU needed):
 
 ```bash
 python -m pytest tests/test_phase2_data.py -v -rs
-python -m scripts.prepare_phase2 --output-dir artifacts/phase2/candidate-v1
-python -m scripts.prepare_phase2 --verify artifacts/phase2/candidate-v1
+python -m scripts.prepare_phase2 --output-dir artifacts/phase2/candidate-v2
+python -m scripts.prepare_phase2 --verify artifacts/phase2/candidate-v2
 ```
 
 Use a new output-directory name for a new run. Existing candidates are
@@ -153,7 +158,7 @@ Danas isolation, deterministic labels/partitions, radial graph, output
 hashes, repeat-run identity and tamper rejection. The checked-in Danas
 source contains 39 valid three-hour observations (38 intervals), with
 11 eligible snapshots, 363 modeled bus labels (136 positive, 227 negative)
-under this candidate rule. Delta wind clips 216 of its 1452 temporal
+under the original v1 candidate rule. Delta wind clips 216 of its 1452 temporal
 feature values; this is reported rather than silently hidden. Do not infer
 classification performance from generated labels. The complete historical CI run has now passed; see the recorded results
 below. Target workstation regeneration still needs to be checked.
@@ -161,7 +166,7 @@ below. Target workstation regeneration still needs to be checked.
 Gate 3 requires the generated audit and the researcher's explicit approval.
 
 
-## Full historical CI validation (2026-12-21)
+## Historical candidate v1 CI validation (threshold 0.45; 2026-12-21)
 
 [BarbeQ Validation run 50757043131](https://github.com/diem-john/Quantum-Triad/actions/runs/50757043131)
 on implementation commit `32cdff7ee622258355869c5a64ee66b6ddbec8f8`
@@ -234,3 +239,24 @@ approve the historical timezone/wind conventions, exclusion rules, six-hour
 forecast target, synthetic label threshold, and frozen split. Source
 provenance remains an assumption until confirmed. No predictive accuracy,
 quantum robustness, or quantum speedup is established by this dataset audit.
+
+
+## Workstation v1 replication and requested label revision (2026-12-21)
+
+The [user terminal evidence](validation/phase2/workstation-candidate-v1.json)
+reports 53/53 reference tests passed (22.51 seconds) and the build and
+verification summaries match each other. Every partition and case-study
+count matches CI v1. The workstation dataset ID
+`9ce1d3167a002c7a1ef22cf16ea061d7aec90c690977f21c9ac0db821b8581a3`
+differs from the CI v1 ID above. Aggregate agreement and local verification
+do not establish cross-environment byte identity; exact source/config hashes
+and event membership must be compared from the v2 manifests.
+
+The researcher requested threshold 0.40 before final dataset approval.
+Candidate v1 is preserved as historical audit evidence, not selected for
+training. Candidate v2 changes only the label threshold, with a regression
+asserting equal features, risk scores, split mapping and monotone label
+changes. The real Danas source check yields 159 positives of 363 (43.80%)
+with v2, versus 136 (37.47%) previously. Bus 18's always-positive static
+floor is disclosed above. Full historical v2 CI regeneration and workstation
+replication must pass before Gate 3; no final training permitted.

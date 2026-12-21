@@ -85,14 +85,15 @@ against the candidate until Gate 3 approval.
 ```bash
 conda activate barbeq_final
 python -m pytest tests/test_phase2_data.py -v -rs
-python -m scripts.prepare_phase2 --output-dir artifacts/phase2/candidate-v1
-python -m scripts.prepare_phase2 --verify artifacts/phase2/candidate-v1
+python -m scripts.prepare_phase2 --output-dir artifacts/phase2/candidate-v2
+python -m scripts.prepare_phase2 --verify artifacts/phase2/candidate-v2
 ```
 
-The CI candidate (1,047 historical and 11 independent Danas snapshots)
-passed full checksum verification. Its exact audit is retained in
+The original CI candidate v1 (threshold 0.45; 1,047 historical and 11 independent
+Danas snapshots) passed full checksum verification. Its exact audit is retained in
 [Phase 2 CI evidence](docs/validation/phase2/ci-candidate-v1/manifest.json).
-The candidate includes four physical and radian features, four consecutive
+At researcher request candidate v2 uses threshold 0.40; it must be regenerated
+in a new directory, retaining the same event split. The candidate includes four physical and radian features, four consecutive
 three-hour observations, a six-hour synthetic vulnerability target, immutable
 whole-storm train/validation/calibration/test assignments, and separately
 stored Danas case-study data. The raw files are never changed. A candidate

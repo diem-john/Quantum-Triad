@@ -178,6 +178,27 @@ class Phase2Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "frozen"):
             validate_dataset(changed, risk, self.cfg)
 
+    def test_lower_threshold_changes_only_labels_and_retains_storm_split(self):
+        self.assertEqual(self.cfg["risk_threshold"], 0.40)
+        prior = {**self.cfg, "risk_threshold": 0.45}
+        tracks, _ = self.read_history(history_rows())
+        revised, revised_risk, _, _ = build_snapshots(tracks, self.cfg)
+        old, old_risk, _, _ = build_snapshots(tracks, prior)
+        np.testing.assert_array_equal(revised_risk, old_risk)
+        for key in revised:
+            if key != "y":
+                np.testing.assert_array_equal(revised[key], old[key])
+        np.testing.assert_array_equal(revised["y"], old_risk >= 0.40)
+        self.assertTrue(np.all(revised["y"] >= old["y"]))
+        self.assertEqual(split_storms(revised["storm_id"], self.cfg)[1],
+                         split_storms(old["storm_id"], prior)[1])
+        # Document the intended consequence of the unchanged additive coastal
+        # term: bus 18's modeled calm-risk floor is 0.42, even without fatigue.
+        _, exposure = bus_geometry()
+        self.assertAlmostEqual(float(vulnerability_curve(0)) +
+                               self.cfg["coastal_weight"] * exposure[18], 0.42)
+        self.assertTrue(np.all(revised["y"][:, 17] == 1))
+
     def test_end_to_end_manifest_and_tamper_detection(self):
         path = self.root / "history.csv"
         history_rows().to_csv(path, index=False)

@@ -14,7 +14,7 @@
   "rankine_radius_km": 30,
   "rankine_decay": 0.5,
   "wind_knots_to_mps": 0.51444,
-  "risk_threshold": 0.45,
+  "risk_threshold": 0.40,
   "coastal_weight": 0.40,
   "fatigue_wind_mps": 17,
   "fatigue_increment": 0.05,
