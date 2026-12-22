@@ -222,3 +222,12 @@ interacting four-step quantum fidelity. Common fit-only 16-landmark Nyström
 features, 96 fits, 2,880 epochs, three GPU workers and simulated noise replay.
 See [Phase 11D protocol and execution commands](docs/PHASE_11D_TRAJECTORY_KERNEL.md).
 Original training storms only; no new held-out evaluation or performance guarantee.
+
+## Phase 11D review
+
+[Accepted trajectory fidelity result review](docs/PHASE_11D_REVIEW.md): all 96 fits,
+48 checkpoints and six result tables verified. Quantum trajectory augmentation
+improves several point estimates over the ordinary STGNN; RBF leads primary
+AP, and the separable control is nearly tied with interacting fidelity.
+Paired AP intervals include zero. Conclude the approved development experiment;
+no quantum advantage claim, new tuning or independent evaluation authorized.
