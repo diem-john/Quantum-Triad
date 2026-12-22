@@ -235,3 +235,7 @@ no quantum advantage claim, new tuning or independent evaluation authorized.
 ## Phase 12 — integrated physics-guided dual-branch kernel benchmark
 
 Approved as a single continuous workflow. Trainable Branch B fidelity, fixed Branch A expectations, independent residual fusion, matched classical and separable controls, nested storm sample efficiency, simulated noise and paired whole-storm inference. See [Phase 12 protocol and one-command execution](docs/PHASE_12_INTEGRATED_DUAL_BRANCH.md). The 696-fit development run does not reuse the exposed held-out test; independent confirmation requires genuinely new storms.
+
+## Phase 13 — task-adaptive residual quantum fidelity
+
+Approved targeted follow-up after Phase 12: Branch B learns strictly cross-fitted base prediction residuals and applies a regularized, validation-selected logit correction to the frozen Branch A STGNN. Quantum/classical A, interacting/zero-ZZ/RBF/polynomial residual B, label-aligned controls, zero-correction fallback, four storm availability levels, moderate noise and matched bootstrap inference. [Protocol and one-command launcher](docs/PHASE_13_RESIDUAL_KERNEL.md). 288 shared graph fits, 8,640 epochs. New unseen storms and outage-label validation remain required for independent confirmation.

@@ -1,0 +1,155 @@
+{
+  "gate": "13",
+  "status": "approved_residual_development",
+  "approval_evidence": "Researcher approved next development step after Phase12 review and residual kernel recommendation.",
+  "phase12_commit": "7920315c3696dc2b471be918ba7006c0b6a36a05",
+  "phase12_manifest_sha256": "d36bdb79dcade98156d2744f5b6a3a1f81a0249b444e3cd857ff3aa5415a8609",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "risk_threshold": 0.43,
+  "fractions": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 30,
+  "outer_folds": 4,
+  "inner_folds": 3,
+  "deep_crossfit_groups": 3,
+  "alignment_trials": 24,
+  "landmarks": 16,
+  "models": {
+    "q_a": [
+      "q",
+      null,
+      null
+    ],
+    "c_a": [
+      "c",
+      null,
+      null
+    ],
+    "q_a_res_quantum": [
+      "q",
+      "quantum",
+      "residual"
+    ],
+    "q_a_res_sep": [
+      "q",
+      "sep",
+      "residual"
+    ],
+    "q_a_res_rbf": [
+      "q",
+      "rbf",
+      "residual"
+    ],
+    "q_a_res_poly": [
+      "q",
+      "poly",
+      "residual"
+    ],
+    "c_a_res_quantum": [
+      "c",
+      "quantum",
+      "residual"
+    ],
+    "c_a_res_sep": [
+      "c",
+      "sep",
+      "residual"
+    ],
+    "c_a_res_rbf": [
+      "c",
+      "rbf",
+      "residual"
+    ],
+    "c_a_res_poly": [
+      "c",
+      "poly",
+      "residual"
+    ],
+    "q_a_label_quantum": [
+      "q",
+      "quantum",
+      "label"
+    ],
+    "q_a_label_rbf": [
+      "q",
+      "rbf",
+      "label"
+    ]
+  },
+  "grid": [
+    [
+      0.1,
+      0.0
+    ],
+    [
+      0.1,
+      0.25
+    ],
+    [
+      0.01,
+      0.25
+    ],
+    [
+      0.001,
+      0.25
+    ],
+    [
+      0.1,
+      0.5
+    ],
+    [
+      0.01,
+      0.5
+    ],
+    [
+      0.001,
+      0.5
+    ],
+    [
+      0.1,
+      1.0
+    ],
+    [
+      0.01,
+      1.0
+    ],
+    [
+      0.001,
+      1.0
+    ]
+  ],
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 13051,
+  "practical_delta_AP": 0.02,
+  "primary_model": "q_a_res_quantum",
+  "required_controls": [
+    "q_a",
+    "c_a",
+    "q_a_res_sep",
+    "q_a_res_rbf",
+    "q_a_res_poly",
+    "c_a_res_quantum",
+    "c_a_res_sep",
+    "c_a_res_rbf",
+    "c_a_res_poly",
+    "q_a_label_quantum",
+    "q_a_label_rbf"
+  ],
+  "noise_profile": "moderate",
+  "shots": 8192,
+  "replicates": [
+    1,
+    2,
+    3
+  ],
+  "scope": "training-only residual correction; no independent confirmation or calibration; new storm-disjoint data required"
+}
