@@ -197,3 +197,7 @@ using held-out observations.
 ## Phase 11A — Branch B kernel graph attention (development branch)
 
 Following the completed Phase 10 evaluation, the new `feature/barbeq-quantum-kernel-attention` branch studies Branch B fidelity as a prior inside physical-edge graph attention. See [Phase 11A protocol and three-GPU commands](docs/PHASE_11A_KERNEL_ATTENTION.md). Only original training storms are used in grouped development folds; the exposed Phase 10 test and Danas results remain frozen. Compare with matched ordinary, RBF and separable-kernel graph attention and evaluate moderate simulated noise. A subsequent human approval is required for any additional optimization or independent evaluation.
+
+## Phase 11B — discriminative spatial/temporal quantum kernel
+
+Phase 11A completed all 48 fits; the nearly uniform edge kernel did not yield a meaningful advantage. Gate 11B is approved for equal-budget nested storm-grouped TPE, circuit and bandwidth optimization, terminal-query temporal fidelity, and moderate noise replay on frozen outer-fold checkpoints. See [protocol and execution commands](docs/PHASE_11B_DISCRIMINATIVE_KERNEL.md). Original training storms only; no new independent evaluation or 90% performance guarantee.
