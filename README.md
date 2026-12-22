@@ -205,3 +205,7 @@ Phase 11A completed all 48 fits; the nearly uniform edge kernel did not yield a 
 ## Live workstation progress
 
 Phase 11B results were reviewed; see [accepted development evidence](docs/PHASE_11B_REVIEW.md). Progress-only tooling now displays a live aggregate `tqdm` bar and per-fold counts without changing the experimental fitting or results. See [progress monitor instructions](docs/PROGRESS_MONITORING.md). Future phases should report actual completed work units using the shared atomic progress reporter.
+
+## Phase 11C — frozen dual-anchor matched-capacity ablation
+
+Approved after review of Phase 11B. Eight fixed variants at quantum- and separable-selected anchors isolate interaction, kernel family and spatial/temporal priors; train inner OOF thresholds only, then refit three seeds. See [Phase 11C protocol and commands](docs/PHASE_11C_MATCHED_ABLATION.md). All 192 fits are original-training-storm development only. The three-GPU launcher reports live per-fold and aggregate epoch progress; paired bootstrap summaries report score-set progress. No new tuning, noise-aware refit or independent test authorized.

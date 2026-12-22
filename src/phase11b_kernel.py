@@ -75,7 +75,7 @@ def rbf_maps(x,edges,fit,gamma):
 def plain_maps(x,edges):
     return np.ones((len(x),x.shape[2],edges.shape[1]),np.float32),np.ones(x.shape[:3],np.float32)
 
-def noisy_maps(x,edges,cfg,profile="moderate",chunk=4):
+def noisy_maps(x,edges,cfg,profile="moderate",chunk=4,on_chunk=None):
     x,e=_geometry(x,edges);rates=profiles()[profile];a,b=e;sp=[];tm=[]
     for i in range(0,len(x),chunk):
         z=x[i:i+chunk];rows=z.reshape(-1,4)
@@ -83,6 +83,7 @@ def noisy_maps(x,edges,cfg,profile="moderate",chunk=4):
         eff=effects(rows,cfg,rates).reshape(*z.shape[:-1],16,16)
         sp.append(_prob(np.einsum("betij,betji->bet",rho[:,a],eff[:,b])).transpose(0,2,1))
         tm.append(_prob(np.einsum("bntij,bnji->bnt",rho,eff[:,:,-1])))
+        if on_chunk is not None:on_chunk(min(i+chunk,len(x)),len(x))
     return tuple(np.ascontiguousarray(np.concatenate(v),np.float32) for v in (sp,tm))
 
 def shot_maps(maps,seed,fold,rep):

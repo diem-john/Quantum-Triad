@@ -1,0 +1,23 @@
+{
+  "gate": "11C",
+  "status": "approved_development_only",
+  "approval_evidence": "Researcher replied Proceed with 11c after Phase 11B review and matched-capacity ablation proposal.",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "phase11b_commit": "31eda951b3f463d53e0a8a3d1852257130296bfe",
+  "phase11b_manifest_sha256": "27bdf03811854f124318b0c43b11c408668305cb5ea22546d9958eaba3a70f4e",
+  "outer_folds": 4,
+  "inner_folds": 3,
+  "threshold_seed": 42,
+  "seeds": [42, 43, 44],
+  "epochs": 30,
+  "variants": ["q_anchor_q_full", "q_anchor_sep_full", "q_anchor_rbf_full", "q_anchor_plain", "q_anchor_q_spatial", "q_anchor_q_temporal", "s_anchor_sep_full", "s_anchor_q_full"],
+  "noise_models": ["q_anchor_q_full", "s_anchor_q_full"],
+  "noise_profile": "moderate",
+  "shots": 8192,
+  "replicates": [1, 2, 3],
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 11031,
+  "primary_metric": "equal_outer_fold_AP",
+  "threshold_policy": "max_inner_OOF_F2",
+  "scope": "Frozen dual-anchor matched-capacity ablation on original 82 training storms only. Replay archived 11B inner folds. No new search, original validation, calibration, test, or Danas model predictions. No independent evaluation authorized."
+}

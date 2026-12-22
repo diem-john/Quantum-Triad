@@ -51,7 +51,7 @@ class Network(nn.Module):
         alpha=torch.softmax(logits,dim=1)
         return self.fc(torch.sum(alpha.unsqueeze(-1)*z,dim=1)).reshape(b,n)
 
-def fit(x,y,tr,va,e,maps,cfg,seed,threads,device_name,epochs=30,scenarios=None,save=False):
+def fit(x,y,tr,va,e,maps,cfg,seed,threads,device_name,epochs=30,scenarios=None,save=False,epoch_callback=None,record_initial=False):
     """Only fit labels determine trainable weights, scaling and class weighting."""
     if set(tr)&set(va):raise ValueError("Fit/assessment overlap")
     if device_name=="cuda" and not torch.cuda.is_available():raise RuntimeError("CUDA unavailable")
@@ -67,6 +67,13 @@ def fit(x,y,tr,va,e,maps,cfg,seed,threads,device_name,epochs=30,scenarios=None,s
     check(maps,len(x))
     k=[torch.from_numpy(np.ascontiguousarray(p[tr],dtype=np.float32)) for p in maps]
     net=Network(e,x.shape[1],cfg).to(device)
+    initial_sha=None
+    if record_initial:
+        import hashlib
+        h=hashlib.sha256()
+        for name,v in net.state_dict().items():
+            h.update(name.encode());h.update(v.detach().cpu().contiguous().numpy().tobytes())
+        initial_sha=h.hexdigest()
     opt=torch.optim.Adam(net.parameters(),lr=cfg["lr"],weight_decay=.0001)
     loader=DataLoader(TensorDataset(xt,*k,yt),batch_size=32,shuffle=True,
                      generator=torch.Generator().manual_seed(seed),num_workers=0)
@@ -80,6 +87,7 @@ def fit(x,y,tr,va,e,maps,cfg,seed,threads,device_name,epochs=30,scenarios=None,s
             if not torch.isfinite(loss):raise ValueError("Nonfinite loss")
             loss.backward();opt.step();total+=float(loss.detach())*b.numel();count+=b.numel()
         history.append(total/count)
+        if epoch_callback is not None:epoch_callback(epoch+1)
     _sync(device);elapsed=perf_counter()-start;net.eval();pred={};inference={}
     for name,m in {"ideal":tuple(p[va] for p in maps),**(scenarios or {})}.items():
         check(m,len(va));_sync(device);start=perf_counter()
@@ -91,6 +99,7 @@ def fit(x,y,tr,va,e,maps,cfg,seed,threads,device_name,epochs=30,scenarios=None,s
         pred[name]=q
     item={"fit_seconds":elapsed,"parameter_count":sum(p.numel() for p in net.parameters()),"inference_seconds":inference,
           "gpu":torch.cuda.get_device_name(0) if device.type=="cuda" else None,"history":history}
+    if record_initial:item["initial_state_sha256"]=initial_sha
     state=None
     if save:state={"state_dict":{k:v.detach().cpu().clone() for k,v in net.state_dict().items()},
                    "mean":scaler.mean_.tolist(),"scale":scaler.scale_.tolist(),"config":cfg,

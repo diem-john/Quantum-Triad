@@ -37,3 +37,11 @@ def test_tqdm_display_smoke():
         assert bar.bar.n==1 and bar.bar.total==4
         bar.refresh({"gpu0":ProgressState(2,2,"done"),"gpu1":ProgressState(2,2,"done")})
         assert bar.bar.n==4
+
+def test_per_worker_tqdm_display_smoke():
+    pytest.importorskip("tqdm")
+    with LiveProgress({"f0":2,"f1":2},"Epoch smoke",unit="epoch",per_worker=True) as live:
+        live.refresh({"f0":ProgressState(1,2,"training"),"f1":ProgressState(0,2,"queued")})
+        assert live.bar.n==1 and live.worker_bars["f0"].n==1
+        live.refresh({"f0":ProgressState(2,2,"done"),"f1":ProgressState(2,2,"done")})
+        assert live.bar.n==4 and live.worker_bars["f1"].n==2
