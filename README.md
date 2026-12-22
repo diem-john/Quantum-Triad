@@ -209,3 +209,7 @@ Phase 11B results were reviewed; see [accepted development evidence](docs/PHASE_
 ## Phase 11C — frozen dual-anchor matched-capacity ablation
 
 Approved after review of Phase 11B. Eight fixed variants at quantum- and separable-selected anchors isolate interaction, kernel family and spatial/temporal priors; train inner OOF thresholds only, then refit three seeds. See [Phase 11C protocol and commands](docs/PHASE_11C_MATCHED_ABLATION.md). All 192 fits are original-training-storm development only. The three-GPU launcher reports live per-fold and aggregate epoch progress; paired bootstrap summaries report score-set progress. No new tuning, noise-aware refit or independent test authorized.
+
+## Phase 11C review
+
+[Accepted matched-capacity ablation results](docs/PHASE_11C_REVIEW.md): the classical RBF reference leads the primary equal-fold and pooled AP comparisons. Both frozen interaction contrasts show no positive AP advantage. Noise replay and exact prior-score reproducibility passed; no independent test or additional development authorized by this review.
