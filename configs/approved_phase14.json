@@ -1,0 +1,135 @@
+{
+  "gate": "14",
+  "status": "approved_topology_development",
+  "risk_threshold": 0.43,
+  "fractions": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 30,
+  "outer_folds": 4,
+  "inner_folds": 3,
+  "alignment_trials": 24,
+  "alignment_max_per_class": 64,
+  "landmarks": 16,
+  "ridge": 0.05,
+  "production_qubits": 4,
+  "noise_profile": "moderate",
+  "shots": 8192,
+  "replicates": [
+    1,
+    2,
+    3
+  ],
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 14051,
+  "models": {
+    "plain": [
+      "zero",
+      "zero",
+      true
+    ],
+    "q_a": [
+      "quantum",
+      "zero",
+      true
+    ],
+    "c_a": [
+      "classical",
+      "zero",
+      true
+    ],
+    "topo_q_b": [
+      "zero",
+      "topo_quantum",
+      true
+    ],
+    "topo_sep_b": [
+      "zero",
+      "topo_sep",
+      true
+    ],
+    "topo_rbf_b": [
+      "zero",
+      "topo_rbf",
+      true
+    ],
+    "q_a_topo_q": [
+      "quantum",
+      "topo_quantum",
+      true
+    ],
+    "q_a_topo_sep": [
+      "quantum",
+      "topo_sep",
+      true
+    ],
+    "q_a_topo_rbf": [
+      "quantum",
+      "topo_rbf",
+      true
+    ],
+    "q_a_topo_poly": [
+      "quantum",
+      "topo_poly",
+      true
+    ],
+    "q_a_topo_linear": [
+      "quantum",
+      "topo_linear",
+      true
+    ],
+    "c_a_topo_q": [
+      "classical",
+      "topo_quantum",
+      true
+    ],
+    "c_a_topo_rbf": [
+      "classical",
+      "topo_rbf",
+      true
+    ],
+    "c_a_topo_poly": [
+      "classical",
+      "topo_poly",
+      true
+    ],
+    "q_a_local_q": [
+      "quantum",
+      "local_quantum",
+      true
+    ],
+    "q_a_local_rbf": [
+      "quantum",
+      "local_rbf",
+      true
+    ],
+    "q_a_scrambled_q": [
+      "quantum",
+      "scrambled_quantum",
+      true
+    ]
+  },
+  "reduced_data_models": [
+    "q_a",
+    "q_a_topo_q",
+    "q_a_topo_sep",
+    "q_a_topo_rbf",
+    "q_a_topo_poly",
+    "c_a_topo_rbf",
+    "c_a_topo_poly"
+  ],
+  "graph_anchor": "phase11b_plain_selected",
+  "primary_metric": "equal_outer_fold_AP",
+  "practical_delta_AP": 0.02,
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "phase13_commit": "f7697642c82a30a506837a0a7b5cb31fc53fc45b",
+  "phase13_manifest_sha256": "dbba6a844dcd52fd957c543826a97de12ceea30e385f6021dd3af40458575f5b"
+}

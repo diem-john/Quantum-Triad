@@ -239,3 +239,7 @@ Approved as a single continuous workflow. Trainable Branch B fidelity, fixed Bra
 ## Phase 13 — task-adaptive residual quantum fidelity
 
 Approved targeted follow-up after Phase 12: Branch B learns strictly cross-fitted base prediction residuals and applies a regularized, validation-selected logit correction to the frozen Branch A STGNN. Quantum/classical A, interacting/zero-ZZ/RBF/polynomial residual B, label-aligned controls, zero-correction fallback, four storm availability levels, moderate noise and matched bootstrap inference. [Protocol and one-command launcher](docs/PHASE_13_RESIDUAL_KERNEL.md). 288 shared graph fits, 8,640 epochs. New unseen storms and outage-label validation remain required for independent confirmation.
+
+## Phase 14 — topology-conditioned spatiotemporal fidelity
+
+Approved exploratory follow-up after the inactive Phase 13 residual correction. Keep Branch A and the fixed STGNN backbone; Branch B now encodes impedance-distance-weighted upstream/downstream wind, neighbor gradient and downstream dependency. Compare identical input descriptors against separable/RBF/polynomial/linear controls, and local/scrambled topology controls. [Protocol and one-command launcher](docs/PHASE_14_TOPOLOGY_KERNEL.md). 912 matched fits, 27,360 epochs, moderate simulated quantum noise, grouped learning curves and verified paired whole-storm statistics. No held-out reuse or independent quantum advantage claim.
