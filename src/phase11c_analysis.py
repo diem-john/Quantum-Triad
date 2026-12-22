@@ -58,13 +58,13 @@ def weighted_selected_f2(y,p,thr,groups,w):
     den=5*tp+4*fn+fp
     return np.divide(5*tp,den,out=np.zeros(len(w)),where=den>0)
 
-def storm_weights(storms,fold,nboot=BOOTSTRAP_DRAWS):
+def storm_weights(storms,fold,nboot=BOOTSTRAP_DRAWS,bootstrap_seed=BOOTSTRAP_SEED):
     names,inv=np.unique(storms,return_inverse=True);sf=np.empty(len(names),int)
     for i in range(len(names)):
         ids=np.unique(fold[inv==i])
         if len(ids)!=1:raise ValueError("Storm crossed outer fold")
         sf[i]=ids[0]
-    w=np.ones((nboot+1,len(names)),np.int64);rng=np.random.default_rng(BOOTSTRAP_SEED)
+    w=np.ones((nboot+1,len(names)),np.int64);rng=np.random.default_rng(bootstrap_seed)
     for f in range(4):
         idx=np.flatnonzero(sf==f);n=len(idx)
         if not n:raise ValueError("Empty fold")
@@ -83,12 +83,13 @@ def boot_one(y,p,thresholds,fold,inv,w):
     eq=np.mean(per,axis=0)
     return np.column_stack([eq[:,0],pooled[:,0],eq[:,1],pooled[:,1],np.mean(ps,axis=0),pooled_sel])
 
-def tables(scores,part,fold,thresholds,nboot=BOOTSTRAP_DRAWS,on_progress=None):
-    rr=roster();y=part.y
+def tables(scores,part,fold,thresholds,nboot=BOOTSTRAP_DRAWS,on_progress=None,*,
+           custom_roster=None,comparisons_spec=None,bootstrap_seed=BOOTSTRAP_SEED):
+    rr=roster() if custom_roster is None else custom_roster;y=part.y
     if scores.shape!=(len(rr),*y.shape) or thresholds.shape!=(len(rr),4) or not np.isfinite(scores).all() or not np.isfinite(thresholds).all() or (scores<0).any() or (scores>1).any() or (thresholds<0).any() or (thresholds>1).any():
         raise ValueError("Invalid OOF scores or thresholds")
     if fold.shape!=(len(y),) or set(fold)!=set(range(4)):raise ValueError("Invalid outer assignment")
-    inv,w,sf=storm_weights(part.storm_id,fold,nboot)
+    inv,w,sf=storm_weights(part.storm_id,fold,nboot,bootstrap_seed)
     rows=[];frows=[];sims={}
     policies=("default","inner_OOF_F2")
     for i,(p,r) in enumerate(zip(scores,rr)):
@@ -111,7 +112,7 @@ def tables(scores,part,fold,thresholds,nboot=BOOTSTRAP_DRAWS,on_progress=None):
         return np.mean([np.mean([v for k,v in sims.items() if k[:4]==(s,model,prof,shots)],axis=0) for s in SEEDS],axis=0)
     comparisons=[];fold_deltas=[]
     names=("equal_fold_AP","pooled_AP","equal_fold_F2_default","pooled_F2_default","equal_fold_F2_inner","pooled_F2_inner")
-    for model,prof,shots,control,cp,cs in COMPARISONS:
+    for model,prof,shots,control,cp,cs in (COMPARISONS if comparisons_spec is None else comparisons_spec):
         delta=get(model,prof,shots)-get(control,cp,cs)
         base=dict(model=model,profile=prof,shots=shots,control=control,control_profile=cp,control_shots=cs)
         for j,k in enumerate(names):

@@ -213,3 +213,12 @@ Approved after review of Phase 11B. Eight fixed variants at quantum- and separab
 ## Phase 11C review
 
 [Accepted matched-capacity ablation results](docs/PHASE_11C_REVIEW.md): the classical RBF reference leads the primary equal-fold and pooled AP comparisons. Both frozen interaction contrasts show no positive AP advantage. Noise replay and exact prior-score reproducibility passed; no independent test or additional development authorized by this review.
+
+## Phase 11D — whole-history trajectory fidelity kernel
+
+Researcher approved one bounded representation experiment after Phase 11C. Four
+fixed residual variants pair ordinary STGNN, whole-history RBF, zero-ZZ and
+interacting four-step quantum fidelity. Common fit-only 16-landmark Nyström
+features, 96 fits, 2,880 epochs, three GPU workers and simulated noise replay.
+See [Phase 11D protocol and execution commands](docs/PHASE_11D_TRAJECTORY_KERNEL.md).
+Original training storms only; no new held-out evaluation or performance guarantee.
