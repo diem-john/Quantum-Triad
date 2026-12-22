@@ -201,3 +201,7 @@ Following the completed Phase 10 evaluation, the new `feature/barbeq-quantum-ker
 ## Phase 11B — discriminative spatial/temporal quantum kernel
 
 Phase 11A completed all 48 fits; the nearly uniform edge kernel did not yield a meaningful advantage. Gate 11B is approved for equal-budget nested storm-grouped TPE, circuit and bandwidth optimization, terminal-query temporal fidelity, and moderate noise replay on frozen outer-fold checkpoints. See [protocol and execution commands](docs/PHASE_11B_DISCRIMINATIVE_KERNEL.md). Original training storms only; no new independent evaluation or 90% performance guarantee.
+
+## Live workstation progress
+
+Phase 11B results were reviewed; see [accepted development evidence](docs/PHASE_11B_REVIEW.md). Progress-only tooling now displays a live aggregate `tqdm` bar and per-fold counts without changing the experimental fitting or results. See [progress monitor instructions](docs/PROGRESS_MONITORING.md). Future phases should report actual completed work units using the shared atomic progress reporter.
