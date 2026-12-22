@@ -231,3 +231,7 @@ improves several point estimates over the ordinary STGNN; RBF leads primary
 AP, and the separable control is nearly tied with interacting fidelity.
 Paired AP intervals include zero. Conclude the approved development experiment;
 no quantum advantage claim, new tuning or independent evaluation authorized.
+
+## Phase 12 — integrated physics-guided dual-branch kernel benchmark
+
+Approved as a single continuous workflow. Trainable Branch B fidelity, fixed Branch A expectations, independent residual fusion, matched classical and separable controls, nested storm sample efficiency, simulated noise and paired whole-storm inference. See [Phase 12 protocol and one-command execution](docs/PHASE_12_INTEGRATED_DUAL_BRANCH.md). The 696-fit development run does not reuse the exposed held-out test; independent confirmation requires genuinely new storms.

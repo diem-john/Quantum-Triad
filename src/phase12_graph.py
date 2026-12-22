@@ -1,0 +1,82 @@
+"""Matched STGNN with independent A/B projections and optional residual gates."""
+from __future__ import annotations
+import hashlib
+from time import perf_counter
+import numpy as np
+import torch
+from torch import nn
+from torch.nn import functional as F
+from torch.utils.data import DataLoader,TensorDataset
+from src.phase11b_graph import Network as AttentionNetwork
+from src.phase3_graph import _seed,_sync,normalize_train_validation
+from src.phase12_kernel import LANDMARKS,A_WIDTH
+
+class Network(AttentionNetwork):
+    def __init__(self,e,n,cfg):
+        super().__init__(e,n,{**cfg,"spatial_strength":0,"temporal_strength":0})
+        self.residual_a=nn.Linear(A_WIDTH,2*cfg["hidden"],bias=False)
+        self.residual_b=nn.Linear(LANDMARKS,2*cfg["hidden"],bias=False)
+        self.gate=nn.Linear(2*cfg["hidden"],2)
+        self.adaptive=cfg["adaptive"]
+
+    def forward(self,x,k):
+        b,n,c,t=x.shape
+        if (c,t)!=(4,4) or n!=self.nodes or k.shape!=(b,n,A_WIDTH+LANDMARKS):
+            raise ValueError("Unexpected trajectory network shape")
+        z=F.relu(self.bn(self.conv(x.reshape(b*n,c,t))))
+        z=z.reshape(b,n,-1,t).permute(0,3,1,2)
+        sp=x.new_ones((b,t,len(self.gat.src)))
+        z=F.elu(self.gat(z,sp,0)).permute(0,2,1,3).contiguous()
+        z,_=self.lstm(z.reshape(b*n,t,-1))
+        alpha=torch.softmax(self.attention.attention(z).squeeze(-1),dim=1)
+        h=torch.sum(alpha.unsqueeze(-1)*z,dim=1)
+        a,bb=k.reshape(b*n,A_WIDTH+LANDMARKS).split([A_WIDTH,LANDMARKS],dim=-1)
+        g=torch.sigmoid(self.gate(h)) if self.adaptive else h.new_full((b*n,2),.5)
+        h=h+g[:,0:1]*self.residual_a(a)+g[:,1:2]*self.residual_b(bb)
+        return self.fc(h).reshape(b,n)
+
+def fit(x,y,tr,va,e,features,cfg,seed,threads,device_name,epochs=30,scenarios=None,save=False,epoch_callback=None):
+    if set(tr)&set(va):raise ValueError("Fit/assessment overlap")
+    if device_name=="cuda" and not torch.cuda.is_available():raise RuntimeError("CUDA unavailable")
+    device=torch.device("cuda:0" if device_name=="cuda" else "cpu");_seed(seed,threads)
+    tx,vx,scaler=normalize_train_validation(x[tr],x[va]);xt,xv=torch.from_numpy(tx),torch.from_numpy(vx)
+    yt=torch.tensor(y[tr],dtype=torch.float32);npos=float(yt.sum());nneg=yt.numel()-npos
+    if not npos or not nneg:raise ValueError("Fit fold lacks class")
+    weight=(nneg/npos)**cfg["weight_power"]
+    def tensor(k,n):
+        if k.shape!=(n,x.shape[1],A_WIDTH+LANDMARKS) or not np.isfinite(k).all():raise ValueError("Invalid trajectory features")
+        return torch.from_numpy(np.ascontiguousarray(k,dtype=np.float32))
+    k=tensor(features[tr],len(tr));net=Network(e,x.shape[1],cfg).to(device)
+    h=hashlib.sha256()
+    for name,v in net.state_dict().items():
+        h.update(name.encode());h.update(v.detach().cpu().contiguous().numpy().tobytes())
+    initial=h.hexdigest()
+    opt=torch.optim.Adam(net.parameters(),lr=cfg["lr"],weight_decay=.0001)
+    loader=DataLoader(TensorDataset(xt,k,yt),batch_size=32,shuffle=True,generator=torch.Generator().manual_seed(seed),num_workers=0)
+    _sync(device);start=perf_counter();history=[]
+    for ep in range(epochs):
+        net.train();total=0.;count=0
+        for a,z,b in loader:
+            a,z,b=[u.to(device) for u in (a,z,b)];opt.zero_grad(set_to_none=True)
+            p=net(a,z);loss=F.binary_cross_entropy(p,b,weight=torch.where(b==1,weight,1.))
+            if not torch.isfinite(loss):raise ValueError("Nonfinite loss")
+            loss.backward();opt.step();total+=float(loss.detach())*b.numel();count+=b.numel()
+        history.append(total/count)
+        if epoch_callback:epoch_callback(ep+1)
+    _sync(device);elapsed=perf_counter()-start;net.eval();pred={};inference={}
+    for name,k in {"ideal":features[va],**(scenarios or {})}.items():
+        k=tensor(k,len(va));_sync(device);start=perf_counter()
+        with torch.no_grad():
+            p=torch.cat([net(xv[i:i+32].to(device),k[i:i+32].to(device)).cpu() for i in range(0,len(va),32)]).numpy()
+        _sync(device);inference[name]=perf_counter()-start
+        if p.shape!=y[va].shape or not np.isfinite(p).all() or (p<0).any() or (p>1).any():raise ValueError("Invalid predictions")
+        pred[name]=p
+    info=dict(fit_seconds=elapsed,parameter_count=sum(v.numel() for v in net.parameters()),
+              initial_state_sha256=initial,inference_seconds=inference,history=history,
+              gpu=torch.cuda.get_device_name(0) if device.type=="cuda" else None)
+    state=None
+    if save:
+        state=dict(state_dict={k:v.detach().cpu().clone() for k,v in net.state_dict().items()},
+                   mean=scaler.mean_.tolist(),scale=scaler.scale_.tolist(),config=cfg,nodes=x.shape[1],
+                   edges=torch.tensor(e),weight=weight,seed=seed,epochs=epochs)
+    return pred,info,state

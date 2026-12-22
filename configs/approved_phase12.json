@@ -1,0 +1,125 @@
+{
+  "gate": "12",
+  "status": "approved_integrated_development",
+  "approval_evidence": "Researcher approved entire Phase 12 after revised dual-branch recommendation, without intermediate approval turns.",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "phase11d_commit": "0e5bfebbf6c2f3834cdfa79ca6f9810425dd1a40",
+  "phase11d_manifest_sha256": "ea6a4468633ce4413cb6027bfc436312f0b312d8dcd143edac1dd4587e3c9491",
+  "risk_threshold": 0.43,
+  "fractions": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 30,
+  "outer_folds": 4,
+  "inner_folds": 3,
+  "alignment_trials": 24,
+  "alignment_max_per_class": 64,
+  "landmarks": 16,
+  "ridge": 0.05,
+  "production_qubits": 4,
+  "scaling_diagnostic_qubits": [
+    4,
+    6,
+    8
+  ],
+  "noise_profile": "moderate",
+  "shots": 8192,
+  "replicates": [
+    1,
+    2,
+    3
+  ],
+  "bootstrap_draws": 2000,
+  "primary_metric": "equal_outer_fold_AP",
+  "practical_delta_AP": 0.02,
+  "scope": "Original training-only development folds, trainable kernel alignment and matched dual-branch evaluation. No exposed holdout reuse. Independent confirmation blocked pending genuinely new storm-disjoint observations and approved label schema.",
+  "models": {
+    "plain": [
+      "zero",
+      "zero",
+      true
+    ],
+    "classical_a": [
+      "classical",
+      "zero",
+      true
+    ],
+    "quantum_a": [
+      "quantum",
+      "zero",
+      true
+    ],
+    "rbf_b": [
+      "zero",
+      "rbf",
+      true
+    ],
+    "sep_b": [
+      "zero",
+      "sep",
+      true
+    ],
+    "quantum_b": [
+      "zero",
+      "quantum",
+      true
+    ],
+    "classical_ab": [
+      "classical",
+      "rbf",
+      true
+    ],
+    "quantum_a_rbf": [
+      "quantum",
+      "rbf",
+      true
+    ],
+    "classical_a_quantum_b": [
+      "classical",
+      "quantum",
+      true
+    ],
+    "quantum_a_sep": [
+      "quantum",
+      "sep",
+      true
+    ],
+    "quantum_ab": [
+      "quantum",
+      "quantum",
+      true
+    ],
+    "classical_a_poly": [
+      "classical",
+      "poly",
+      true
+    ],
+    "classical_ab_fixed": [
+      "classical",
+      "rbf",
+      false
+    ],
+    "quantum_ab_fixed": [
+      "quantum",
+      "quantum",
+      false
+    ]
+  },
+  "reduced_data_models": [
+    "plain",
+    "classical_ab",
+    "quantum_a_rbf",
+    "quantum_a_sep",
+    "quantum_ab"
+  ],
+  "bootstrap_seed": 12051,
+  "graph_anchor": "phase11b_plain_selected"
+}

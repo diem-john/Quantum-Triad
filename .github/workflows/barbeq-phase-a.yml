@@ -16,7 +16,7 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install -r requirements-core.txt
       - run: python -m compileall -q src scripts experiments main.py generalization_app.py
-      - run: python -m pytest tests/test_validation_audit.py tests/test_phase1_foundation.py tests/test_phase3_classical.py tests/test_phase4_features.py tests/test_phase5_diagnostics.py tests/test_phase5b_screen.py tests/test_phase5c_graph.py tests/test_phase5d_optimization.py tests/test_phase8a_noise.py tests/test_phase8b_noise.py tests/test_phase8c_analysis.py tests/test_phase9_conformal.py tests/test_phase10_evaluation.py tests/test_phase11a_kernel_attention.py tests/test_phase11b.py tests/test_phase11c.py tests/test_phase11d.py tests/test_progress.py -v -rs
+      - run: python -m pytest tests/test_validation_audit.py tests/test_phase1_foundation.py tests/test_phase3_classical.py tests/test_phase4_features.py tests/test_phase5_diagnostics.py tests/test_phase5b_screen.py tests/test_phase5c_graph.py tests/test_phase5d_optimization.py tests/test_phase8a_noise.py tests/test_phase8b_noise.py tests/test_phase8c_analysis.py tests/test_phase9_conformal.py tests/test_phase10_evaluation.py tests/test_phase11a_kernel_attention.py tests/test_phase11b.py tests/test_phase11c.py tests/test_phase11d.py tests/test_phase12.py tests/test_progress.py -v -rs
       - run: python -m scripts.preflight --profile core
   reference:
     runs-on: ubuntu-latest
