@@ -1,0 +1,153 @@
+{
+  "gate": "15",
+  "status": "approved_adaptive_multikernel",
+  "risk_threshold": 0.43,
+  "fractions": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 30,
+  "outer_folds": 4,
+  "inner_folds": 3,
+  "alignment_trials": 24,
+  "alignment_max_per_class": 64,
+  "landmarks": 16,
+  "ridge": 0.05,
+  "production_qubits": 4,
+  "noise_profile": "moderate",
+  "shots": 8192,
+  "replicates": [
+    1,
+    2,
+    3
+  ],
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 15051,
+  "models": {
+    "plain": [
+      "zero",
+      "zero",
+      "zero",
+      "adaptive",
+      false
+    ],
+    "q_a": [
+      "quantum",
+      "zero",
+      "zero",
+      "adaptive",
+      false
+    ],
+    "qp_adaptive": [
+      "quantum",
+      "topo_quantum",
+      "topo_poly",
+      "adaptive",
+      false
+    ],
+    "qp_equal": [
+      "quantum",
+      "topo_quantum",
+      "topo_poly",
+      "equal",
+      false
+    ],
+    "qq": [
+      "quantum",
+      "topo_quantum",
+      "topo_quantum",
+      "adaptive",
+      false
+    ],
+    "pp": [
+      "quantum",
+      "topo_poly",
+      "topo_poly",
+      "adaptive",
+      false
+    ],
+    "rp": [
+      "quantum",
+      "topo_rbf",
+      "topo_poly",
+      "adaptive",
+      false
+    ],
+    "sp": [
+      "quantum",
+      "topo_sep",
+      "topo_poly",
+      "adaptive",
+      false
+    ],
+    "lp": [
+      "quantum",
+      "topo_linear",
+      "topo_poly",
+      "adaptive",
+      false
+    ],
+    "c_a_rp": [
+      "classical",
+      "topo_rbf",
+      "topo_poly",
+      "adaptive",
+      false
+    ],
+    "c_a_pp": [
+      "classical",
+      "topo_poly",
+      "topo_poly",
+      "adaptive",
+      false
+    ],
+    "c_a_lp": [
+      "classical",
+      "topo_linear",
+      "topo_poly",
+      "adaptive",
+      false
+    ],
+    "qp_noise": [
+      "quantum",
+      "topo_quantum",
+      "topo_poly",
+      "adaptive",
+      true
+    ],
+    "pp_noise": [
+      "quantum",
+      "topo_poly",
+      "topo_poly",
+      "adaptive",
+      true
+    ]
+  },
+  "reduced_data_models": [
+    "q_a",
+    "qp_adaptive",
+    "qp_equal",
+    "qq",
+    "pp",
+    "rp",
+    "sp",
+    "lp",
+    "c_a_pp"
+  ],
+  "graph_anchor": "phase11b_plain_selected",
+  "primary_metric": "equal_outer_fold_AP",
+  "practical_delta_AP": 0.02,
+  "noise_training": "alternating_ideal_exact_moderate",
+  "phase14_maps_frozen": true,
+  "primary_model": "qp_adaptive",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "phase14_commit": "15a565b4f99b1dc0a21c0d35c2f32c66e2534909",
+  "phase14_manifest_sha256": "e5f6a35acf6edaa8302242d8d018bce606d9571fb53c9bb5a86f8b0e6ceba52f"
+}

@@ -243,3 +243,7 @@ Approved targeted follow-up after Phase 12: Branch B learns strictly cross-fitte
 ## Phase 14 — topology-conditioned spatiotemporal fidelity
 
 Approved exploratory follow-up after the inactive Phase 13 residual correction. Keep Branch A and the fixed STGNN backbone; Branch B now encodes impedance-distance-weighted upstream/downstream wind, neighbor gradient and downstream dependency. Compare identical input descriptors against separable/RBF/polynomial/linear controls, and local/scrambled topology controls. [Protocol and one-command launcher](docs/PHASE_14_TOPOLOGY_KERNEL.md). 912 matched fits, 27,360 epochs, moderate simulated quantum noise, grouped learning curves and verified paired whole-storm statistics. No held-out reuse or independent quantum advantage claim.
+
+## Phase 15 — adaptive quantum–polynomial multi-kernel fusion
+
+Approved bounded development after Phase 14's mixed results. Keep Branch A and Phase 14's exact topology kernel banks; mix independently projected interacting fidelity and polynomial features using a local-graph-conditioned gate. Match nominal neural capacity/initialization against duplicate-kernel, fixed-gate, separable and all-classical controls; include exact moderate-noise alternating training and frozen finite-shot replay. [Protocol and one-command launcher](docs/PHASE_15_ADAPTIVE_MULTIKERNEL.md). 984 fits, 29,520 epochs, 267 pooled prediction sets, paired storm bootstrap and per-storm gate evidence. No reused exposed holdout or general quantum advantage claim.
