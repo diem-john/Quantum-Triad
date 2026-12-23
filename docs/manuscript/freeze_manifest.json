@@ -1,0 +1,260 @@
+{
+  "date_taipei": "2026-12-24",
+  "status": "experimental campaign frozen at Phase 16; manuscript development only",
+  "dataset_id": "16aafa918e8446cbf501dfddddf3b6942253a3982a6123de6e2b1d5bd40ac33f",
+  "approved_risk_threshold": 0.43,
+  "phase16_source_commit": "1637f77dd450c3f910d3a3e7ea2dbcfd887ae729",
+  "phase16_archive": "phase16-review-v1.tar.gz",
+  "phase16_archive_sha256": "c04ea5a8b8aeae258f7f1db7e0872209358b3f816b7f18a935169a1753e28917",
+  "phase16_summary_sha256": "1e69d5ce31cf48c5e0fac6f9da7d660045fedef0aa169fbe37371d2610a67417",
+  "phase16_summary": {
+    "complete": true,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "qcp_rows": 60,
+    "ctqw_rows": 48,
+    "exact_component_match_rate": 1.0,
+    "shot_component_match_rate": 1.0,
+    "independent_confirmation": false,
+    "electrical_feasibility": false,
+    "scope": "bounded one-snapshot-per-storm, previously exposed historical assessment",
+    "quantum_target": "nvidia",
+    "seed_manifest_sha256": [
+      "4557be84649095fb00411a9aeef2a847f9b8a3c55a8e7b499fbd3c2d98475a67",
+      "c9ec73209ef0fd37cae3dbe484f9f8d53d709375f6f466adcb8405b09f77539b",
+      "599f6e5ead4fb47eadbf2091517465296d1c7e606e584ce6c03eae524e295f5f"
+    ]
+  },
+  "phase16_verified": {
+    "artifact_hashes": 30,
+    "fit_checkpoints": 3,
+    "qcp_rows_recomputed": 60,
+    "ctqw_cases_recomputed": 48,
+    "partition_and_shot_count_alignment": true,
+    "evaluation_shots_qcp": 7983360,
+    "evaluation_shots_ctqw_unique_per_seed": 1216512,
+    "ctqw_max_transition_probability_error": 0.0606505273522181,
+    "independent_retraining": false,
+    "real_qpu_execution": false
+  },
+  "phase16_seeds": [
+    {
+      "seed": 42,
+      "device": "0",
+      "checkpoint_sha256": "da5250fb06c24d74f7bafb795d4d0b2281d4f19549999a355ac8e8a7c84517ed",
+      "run_manifest_sha256": "4557be84649095fb00411a9aeef2a847f9b8a3c55a8e7b499fbd3c2d98475a67",
+      "unique_ctqw_graphs": 7,
+      "parity": {
+        "a_max_error": 2.0484635823714292e-07,
+        "b_max_error": 1.009524585038335e-06,
+        "walk_max_error": 1.3133723103520012e-07,
+        "frozen_graph_replay_max_abs": 7.301568984985352e-07,
+        "readout_orientation": "reversed",
+        "readout_errors": {
+          "direct": 0.08923331184840991,
+          "reversed": 2.2438693098036921e-07
+        },
+        "pilot_0.0": {
+          "expected": 0.1632144177326258,
+          "observed": 0.1602783203125
+        },
+        "pilot_0.02": {
+          "expected": 0.17668584102332074,
+          "observed": 0.178955078125
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "device": "1",
+      "checkpoint_sha256": "7f4b0b0c3d815f409402fc1761589851282925d0b082bebfda5e11d4bfd10167",
+      "run_manifest_sha256": "c9ec73209ef0fd37cae3dbe484f9f8d53d709375f6f466adcb8405b09f77539b",
+      "unique_ctqw_graphs": 5,
+      "parity": {
+        "a_max_error": 2.0484635823714292e-07,
+        "b_max_error": 1.009524585038335e-06,
+        "walk_max_error": 1.3133723103520012e-07,
+        "frozen_graph_replay_max_abs": 1.043081283569336e-07,
+        "readout_orientation": "reversed",
+        "readout_errors": {
+          "direct": 0.20838735073378845,
+          "reversed": 2.0787505167207954e-07
+        },
+        "pilot_0.0": {
+          "expected": 0.07944178085268873,
+          "observed": 0.077392578125
+        },
+        "pilot_0.02": {
+          "expected": 0.09626410961858119,
+          "observed": 0.09912109375
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "device": "2",
+      "checkpoint_sha256": "129d5be811127947a0cdee15c753e7bc17dddf43fde26c08cf6d54637d21e73d",
+      "run_manifest_sha256": "599f6e5ead4fb47eadbf2091517465296d1c7e606e584ce6c03eae524e295f5f",
+      "unique_ctqw_graphs": 6,
+      "parity": {
+        "a_max_error": 2.0484635823714292e-07,
+        "b_max_error": 1.009524585038335e-06,
+        "walk_max_error": 1.3133723103520012e-07,
+        "frozen_graph_replay_max_abs": 3.5762786865234375e-07,
+        "readout_orientation": "reversed",
+        "readout_errors": {
+          "direct": 0.508444502883759,
+          "reversed": 2.137787917938505e-07
+        },
+        "pilot_0.0": {
+          "expected": 0.08364625037088623,
+          "observed": 0.08837890625
+        },
+        "pilot_0.02": {
+          "expected": 0.10030040035605078,
+          "observed": 0.101806640625
+        }
+      }
+    }
+  ],
+  "development_summary_sources": {
+    "12": {
+      "summary_manifest_sha256": "d36bdb79dcade98156d2744f5b6a3a1f81a0249b444e3cd857ff3aa5415a8609",
+      "summary_manifest_commit": "7920315c3696dc2b471be918ba7006c0b6a36a05",
+      "paired_storm_bootstrap_sha256": "b5df84e6fe04b8c927dbef50010e51effd18a96957af343e703b654a2607d7ef",
+      "fold_summary_sha256": "815a1428be485d14c45f555e453ebd0d2bee4a338a00f229eeb0403219a40248",
+      "summary": {
+        "complete": true,
+        "total_fits": 696,
+        "epochs": 20880,
+        "oof_runs": 147,
+        "outer_prediction_runs": 588,
+        "full_data_development_signal": false,
+        "sample_efficiency_development_signal": false,
+        "practical_delta_AP": 0.02,
+        "required_full_controls": [
+          "plain",
+          "quantum_a",
+          "quantum_b",
+          "classical_ab",
+          "classical_a_poly",
+          "quantum_a_rbf",
+          "quantum_a_sep",
+          "classical_a_quantum_b"
+        ],
+        "predictive_quantum_advantage_established": false,
+        "computational_quantum_advantage_established": false,
+        "independent_confirmation": "blocked_new_storms_required",
+        "scope": "conditional exploratory development, not independent confirmation"
+      }
+    },
+    "13": {
+      "summary_manifest_sha256": "dbba6a844dcd52fd957c543826a97de12ceea30e385f6021dd3af40458575f5b",
+      "summary_manifest_commit": "f7697642c82a30a506837a0a7b5cb31fc53fc45b",
+      "paired_storm_bootstrap_sha256": "917f400e290399a2cb802bd34000a95c20c85c0f90a92ad67f0d393d6c31a382",
+      "fold_summary_sha256": "d80225ab8199cde56a24c3bd857932c64c1575578dfb8a2ec9b4585ac0506d93",
+      "summary": {
+        "complete": true,
+        "total_graph_fits": 288,
+        "epochs": 8640,
+        "oof_runs": 192,
+        "outer_prediction_runs": 768,
+        "full_data_development_signal": false,
+        "sample_efficiency_development_signal": false,
+        "active_quantum_correction_folds": 1,
+        "required_controls": [
+          "q_a",
+          "c_a",
+          "q_a_res_sep",
+          "q_a_res_rbf",
+          "q_a_res_poly",
+          "c_a_res_quantum",
+          "c_a_res_sep",
+          "c_a_res_rbf",
+          "c_a_res_poly",
+          "q_a_label_quantum",
+          "q_a_label_rbf"
+        ],
+        "predictive_quantum_advantage_established": false,
+        "computational_quantum_advantage_established": false,
+        "independent_confirmation": "blocked_new_storms_required"
+      }
+    },
+    "14": {
+      "summary_manifest_sha256": "e5f6a35acf6edaa8302242d8d018bce606d9571fb53c9bb5a86f8b0e6ceba52f",
+      "summary_manifest_commit": "15a565b4f99b1dc0a21c0d35c2f32c66e2534909",
+      "paired_storm_bootstrap_sha256": "e0f382e74d48abbde2fe453d6aa3d966d68b3a3ecc38d305f86afc92cbc4229e",
+      "fold_summary_sha256": "bb0b98788b405f1266cc59f02870585ff8c966b50e03ac244846c77405b0b7c3",
+      "summary": {
+        "complete": true,
+        "total_fits": 912,
+        "epochs": 27360,
+        "oof_runs": 174,
+        "outer_prediction_runs": 696,
+        "full_data_development_signal": false,
+        "sample_efficiency_development_signal": false,
+        "practical_delta_AP": 0.02,
+        "required_full_controls": [
+          "plain",
+          "q_a",
+          "c_a",
+          "topo_q_b",
+          "topo_sep_b",
+          "topo_rbf_b",
+          "q_a_topo_sep",
+          "q_a_topo_rbf",
+          "q_a_topo_poly",
+          "q_a_topo_linear",
+          "c_a_topo_q",
+          "c_a_topo_rbf",
+          "c_a_topo_poly",
+          "q_a_local_q",
+          "q_a_local_rbf",
+          "q_a_scrambled_q"
+        ],
+        "predictive_quantum_advantage_established": false,
+        "computational_quantum_advantage_established": false,
+        "independent_confirmation": "blocked_new_storms_required",
+        "scope": "conditional exploratory development, not independent confirmation"
+      }
+    },
+    "15": {
+      "summary_manifest_sha256": "4cc036830a03582fe23a07fc44e9fd6994952450fd945b9275d2488570083b48",
+      "summary_manifest_commit": "9edc80f8e122a35948f5669f99677eec7e4d98b0",
+      "paired_storm_bootstrap_sha256": "7474ec6cde9a36984094b30e858577a44288ad51c1085a9e1cc5b34eed68d7bd",
+      "fold_summary_sha256": "e3f27924325b145e9a18701cb9561f3be3fbf3a760ff2ff6969813be0b95b775",
+      "summary": {
+        "complete": true,
+        "total_fits": 984,
+        "epochs": 29520,
+        "oof_runs": 267,
+        "outer_prediction_runs": 1068,
+        "full_data_development_signal": false,
+        "sample_efficiency_development_signal": false,
+        "joint_noise_augmentation_AP_delta": -0.024106311136446457,
+        "joint_noise_augmentation_signal": false,
+        "practical_delta_AP": 0.02,
+        "required_full_controls": [
+          "plain",
+          "q_a",
+          "qp_equal",
+          "qq",
+          "pp",
+          "rp",
+          "sp",
+          "lp",
+          "c_a_rp",
+          "c_a_pp",
+          "c_a_lp"
+        ],
+        "predictive_quantum_advantage_established": false,
+        "computational_quantum_advantage_established": false,
+        "independent_confirmation": "blocked_new_storms_required",
+        "scope": "conditional exploratory development, not independent confirmation"
+      }
+    }
+  }
+}
