@@ -1,7 +1,7 @@
 import itertools
 import numpy as np
 from src.phase16_analysis import (midpoint_indices,fit_projection,project,readout_unitary,born_probability,
-    sets_and_metrics,active_edges,edge_plan,components,walk_components,component_audit)
+    sets_and_metrics,active_edges,edge_plan,components,walk_components,component_audit,sample_count_vector)
 
 def test_middle_snapshot_selection_without_labels():
     storms=np.array(["b","a","a","b","a"])
@@ -48,6 +48,33 @@ def test_directed_edges_and_isolated_bus_policy():
     assert matches==components([(1,2)])
     assert component_audit(matches,matches)["exact_match"]
     assert not component_audit(matches,components([]))["exact_match"]
+
+class SparseSampleResult:
+    """CUDA-Q-like items() interface, deliberately no dict.get()."""
+    def __init__(self,entries):
+        self.entries=entries
+    def items(self):
+        return self.entries
+
+
+def test_cudaq_sparse_sample_counts_and_endianness():
+    counts=sample_count_vector(SparseSampleResult([("0000",5),("1000",7),("0100",3)]),4,15)
+    assert counts.tolist()==[5,7,3]+[0]*13
+    assert counts[1::2].sum()==7
+    walk=sample_count_vector(SparseSampleResult([("100000",8),("010000",12)]),6,20)
+    assert walk[1]==8 and walk[2]==12 and walk.sum()==20
+    assert np.count_nonzero(walk)==2
+
+
+def test_cudaq_sample_count_audit_rejects_wrong_width_and_missing_shots():
+    for items,shots in [([("101",10)],10),([("0000",8)],10),([("0000",-1),("1000",11)],10)]:
+        try:
+            sample_count_vector(SparseSampleResult(items),4,shots)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid sample accepted")
+
 
 def test_cudaq_nvidia_actual_two_state_and_measurement():
     import pytest

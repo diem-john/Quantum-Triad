@@ -10,6 +10,26 @@ from sklearn.metrics import average_precision_score, roc_auc_score, f1_score, fb
 from src.qcp import conformal_quantile
 
 
+def sample_count_vector(result,nqubits,shots):
+    """Convert CUDA-Q SampleResult.items() to little-endian basis counts.
+
+    CUDA-Q reports qubit 0 first in each measurement key. Unobserved
+    outcomes are zero, and malformed registers fail the shot audit.
+    """
+    out=np.zeros(1<<nqubits,dtype=np.int64)
+    seen=set()
+    for key,value in result.items():
+        if not isinstance(key,str) or len(key)!=nqubits or set(key)-set("01"):
+            raise ValueError(f"Unexpected CUDA-Q measurement key: {key!r}")
+        if key in seen or int(value)!=value or value<0:
+            raise ValueError(f"Invalid CUDA-Q measurement count: {key!r}: {value!r}")
+        seen.add(key)
+        out[int(key[::-1],2)]=int(value)
+    if int(out.sum())!=shots:
+        raise ValueError(f"Bad CUDA-Q shot count: expected {shots}, got {out.sum()}")
+    return out
+
+
 def midpoint_indices(storms, timestamps, eligible=None):
     storms, timestamps = np.asarray(storms), np.asarray(timestamps)
     ix = np.arange(len(storms)) if eligible is None else np.flatnonzero(eligible)

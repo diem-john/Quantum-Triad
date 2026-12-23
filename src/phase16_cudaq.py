@@ -4,7 +4,7 @@ import numpy as np
 from tqdm import tqdm
 from src.phase5b_cudaq import a_kernel
 from src.phase5b_screen import normalized_angles
-from src.phase16_analysis import edge_plan,born_probability
+from src.phase16_analysis import edge_plan,born_probability,sample_count_vector
 
 @cudaq.kernel
 def topo_state(row:list[float],p:list[float]):
@@ -152,10 +152,8 @@ def register_head(u,probe_angles):
 
 def sample_unit(k,angle,noise,shots):
     result=cudaq.sample(k,angle.tolist(),float(noise),shots_count=int(shots))
-    counts={format(i,"04b")[::-1]:int(result.get(format(i,"04b")[::-1],0)) for i in range(16)}
-    if sum(counts.values())!=shots or any(len(key)!=4 or set(key)-set("01") for key in counts):
-        raise ValueError(f"Unexpected CUDA-Q measurement register {counts}")
-    return sum(v for key,v in counts.items() if key[0]=="1")
+    counts=sample_count_vector(result,4,shots)
+    return int(counts[1::2].sum())
 
 
 def measure_head(k,angles,noise,shots,desc):
@@ -177,8 +175,4 @@ def walk_exact(edges,start,steps,t):
 
 def walk_sample(edges,start,steps,t,shots):
     res=cudaq.sample(walk_kernel,*walk_args(edges,start,steps,t),shots_count=shots)
-    out=np.zeros(64,dtype=int)
-    for i in range(64):
-        out[i]=int(res.get(format(i,"06b")[::-1],0))
-    if out.sum()!=shots:raise ValueError("Bad shot count")
-    return out
+    return sample_count_vector(res,6,shots)
