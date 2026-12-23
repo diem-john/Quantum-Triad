@@ -6,12 +6,12 @@ import pandas as pd
 from tqdm import tqdm
 from scipy.linalg import expm
 from types import SimpleNamespace
-from src.phase16_analysis import (midpoint_indices,fit_projection,project,readout_unitary,born_probability,
+from src.phase16_analysis import (read_parts,fit_projection,project,readout_unitary,born_probability,
     sets_and_metrics,active_edges,components,walk_components,component_audit)
 from scripts.prepare_phase2 import verify,staged_directory,write_json
 from scripts.run_phase4_quantum import clean_commit, inventory,verify_inventory,read_json,versions
 from src.phase2_data import sha256_file
-from src.phase14_kernel import descriptor,validate_graph,fidelity
+from src.phase14_kernel import descriptor,fidelity
 from src.phase12_kernel import a_feature,classic,transform
 from src.phase11d_kernel import LANDMARKS
 
@@ -41,28 +41,6 @@ def provenance(dataset,root,c,seed):
     if manifest["fold"]!=0 or manifest["identity"]!=summary["identity"]:raise ValueError("Phase15 fold identity")
     path=f/"p100"/"checkpoints"/f"qp_adaptive_s{seed}.pt"
     return m,path,sha256_file(path),sha256_file(p)
-
-def read_parts(dataset,fit_ids):
-    keys=("X_angle","y","storm_id","snapshot_id","origin_utc_s")
-    parts={}
-    with np.load(dataset/"historical.npz",allow_pickle=False) as z:
-        e=z["edge_index"].copy();bus=z["bus_id"].copy();validate_graph(e,bus)
-        fit=np.isin(z["snapshot_id"].astype(str),list(fit_ids))
-        if not np.all(z["partition"][fit]=="train") or sum(fit)!=len(fit_ids):raise ValueError("Invalid Phase15 fit IDs")
-        for name,mask in (("fit",fit),("calibration",z["partition"]=="calibration"),
-                          ("historical_test",z["partition"]=="test")):
-            ix=midpoint_indices(z["storm_id"],z["origin_utc_s"],mask)
-            parts[name]={k:z[k][ix].copy() for k in keys}
-    with np.load(dataset/"danas.npz",allow_pickle=False) as z:
-        if not np.array_equal(e,z["edge_index"]) or not np.array_equal(bus,z["bus_id"]):raise ValueError("Danas graph mismatch")
-        ix=midpoint_indices(z["storm_id"],z["origin_utc_s"])
-        parts["danas"]={k:z[k][ix].copy() for k in keys}
-    for i,a in enumerate(parts.values()):
-        for b in list(parts.values())[i+1:]:
-            if set(a["storm_id"])&set(b["storm_id"]):raise ValueError("Storm leakage")
-    if len(parts["calibration"]["y"])!=14 or len(parts["historical_test"]["y"])!=20 or len(parts["danas"]["y"])!=1:
-        raise ValueError("Unexpected fixed assessment roster")
-    return parts,e,bus
 
 def check_circuit_parity(q):
     rng=np.random.default_rng(16001)
@@ -145,6 +123,7 @@ def run(a):
             raise ValueError("Checkpoint scope")
         parts,e,bus=read_parts(a.dataset,art["fit_snapshot_ids"])
         if not np.array_equal(np.asarray(art["edges"]),e):raise ValueError("Frozen checkpoint topology")
+        print(f"Verified Phase15 topology: {e.shape[1]} attention edges, {len(active_edges(e))} physical branches",flush=True)
         bank=art["bank"]["sources"]["topo"]
         if not set(bank["landmark_snapshot_ids"]).issubset(set(art["fit_snapshot_ids"])):raise ValueError("Landmark leakage")
         model=Network(e,33,art["config"]).eval();model.load_state_dict(art["state_dict"],strict=True)

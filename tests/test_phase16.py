@@ -1,12 +1,56 @@
 import itertools
+from tempfile import TemporaryDirectory
+from pathlib import Path
 import numpy as np
-from src.phase16_analysis import (midpoint_indices,fit_projection,project,readout_unitary,born_probability,
+from src.phase16_analysis import (read_parts,midpoint_indices,fit_projection,project,readout_unitary,born_probability,
     sets_and_metrics,active_edges,edge_plan,components,walk_components,component_audit,sample_count_vector,readout_sample_options)
 
 def test_middle_snapshot_selection_without_labels():
     storms=np.array(["b","a","a","b","a"])
     assert midpoint_indices(storms,[7,3,2,1,9]).tolist()==[1,0]
     assert midpoint_indices(storms,[7,3,2,1,9],np.array([0,1,1,1,0],bool)).tolist()==[1,3]
+
+def test_phase16_candidate_loader_restores_frozen_attention_topology():
+    from src.grid_geometry import fixed_edge_index,BUS_IDS
+    from src.phase11_kernel import canonical_edges
+    raw=fixed_edge_index();bus=np.array(BUS_IDS)
+    def payload(storms,partitions,edges=raw,buses=bus):
+        n=len(storms)
+        return dict(X_angle=np.zeros((n,33,4,4)),y=np.zeros((n,33),int),
+                    storm_id=np.array(storms),snapshot_id=np.array([f"s{i}" for i in range(n)]),
+                    origin_utc_s=np.arange(n),partition=np.array(partitions),
+                    edge_index=edges,bus_id=buses)
+    with TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        h=payload(["fit","fit","validation"]+[f"c{i}" for i in range(14)]+[f"t{i}" for i in range(20)],
+                  ["train","train","validation"]+["calibration"]*14+["test"]*20)
+        d=payload(["danas","danas"],["case","case"])
+        np.savez(root/"historical.npz",**h);np.savez(root/"danas.npz",**d)
+        parts,e,b=read_parts(root,["s0","s1"])
+        assert raw.shape==(2,64) and e.shape==(2,97)
+        assert np.array_equal(e,canonical_edges(raw,33))
+        assert np.array_equal(e[:,:64],raw) and np.array_equal(b,bus)
+        assert len(active_edges(e))==32 and active_edges(e)==active_edges(raw)
+        assert [len(parts[k]["y"]) for k in ("fit","calibration","historical_test","danas")]==[1,14,20,1]
+        assert parts["fit"]["snapshot_id"].tolist()==["s1"]
+        assert parts["danas"]["snapshot_id"].tolist()==["s1"]
+        # The physical graph must match exactly in both source files;
+        # self-loop insertion must not normalize away corrupted input.
+        invalid=raw.copy();invalid[1,0]=3
+        for name,arrays,bad in (
+                ("historical",h,{"edge_index":invalid}),
+                ("historical",h,{"bus_id":bus[::-1]}),
+                ("danas",d,{"edge_index":invalid}),
+                ("danas",d,{"bus_id":bus[::-1]})):
+            np.savez(root/f"{name}.npz",**{**arrays,**bad})
+            try:
+                read_parts(root,["s0","s1"])
+            except ValueError as exc:
+                assert "graph mismatch" in str(exc)
+            else:
+                raise AssertionError("Altered topology accepted")
+            finally:
+                np.savez(root/f"{name}.npz",**arrays)
 
 def test_fit_only_projection_and_quantum_readout():
     rng=np.random.default_rng(5)

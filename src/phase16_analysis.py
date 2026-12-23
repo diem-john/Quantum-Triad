@@ -51,6 +51,41 @@ def midpoint_indices(storms, timestamps, eligible=None):
                      for r in [ix[storms[ix] == s][np.argsort(timestamps[ix[storms[ix] == s]])]]], dtype=int)
 
 
+def read_parts(dataset,fit_ids):
+    """Load frozen partitions and restore the Phase15 attention edge order.
+
+    Candidate-v3 stores only physical links. Phase11A through Phase15 use
+    the same directed links followed by one self-loop per bus. Check both
+    source graphs before adding loops; CTQW excludes the attention loops.
+    """
+    from src.grid_geometry import BUS_IDS,fixed_edge_index
+    from src.phase11_kernel import canonical_edges
+    from src.phase14_kernel import validate_graph
+    keys=("X_angle","y","storm_id","snapshot_id","origin_utc_s")
+    parts={}
+    with np.load(dataset/"historical.npz",allow_pickle=False) as z:
+        physical=z["edge_index"].copy();bus=z["bus_id"].copy()
+        if not np.array_equal(physical,fixed_edge_index()) or not np.array_equal(bus,BUS_IDS):
+            raise ValueError("Historical physical graph mismatch")
+        e=canonical_edges(physical,len(bus))
+        validate_graph(e,bus)
+        fit=np.isin(z["snapshot_id"].astype(str),list(fit_ids))
+        if not np.all(z["partition"][fit]=="train") or sum(fit)!=len(fit_ids):raise ValueError("Invalid Phase15 fit IDs")
+        for name,mask in (("fit",fit),("calibration",z["partition"]=="calibration"),
+                          ("historical_test",z["partition"]=="test")):
+            ix=midpoint_indices(z["storm_id"],z["origin_utc_s"],mask)
+            parts[name]={k:z[k][ix].copy() for k in keys}
+    with np.load(dataset/"danas.npz",allow_pickle=False) as z:
+        if not np.array_equal(physical,z["edge_index"]) or not np.array_equal(bus,z["bus_id"]):raise ValueError("Danas graph mismatch")
+        ix=midpoint_indices(z["storm_id"],z["origin_utc_s"])
+        parts["danas"]={k:z[k][ix].copy() for k in keys}
+    for i,a in enumerate(parts.values()):
+        for b in list(parts.values())[i+1:]:
+            if set(a["storm_id"])&set(b["storm_id"]):raise ValueError("Storm leakage")
+    if len(parts["calibration"]["y"])!=14 or len(parts["historical_test"]["y"])!=20 or len(parts["danas"]["y"])!=1:
+        raise ValueError("Unexpected fixed assessment roster")
+    return parts,e,bus
+
 def fit_projection(h):
     sc = StandardScaler().fit(h)
     pca = PCA(n_components=4, svd_solver="full").fit(sc.transform(h))
