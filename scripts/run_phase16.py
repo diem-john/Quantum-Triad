@@ -276,8 +276,13 @@ def preflight(a):
     for noise in (0.0,.15,.02):
         count=q.sample_unit(k,angles[0],noise,20000)
         expected=p*(1-2*noise)+noise
-        if abs(count/20000-expected)>.018:raise RuntimeError("GPU native readout/noise check failed")
-        result["noise_"+str(noise)]={"observed":count/20000,"expected":expected}
+        observed=count/20000
+        print(f"GPU readout p_flip={noise:.3f}: observed={observed:.6f}, expected={expected:.6f}, "
+              f"abs_error={abs(observed-expected):.6f}",flush=True)
+        if abs(observed-expected)>.018:
+            raise RuntimeError(f"GPU native readout/noise check failed: p_flip={noise}, "
+                               f"observed={observed:.6f}, expected={expected:.6f}, tolerance=0.018")
+        result["noise_"+str(noise)]={"observed":observed,"expected":expected}
     s=q.walk_sample([(1,2)],1,8,.7,8192)
     if abs(s[2]/8192-np.sin(.7)**2)>.025 or s.sum()-s[1]-s[2]!=0:
         raise RuntimeError("CUDA-Q CTQW finite-shot parity failure")

@@ -10,6 +10,20 @@ from sklearn.metrics import average_precision_score, roc_auc_score, f1_score, fb
 from src.qcp import conformal_quantile
 
 
+def readout_sample_options(noise,shots,noise_model_factory):
+    """Attach the runtime noise context only to noisy CUDA-Q sampling.
+
+    The kernel injects its own bit-flip channel at the readout, so no
+    gate-attached channels are added to the new NoiseModel.
+    """
+    if not 0<=float(noise)<=1 or int(shots)!=shots or shots<=0:
+        raise ValueError("Invalid readout noise probability or shot count")
+    options={"shots_count":int(shots)}
+    if noise>0:
+        options["noise_model"]=noise_model_factory()
+    return options
+
+
 def sample_count_vector(result,nqubits,shots):
     """Convert CUDA-Q SampleResult.items() to little-endian basis counts.
 

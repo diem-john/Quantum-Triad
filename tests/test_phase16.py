@@ -1,7 +1,7 @@
 import itertools
 import numpy as np
 from src.phase16_analysis import (midpoint_indices,fit_projection,project,readout_unitary,born_probability,
-    sets_and_metrics,active_edges,edge_plan,components,walk_components,component_audit,sample_count_vector)
+    sets_and_metrics,active_edges,edge_plan,components,walk_components,component_audit,sample_count_vector,readout_sample_options)
 
 def test_middle_snapshot_selection_without_labels():
     storms=np.array(["b","a","a","b","a"])
@@ -74,6 +74,22 @@ def test_cudaq_sample_count_audit_rejects_wrong_width_and_missing_shots():
             pass
         else:
             raise AssertionError("Invalid sample accepted")
+
+
+def test_readout_sampling_attaches_noise_context_only_when_needed():
+    made=[]
+    def empty_noise_model():
+        model=object()
+        made.append(model)
+        return model
+    assert readout_sample_options(0.,20000,empty_noise_model)=={"shots_count":20000}
+    assert made==[]
+    options=readout_sample_options(.15,20000,empty_noise_model)
+    assert options=={"shots_count":20000,"noise_model":made[0]}
+    assert len(made)==1
+    options=readout_sample_options(.02,1024,empty_noise_model)
+    assert options=={"shots_count":1024,"noise_model":made[1]}
+    assert len(made)==2
 
 
 def test_cudaq_nvidia_actual_two_state_and_measurement():

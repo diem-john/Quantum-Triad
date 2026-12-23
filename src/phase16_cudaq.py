@@ -4,7 +4,7 @@ import numpy as np
 from tqdm import tqdm
 from src.phase5b_cudaq import a_kernel
 from src.phase5b_screen import normalized_angles
-from src.phase16_analysis import edge_plan,born_probability,sample_count_vector
+from src.phase16_analysis import edge_plan,born_probability,sample_count_vector,readout_sample_options
 
 @cudaq.kernel
 def topo_state(row:list[float],p:list[float]):
@@ -151,7 +151,11 @@ def register_head(u,probe_angles):
 
 
 def sample_unit(k,angle,noise,shots):
-    result=cudaq.sample(k,angle.tolist(),float(noise),shots_count=int(shots))
+    # CUDA-Q 0.16 needs a runtime NoiseModel even when the built-in
+    # channel is applied explicitly inside the kernel. Adding channels
+    # to it would double-count or move the intended terminal bit flip.
+    options=readout_sample_options(noise,shots,cudaq.NoiseModel)
+    result=cudaq.sample(k,angle.tolist(),float(noise),**options)
     counts=sample_count_vector(result,4,shots)
     return int(counts[1::2].sum())
 
