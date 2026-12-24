@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "seeds": [42, 43, 44],
+  "models": ["zhang_gcn_cgan_gat", "hu_ep_chebnet_adapted", "xu_r2g_stgeonet_adapted"],
+  "protocol": "validation_only_fixed_common_raw_windows",
+  "primary_validation_metric": "average_precision",
+  "threshold_selection": "validation_max_f2_precision_then_higher_threshold_tie_break",
+  "network": {"hidden": 32, "heads": 2, "cheb_order": 3, "dropout": 0.2, "geo_k": 3},
+  "training": {"epochs": 50, "patience": 8, "batch_size": 32, "learning_rate": 0.001, "weight_decay": 0.0001},
+  "cgan": {"epochs": 40, "latent": 16, "augmentation_ratio": 0.5, "learning_rate": 0.0002, "hidden": 64}
+}
